@@ -96,8 +96,7 @@
             "pages": [
               "cli",
               "data-handling",
-              "troubleshooting/common-issues",
-              "migrating-from-fractal"
+              "troubleshooting/common-issues"
             ]
           }
         ]
