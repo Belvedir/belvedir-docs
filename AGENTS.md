@@ -22,6 +22,10 @@ The platform repo (`Belvedir/belvedir-platform`) is the source of truth for prod
 - Page titles and sidebar titles are sentence case; the only exceptions are UI page names used as titles (**Cloud Inference**, **Playground**). Nav groups: Get started, Node SDK, Guides, Inference, Training, Benchmarks, Resources; API Reference: Overview, Tracing, Inference.
 - Use the UI's exact control names, bolded: **Token compression** (not "prompt compression" as a control name), **Smart routing**, **Automatic updates**, **Auto reload**, **Chinese models**, **Model training**, **Harness access**, the **Routers** page, the **Cloud Inference** page, **Project Permissions**, **Project settings → Integrations**. Check `src/components/nav.tsx` and the settings components before naming a page or toggle.
 
+## Look
+
+The site matches the platform: black on white (true black in dark mode), Figtree at weight 300 with medium (500) headings and emphasis, and the pebble mark beside a Times wordmark. Fonts and colors are set in `docs.json`; `style.css` covers the weights, heading tracking, mono stack, and selection color. The logo files in `logo/` and `favicon.png` are generated from the platform's `public/belvedir-mark.png` and `src/app/icon.png`; never bring back the tree-ring mark. Preview locally with `npx -y -p node@22 -p mint mint dev` (the CLI refuses newer Node).
+
 ## Style preferences
 
 - Use active voice and second person ("you")

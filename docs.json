@@ -6,15 +6,31 @@
     "default": "light"
   },
   "colors": {
-    "primary": "#040404",
+    "primary": "#0A0A0A",
     "light": "#EDEDED",
-    "dark": "#040404"
+    "dark": "#0A0A0A"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#000000"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Figtree",
+      "weight": 500
+    },
+    "body": {
+      "family": "Figtree",
+      "weight": 300
+    }
   },
   "logo": {
     "light": "/logo/belvedir-lockup.svg",
     "dark": "/logo/belvedir-lockup-dark.svg"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "/favicon.png",
   "navigation": {
     "tabs": [
       {
