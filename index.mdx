@@ -1,23 +1,27 @@
 ---
 title: "Introduction"
-description: "Instrument your LLM agents, collect traces, and improve them automatically with Belvedir."
+description: "Train models on your own data, measure them on your own tasks, and serve them behind one API."
 ---
 
-Belvedir traces your LLM agents, segments each run into the tasks the agent performed, and uses those tasks to route calls, fine-tune models, and propose changes to your agent's code.
+Belvedir trains models on your data and puts them to work in your product.
 
-## Set up in this order
+Your data can come from wherever the work already happens: a dataset you bring, conversations from the apps your team uses (such as Slack), or your agent's live traffic. Belvedir sorts it into the tasks it covers, builds training sets from the good examples, and uses them to fine-tune open models, improve your agent's prompts and code, and route each call to the right model.
+
+## Get started
 
 <Steps>
-  <Step title="Get traces flowing">
-    The [Quickstart](/quickstart) (Node) or the [Python quickstart](/sdk/python): install, initialize, wrap runs in sessions.
+  <Step title="Bring your data">
+    Upload a dataset or import conversation history with [Importing data](/importing-data). To learn from an agent as it runs, connect it with the [Node](/quickstart) or [Python](/sdk/python) SDK.
   </Step>
-  <Step title="Fit it to your stack">
-    Guides for [Next.js and Vercel](/guides/nextjs), the [AI SDK](/guides/ai-sdk), [custom agent loops](/guides/custom-agent-loops), [background workers](/guides/background-workers), and [agents without the SDK](/guides/otel-agents). Bring history over with [Importing traces](/importing-traces).
+  <Step title="Train">
+    [LoRA finetuning](/training/overview) trains an open model on your successful examples. [Optimization loops](/training/optimization-loops) propose changes to your agent's prompts and code.
   </Step>
-  <Step title="Route your calls through Belvedir">
-    Two lines change and Belvedir executes your LLM calls. Start at [Route your calls](/inference/route-your-calls).
+  <Step title="Measure">
+    [Benchmarks](/benchmarks/overview) and [environments](/benchmarks/environments) score a model or agent on your own tasks before you ship it.
   </Step>
-  <Step title="Improve the agent">
-    [Optimization loops](/training/optimization-loops) propose changes to your agent's prompts and code. [LoRA finetuning](/training/overview) trains a small model on your successful traffic. [Benchmarks](/benchmarks/overview) measure both.
+  <Step title="Serve">
+    [Route your calls](/inference/route-your-calls) through Belvedir, and register your fine-tuned models under [Cloud Inference](/inference/hosted) so the router can serve them.
   </Step>
 </Steps>
+
+[How it works](/how-it-works) walks through what happens to your data along the way.

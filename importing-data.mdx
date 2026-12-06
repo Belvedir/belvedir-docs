@@ -1,16 +1,19 @@
 ---
-title: "Importing traces"
-sidebarTitle: "Importing traces"
-description: "Bring trace history over from LangSmith, Langfuse, Phoenix, Braintrust, PostHog, Mastra, or a CSV/JSONL/JSON file."
+title: "Importing data"
+sidebarTitle: "Importing data"
+description: "Upload your own dataset as a CSV, JSONL, or JSON file, or import conversation history from LangSmith, Langfuse, Phoenix, Braintrust, PostHog, or Mastra."
 ---
 
-Already tracing with another observability platform? Import that history instead of waiting for fresh traffic. Imported traces are processed like live ones, so they form sessions, tasks, and task groups, and count toward training.
+Train on data you already have. Upload a dataset of conversations, or import history from an observability platform you already use. Imported data is processed like live traffic, so it forms tasks and task groups and counts toward training.
 
 ## 1. From the dashboard
 
-**Data → Import Data** connects to LangSmith, Langfuse (Cloud and self-hosted, including older deployments), Phoenix, Braintrust, PostHog, and Mastra directly: paste the provider's API credentials, preview the recent conversations, and import the ones you pick. The import runs in the background: you can leave the page, and progress (with a **Cancel** button and per-conversation failures) shows at the top of **Import Data**. Credentials are encrypted for the length of the import and deleted when it finishes; self-hosted deployments need a public https URL.
+Open **Data → Import Data**.
 
-Or upload a CSV / JSONL / JSON file of conversations: OpenAI-style `{"messages": [...]}` lines, input/output exchange rows, or role+content CSV columns are detected automatically.
+- **Your own dataset**: upload a CSV, JSONL, or JSON file of conversations. OpenAI-style `{"messages": [...]}` lines, input/output exchange rows, and role+content CSV columns are detected automatically.
+- **Another platform**: connect LangSmith, Langfuse (Cloud and self-hosted, including older deployments), Phoenix, Braintrust, PostHog, or Mastra directly. Paste the provider's API credentials, preview the recent conversations, and import the ones you pick. Credentials are encrypted for the length of the import and deleted when it finishes; self-hosted deployments need a public https URL.
+
+The import runs in the background: you can leave the page, and progress (with a **Cancel** button and per-conversation failures) shows at the top of **Import Data**.
 
 Imported conversations are labeled by source ("LangSmith", "PostHog", "File import", and so on) rather than by an API key: pick that label in the API key filter on the Data pages, or as a data source in the training wizard, to work with just the imported data. No API key is created for an import.
 
@@ -59,7 +62,7 @@ imp.import_conversations(
 
 ## What to expect
 
-Imported traffic from the shell or Python is attributed to the API key you pass, like live traffic; filter by it on the Data pages (dashboard imports carry their source label instead). Full message history, tool calls (an assistant turn that only calls tools is kept as `[tool_call] name(arguments)`), token counts, and errors are preserved, so failure signals, usage graphs, and optimization treat imported sessions like live ones. Tasks appear once the imported session goes quiet; see [How it works](/how-it-works).
+Data imported from the shell or Python is attributed to the API key you pass, like live traffic; filter by it on the Data pages (dashboard imports carry their source label instead). Full message history, tool calls (an assistant turn that only calls tools is kept as `[tool_call] name(arguments)`), token counts, and errors are preserved, so failure signals, usage graphs, and optimization treat imported sessions like live ones. Tasks appear once the imported session goes quiet; see [How it works](/how-it-works).
 
 <Note>
 Importing the same conversation twice from the dashboard doesn't double it. The shell and Python importers have no such check, so import a conversation once from there.

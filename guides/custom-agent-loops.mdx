@@ -45,7 +45,7 @@ def run_agent(question: str, run_id: str, user_id: str) -> str:
     return response.choices[0].message.content
 ```
 
-`initialize()` runs once at process start, as in the [Python quickstart](/sdk/python). The Node shape is identical with `withSession({ sessionId, userId }, fn)` and `task(name, fn)`; see [SDK configuration](/sdk/configuration).
+`initialize()` runs once at process start, as in [Trace a Python agent](/sdk/python). The Node shape is identical with `withSession({ sessionId, userId }, fn)` and `task(name, fn)`; see [SDK configuration](/sdk/configuration).
 
 Two session rules that bite custom loops specifically:
 

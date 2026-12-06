@@ -1,20 +1,19 @@
 ---
 title: "How it works"
 sidebarTitle: "How it works"
-description: "What happens after your traces arrive: instrument, collect, segment, gather, clean, and optimize."
+description: "What happens to your data: bring it in, segment it into tasks, gather and clean them, then train and optimize."
 ---
 
-Six stages, in order:
+Five stages, in order:
 
-1. **Instrument.** The SDK records every model call, tool call, input, and output as an OpenTelemetry span.
-2. **Collect.** Spans are sent to Belvedir, tagged with the session id from `withSession`. Traces appear on the **Traces** and **Conversations** pages within seconds.
-3. **Segment.** Shortly after a session goes quiet, Belvedir splits it into the discrete tasks the agent performed, each with a title, summary, tool calls, and an outcome. They appear on the **Tasks** page. A task is not cut off by a session boundary: when a session resumes, or the same user comes back in a new session to continue what they were doing, the new activity extends the existing task instead of starting another one (that needs a user id on the session; see [Sessions and outcomes](#sessions-and-outcomes)).
-4. **Gather.** Tasks of the same kind are gathered into task groups, so you can see how often each kind of task runs and how it performs over time (**Task Groups** page). Task groups are listed by value, the ones worth improving first at the top, each with an estimated dollar figure per week. The **Training Sets** page and the environment wizard list task groups in the same order.
-5. **Clean.** Task groups are tidied over time, and every change is recorded on the **Cleaning Log**. Each task group's successful tasks also become a training set, shown on the **Training Sets** page; see [LoRA finetuning](/training/overview#what-it-trains-on).
-6. **Optimize.** Task groups feed [routing](/inference/mixture-of-models), [optimization loops](/training/optimization-loops) that propose changes to your agent's prompts and code, and [LoRA finetuning](/training/overview) on your successful traffic.
+1. **Bring data.** A project's data comes from any mix of three sources: a dataset you upload (CSV, JSONL, or JSON), conversation history imported from another platform (see [Importing data](/importing-data)), and your agent's live traffic, sent by the Belvedir SDK or any OpenTelemetry exporter. Every source lands as conversations on the **Conversations** page: imports carry a label for their source, live traffic the API key that sent it.
+2. **Segment.** Belvedir splits each conversation into the discrete tasks it contains, each with a title, summary, tool calls, and an outcome. They appear on the **Tasks** page. For live traffic this happens shortly after a session goes quiet, and a task is not cut off by a session boundary: when the same user comes back to continue what they were doing, the new activity extends the existing task instead of starting another one (that needs a user id on the session; see [Sessions and outcomes](#sessions-and-outcomes)).
+3. **Gather.** Tasks of the same kind are gathered into task groups, so you can see how often each kind of task runs and how it performs (**Task Groups** page). Task groups are listed by value, the ones worth improving first at the top, each with an estimated dollar figure per week.
+4. **Clean.** Task groups are tidied over time, and every change is recorded on the **Cleaning Log**. Each task group's successful tasks become a training set, shown on the **Training Sets** page; see [LoRA finetuning](/training/overview#what-it-trains-on).
+5. **Train and optimize.** Task groups and their training sets feed [LoRA finetuning](/training/overview) of open models, [optimization loops](/training/optimization-loops) that propose changes to your agent's prompts and code, [benchmark environments](/benchmarks/environments), and [routing](/inference/mixture-of-models).
 
 ## Sessions and outcomes
 
-A session groups every span from one agent run. Without one you still get raw traces, but they cannot be segmented into tasks, so wrap agent work in `withSession` (Node) or `session` (Python). Pass the user id too where you have one: it is what lets a task continue across that user's sessions.
+These apply to live traffic from an agent. A session groups every span from one agent run. Without one the spans are still stored, but they cannot be segmented into tasks, so wrap agent work in `withSession` (Node) or `session` (Python). Pass the user id too where you have one: it is what lets a task continue across that user's sessions.
 
 Belvedir judges each task's outcome from the transcript. When you know the real result, report it with `reportOutcome` or `POST /api/v1/outcomes`; a reported outcome overrides the judgment, and a `fail` keeps that session out of training data. See [Outcomes](/api-reference/outcomes).
