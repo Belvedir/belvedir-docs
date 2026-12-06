@@ -112,7 +112,7 @@ The facade also accepts `{"input_object": "<object>"}` from the [upload flow](#l
 
 ## Billing
 
-Batches bill at the batch rate when they end, attributed to the calling API key and shown as "Router (batch)" on the usage page. If your organization's balance cannot cover the batch's estimated cost (request text plus `max_tokens` at the batch rate), submission returns `402` with the estimate: add credits, turn on pay as you go, or split the batch.
+Batches bill at the batch rate when they end, attributed to the calling API key and shown as "Router (batch)" on the usage page. If your organization's balance cannot cover the batch's estimated cost, submission returns `402` with the estimate: add credits, turn on pay as you go, or split the batch.
 
 A submission whose every provider portion is refused returns `502` with the provider's error and bills nothing.
 

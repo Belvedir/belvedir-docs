@@ -11,7 +11,7 @@ Agents on local or hosted open models are traced like any other: same sessions, 
 Download the **Belvedir Local** desktop app from the dashboard's **Local Inference** page; it bundles the [llama.cpp](https://github.com/ggml-org/llama.cpp) engine (with [Ollama](https://ollama.com) and [vLLM](https://docs.vllm.ai) as switchable alternatives) and walks you through picking a model that fits your machine's memory; the weights download on first launch.
 
 <Note>
-macOS blocks the app on first open (it isn't notarized yet). Click Done, not Move to Trash, then run `xattr -cr "/Applications/Belvedir Local.app"` and reopen it. Approving it under System Settings → Privacy & Security → Open Anyway also works.
+macOS may block the app on first open. Click Done, not Move to Trash, then run `xattr -cr "/Applications/Belvedir Local.app"` and reopen it. Approving it under System Settings → Privacy & Security → Open Anyway also works.
 </Note>
 
 The app serves on `127.0.0.1:8080`, llama.cpp's standard port, adopting a llama-server you already run there. On the Ollama engine the endpoint is `127.0.0.1:11434` instead; use whichever address matches your engine in the `baseURL` below.

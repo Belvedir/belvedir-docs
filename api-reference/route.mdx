@@ -31,8 +31,6 @@ const model = route.configured ? route.model : "qwen3:4b"; // local fallback
   "model": "zai-org/GLM-5.2-FP8",
   "tier": "default",
   "matched_group": null,
-  "complexity": 0.35,
-  "reason": "...",
   "router_id": "...",
   "anchor_model": null
 }
@@ -44,7 +42,6 @@ const model = route.configured ? route.model : "qwen3:4b"; // local fallback
 | `model` | the model to serve the call with |
 | `tier` | why it was chosen (below) |
 | `matched_group` | `{ id, label }` when a task group matched, else `null` |
-| `complexity` | the request's difficulty score |
 | `router_id` | the router that decided |
 | `anchor_model` | set when the router is anchored on a model your code named |
 
@@ -54,8 +51,8 @@ const model = route.configured ? route.model : "qwen3:4b"; // local fallback
 | --- | --- |
 | `group` | a task group you assigned a model to matched |
 | `group-record` | **Automatic updates** picked the model from the task group's recorded results |
-| `strong` | the request scored as hard, so the Big model serves it |
-| `small` | the request is a quick machine task and a Small model is set |
+| `strong` | the Big model serves the request |
+| `small` | the Small model serves the request |
 | `pinned` | an earlier decision for the same `session_id` was replayed (below) |
 | `fixed` | **Smart routing** is off, so the named model (or the Medium model, for `auto`) is served with no substitution |
 | `default` | the Medium model |

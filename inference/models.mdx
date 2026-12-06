@@ -4,7 +4,7 @@ description: "Every model the Belvedir router can serve, with the identifier to 
 sidebarTitle: "Available models"
 ---
 
-These are the models Belvedir's [inference endpoints](/api-reference/chat-completions) can execute, with the identifier you pass as `model` (or pick in a router on the **Routers** page). This is the current catalog; the Pricing page (**Inference → Pricing**) is authoritative and carries the per-token rates, so prices are not repeated here. Ids not on it bill at the provider's reported cost for that call.
+These are the models Belvedir's [inference endpoints](/api-reference/chat-completions) can execute, with the identifier you pass as `model` (or pick in a router on the **Routers** page). This is the current catalog; the Pricing page (**Inference → Pricing**) is authoritative and carries the per-token rates, so prices are not repeated here.
 
 ## Identifier spelling
 
@@ -67,7 +67,7 @@ Dated snapshot ids and the `-chat-latest` variants resolve to the same rates. Op
 
 ## xAI
 
-Billed at the provider's reported cost per call. Any model xAI serves works; the current line-up:
+Any model xAI serves works; the current line-up:
 
 | Model | Identifier |
 | --- | --- |
@@ -94,9 +94,9 @@ Hosted open models run on providers that meet Belvedir's data-retention requirem
 | Llama 3.3 70B Instruct | `meta-llama/Llama-3.3-70B-Instruct` | No |
 | Llama 3.2 3B Instruct | `meta-llama/Llama-3.2-3B-Instruct` | No |
 
-Beyond this list, any open-model id in the `org/model` spelling works as a pass-through on chat completions and bills at the provider's reported cost per call. Pass-through ids have no batch tier.
+Beyond this list, other open-model ids in the `org/model` spelling may work on chat completions. They have no batch tier.
 
-With **Chinese models** off under **Project Permissions**, Chinese-lab identifiers are refused across the whole catalog, pass-through ids included; see [Data handling](/data-handling).
+With **Chinese models** off under **Project Permissions**, Chinese-lab identifiers are refused across the whole catalog, ids outside these tables included; see [Data handling](/data-handling).
 
 ## Your own models
 

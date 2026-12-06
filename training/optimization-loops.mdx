@@ -21,8 +21,8 @@ Your agent is not run against live users; proposals are scored against recorded 
 
 Each loop picks a **design**, the method that proposes changes, in the setup wizard's **Choose your approach** step or with `belvedir setup <project> --design loop1|loop2`:
 
-- **Loop 2 (diagnose and repair)**, the default: groups failing traces into failure modes, diagnoses each against your repository, and writes targeted fixes.
-- **Loop 1 (GEPA)**: evolves candidates with [GEPA](https://arxiv.org/abs/2507.19457)'s evolutionary search.
+- **Loop 2 (diagnose and repair)**, the default: finds what is failing and writes targeted fixes.
+- **Loop 1 (GEPA)**: searches over candidate changes and keeps the best.
 
 ### Review before anything ships
 
@@ -30,7 +30,7 @@ By default nothing ships without you: proposals wait as per-file diffs under **T
 
 ## Failure signals
 
-What counts as a failing trace is a per-project choice of **optimization signals**: **Errors** (traces with failed LLM or tool calls), **Latency** (traces slower than 5 seconds end to end), and **User frustration** (users repeating themselves or correcting the agent). The setup wizard suggests signals from your improvement-target text; runs focus on traces matching the signals you select.
+What counts as a failing trace is a per-project choice of **optimization signals**: **Errors** (traces with failed LLM or tool calls), **Latency** (slow traces), and **User frustration** (users repeating themselves or correcting the agent). The setup wizard suggests signals from your improvement-target text; runs focus on traces matching the signals you select.
 
 ## Repository access
 

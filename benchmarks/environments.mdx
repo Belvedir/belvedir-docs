@@ -4,7 +4,7 @@ description: "Turn a task group's real production examples into a runnable bench
 sidebarTitle: "Environments"
 ---
 
-An environment is a harness plus a task set drawn from your production traffic. Each task group that has collected 50 or more distinct clean successful examples can generate one. The task set is built only from the task group's evaluation holdout (the one in five tasks that [training never sees](/training/overview#what-it-trains-on)), so a model is never scored on tasks it trained on; environments need at least 5 held-out tasks, and more traffic means a larger task set. The Environments page lists which task groups have crossed the floor and which are still collecting.
+An environment is a harness plus a task set drawn from your production traffic. A task group can generate one once it has collected enough successful examples. The task set is built only from the task group's evaluation holdout (the tasks that [training never sees](/training/overview#what-it-trains-on)), so a model is never scored on tasks it trained on; more traffic means a larger task set. The Environments page lists which task groups are ready and which are still collecting.
 
 ## Generate an environment
 
@@ -20,13 +20,13 @@ On the **Environments** page, pick a harness and a task group. The task group's 
 {"task": "...", "verify": {"kind": "judge", "expect": "..."}}
 ```
 
-The default driver is the first-party **Belvedir Runner**: a minimal agent loop attempts each task and an independent judge grades whether the attempt accomplishes it, with `expect` as the reference; a different approach or format than the reference still passes. The judge is never the model under test (set `JUDGE_MODEL` to change it; the runner warns if you point it at the model under test). The runner comes in two forms: **Belvedir Runner on Harbor** runs each task in its own container and is preselected on hosted Belvedir; the in-sandbox **Belvedir Runner** runs the whole set in one sandbox (`--preset harbor-runner` or `--preset belvedir` from the CLI; omitting `--preset` picks the platform's default, Belvedir Runner on Harbor on hosted Belvedir). To run your own agent per task, set `BELVEDIR_HARNESS_CMD`: a shell command that receives the task on stdin and prints the attempt.
+The default driver is the first-party **Belvedir Runner**: a minimal agent loop attempts each task and an independent judge grades whether the attempt accomplishes it, with `expect` as the reference; a different approach or format than the reference still passes. The judge is never the model under test (set `JUDGE_MODEL` to change it; the runner warns if you point it at the model under test). The runner comes in two forms: **Belvedir Runner on Harbor** runs each task in its own container and is preselected; the in-sandbox **Belvedir Runner** runs the whole set in one sandbox (`--preset harbor-runner` or `--preset belvedir` from the CLI; omitting `--preset` picks Belvedir Runner on Harbor). To run your own agent per task, set `BELVEDIR_HARNESS_CMD`: a shell command that receives the task on stdin and prints the attempt.
 
 Only harnesses that accept a task list can back an environment: the Belvedir Runner (either form), the [available agent scaffolds](/benchmarks/overview#start-from-the-catalog) from the catalog, or a repo of your own that reads the file at `BELVEDIR_TASKS_FILE` and handles that format.
 
 ## Synthesize verifiers
 
-On hosted Belvedir, the wizard offers **Synthesize verifiers**: each task gets a rubric of specific, checkable criteria, graded independently with partial credit instead of a single pass or fail. A synthesis whose rubrics do not check out falls back to the standard judge automatically, and the environment says so.
+The wizard offers **Synthesize verifiers**: each task gets a rubric of specific criteria, graded with partial credit instead of a single pass or fail. If synthesis does not succeed, the environment uses the standard judge and says so.
 
 Synthesis runs in the background for several minutes (around ten on a full task group): the environment appears on the **Environments** page immediately, shows its progress, and gets its Run button once the verifiers land (`belvedir environments status <id> --wait` from the CLI). An environment whose synthesis is marked abandoned can be generated again. Complete suites like SWE-bench bring their own tasks and are refused. The generated task set caps at 512 KB, and very long inputs or outputs are truncated per field; a task group whose examples are too long to be useful is refused with a clear message.
 

@@ -10,9 +10,9 @@ Training compute is your choice in the setup wizard: the **managed fleet** (the 
 
 ## What it trains on
 
-Successful tasks that captured both an input and an output, shown as the example count on the **Training** page. One in five tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. The **Training Sets** page (Data section, below Task Groups) shows exactly what a run on each task group would see: the group's successful tasks minus the holdout, tasks that errored, had a tool call fail, or showed user frustration or confusion, exact duplicates, and tasks unusually short or long for the group. Open a set to browse its examples.
+Successful tasks that captured both an input and an output, shown as the example count on the **Training** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. The **Training Sets** page (Data section, below Task Groups) shows exactly what a run on each task group would see: the group's successful tasks, minus the holdout and what cleaning removes. Open a set to browse its examples.
 
-Training needs at least 200 examples. Datasets are capped at 1,000 examples; the newest eligible tasks win. Sessions you report as `"fail"` through [outcomes](/api-reference/outcomes) are excluded.
+Training needs at least 200 examples. Sessions you report as `"fail"` through [outcomes](/api-reference/outcomes) are excluded.
 
 ## Training methods
 
@@ -20,7 +20,7 @@ Pick one per run, from the dashboard, the CLI (`belvedir train <project> --metho
 
 - **Supervised fine-tuning** (`sft`): the default and the cheapest; trains on your successful outputs directly.
 - **On-policy self-distillation** (`opsd`): the model generates its own answers and is trained toward the known-good output.
-- **Reinforcement learning** (`rl`): trains on a score. The reward is an LLM judge grading each sample against your reference outputs, or a cheaper similarity reward (available for Qwen 2.5 7B Instruct and Llama 3.1 8B Instruct; Qwen 3.5 9B uses the judge reward). The algorithm is GRPO, PPO, or Auto, which picks for you.
+- **Reinforcement learning** (`rl`): trains toward a score against your reference outputs. The wizard offers the reward and algorithm choices available for the base you pick.
 
 ## Base models
 
@@ -41,7 +41,7 @@ Auto-training cannot repeat a run that used a gated base (Llama), because the HF
 
 ## What you get back
 
-Metrics recorded on the run (train and eval loss for supervised fine-tuning, distillation loss for self-distillation, mean reward for RL) and the LoRA adapter, a zip of standard PEFT files. A run whose model did not beat the plain base model on the held-out data is marked _failed_ instead of ready, with the comparison recorded on the run.
+Metrics recorded on the run (train and eval loss for supervised fine-tuning, distillation loss for self-distillation, mean reward for RL) and the LoRA adapter, a zip of standard PEFT files. A run whose model does not pass evaluation on the held-out data is marked _failed_ instead of ready, with the comparison recorded on the run.
 
 Load a ready adapter on its base with `peft`, vLLM's `--lora-modules`, or any runtime that speaks LoRA, or use the test session and the **Deploy** button below, which handle any merge step the base needs.
 

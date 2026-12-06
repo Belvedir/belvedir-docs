@@ -14,7 +14,7 @@ The **New Harness** page offers one-click presets, every prefilled field editabl
 - **The two Belvedir Runners** accept a task list you author in the harness's Tasks field and grade the outcomes with an independent LLM judge, so you benchmark the work your agent does in production. **Belvedir Runner** runs the whole set in one sandbox; **Belvedir Runner on Harbor** runs each task in its own container. Both also drive [generated environments](/benchmarks/environments).
 - **Agent scaffolds** (OpenClaw, OpenCode, Pi) take the same task list and run through Harbor.
 
-Cards marked **Not yet available** (the GPU-served lm-eval and MT-Bench presets, and the Hermes Agent, Prime Agent, QM, and Mastra scaffolds) cannot be added from the page or with `belvedir benchmarks add`, and cannot back an environment.
+Cards marked **Not yet available** cannot be added from the page or with `belvedir benchmarks add`, and cannot back an environment.
 
 ## The harness contract
 
@@ -52,11 +52,11 @@ Public benchmark drivers do not hardcode a model. The model under test is ordina
 
 ```bash
 MODEL           # model id to evaluate
-MODEL_API_BASE  # OpenAI-compatible base URL (default: OpenRouter)
+MODEL_API_BASE  # OpenAI-compatible base URL
 MODEL_API_KEY   # key for that endpoint, billed to your account
 ```
 
-The default base is OpenRouter (`https://openrouter.ai/api/v1`): one key of your own covers most hosted models, addressed as `vendor/model` ids like `anthropic/claude-sonnet-5`. Any other OpenAI-compatible endpoint works (a fine-tune deployed to your own Together account, your own vLLM), and on a CPU harness leaving the base blank infers the provider from the model id. On hosted Belvedir you can leave the model key blank and Belvedir covers the model usage for supported open models, spend-capped per run; those runs follow the project's **Chinese models** permission, so naming a Chinese-lab model on a project with it off refuses the launch. LLM-judged drivers take the judge separately as `JUDGE_MODEL` / `JUDGE_API_BASE` / `JUDGE_API_KEY`, so the grader stays fixed while the model under test varies.
+Any OpenAI-compatible endpoint works with a key of your own: an OpenRouter account (`https://openrouter.ai/api/v1`, where one key covers most hosted models, addressed as `vendor/model` ids like `anthropic/claude-sonnet-5`), a fine-tune deployed to your own Together account, or your own vLLM. On a CPU harness leaving the base blank infers the provider from the model id. You can leave the model key blank and Belvedir covers the model usage for supported open models, spend-capped per run; those runs follow the project's **Chinese models** permission, so naming a Chinese-lab model on a project with it off refuses the launch. LLM-judged drivers take the judge separately as `JUDGE_MODEL` / `JUDGE_API_BASE` / `JUDGE_API_KEY`, so the grader stays fixed while the model under test varies.
 
 A GPU harness can serve the model instead of calling one: leave `MODEL_API_BASE` blank and serve `MODEL` (a HuggingFace id) in-sandbox with vLLM. That takes a GPU harness of your own; the catalog's GPU presets are [not yet available](#start-from-the-catalog).
 
@@ -66,7 +66,7 @@ The **New Benchmark** wizard (My Benchmarks → New benchmark) picks one of your
 
 ## Choose a compute type
 
-**CPU** (default) is for harnesses whose agent calls a hosted model API: Anthropic, OpenAI, or your own inference endpoint (set its URL as a harness env var). **GPU** is for harnesses that serve a model inside the sandbox: install vLLM or Ollama in your install command and start it from your run command; the sandbox gets an NVIDIA GPU (A10G by default). All sandboxes have git, Python 3, and Node preinstalled.
+**CPU** (default) is for harnesses whose agent calls a hosted model API: Anthropic, OpenAI, or your own inference endpoint (set its URL as a harness env var). **GPU** is for harnesses that serve a model inside the sandbox: install vLLM or Ollama in your install command and start it from your run command; the sandbox gets an NVIDIA GPU. All sandboxes have git, Python 3, and Node preinstalled.
 
 ## Send traces explicitly
 
@@ -93,7 +93,7 @@ A GPU harness that serves the model in-sandbox can be launched from the **Models
 
 ## Limits
 
-Runs are capped at 1 hour of sandbox time. Results are capped at 256 KB, the stored log tail at 16 KB, and a harness's Tasks field at 512 KB. An organization can have 4 benchmark runs in flight and 24 in any 24-hour window; past either cap the launch is refused with a clear message. The harness's git repo is checked at launch: a repo that 404s or needs access you do not have refuses the launch instead of failing mid-run. A non-zero exit code from your run command marks the run failed. Tasks and task groups form from the run's sessions like any other traffic. Runs in Belvedir's managed Harbor workspace have extra conditions, checked before launch; see [Run with Harbor](/benchmarks/harbor).
+Runs are capped at 1 hour of sandbox time. Results are capped at 256 KB, the stored log tail at 16 KB, and a harness's Tasks field at 512 KB. An organization has a cap on concurrent and daily benchmark runs; past either cap the launch is refused with a clear message. The harness's git repo is checked at launch: a repo that 404s or needs access you do not have refuses the launch instead of failing mid-run. A non-zero exit code from your run command marks the run failed. Tasks and task groups form from the run's sessions like any other traffic. Runs in Belvedir's managed Harbor workspace have extra conditions, checked before launch; see [Run with Harbor](/benchmarks/harbor).
 
 ## Pricing
 

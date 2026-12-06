@@ -31,7 +31,7 @@ const res = await router.chat.completions.create(
 
 Bare ids from provider-native SDKs are normalized (`claude-sonnet-5`, `grok-4.6`), so a call site migrated from another SDK keeps the id it already names. OpenAI's pro and codex families are refused with a `400` naming the base chat model (or a chat-latest variant) to use instead.
 
-Client-side routing overrides (`models`, `route`, `plugins`, `transforms`, `web_search_options`) are ignored: the routed `model` is the only routing input.
+Client-side routing parameters in the body are ignored: `model` is the only routing input.
 
 ## Your own endpoints
 
@@ -61,7 +61,7 @@ Which model served the call comes back in `model` on the response body and in th
 
 Every response carries the standard OpenAI `usage` block: `prompt_tokens`, `completion_tokens`, `total_tokens`, plus whatever detail the provider reports (for example `prompt_tokens_details.cached_tokens`). Non-streamed calls carry it on the body; streamed calls get it on the final chunk. When **Token compression** ran, the counts are what the model actually received.
 
-What the call cost comes back as `usage.cost` (USD, a number) on the body and in the `x-belvedir-cost` header; streamed calls carry `usage.cost` on the final usage chunk. It is the amount billed to your organization for that call, at the model's per-token rate from the Pricing page (**Inference → Pricing**) or the provider's reported cost for models billed that way. Cached input is priced at the cache-read rate. Calls served from your own registered endpoint report `0`. A model with no known price omits the field, and the usage page shows it unpriced. When a server-side retry fired, the metered first attempt also bills, and `usage.cost` covers only the answer you received.
+What the call cost comes back as `usage.cost` (USD, a number) on the body and in the `x-belvedir-cost` header; streamed calls carry `usage.cost` on the final usage chunk. It is the amount billed to your organization for that call, at the rates on the Pricing page (**Inference → Pricing**). Cached input is priced at the cache-read rate. Calls served from your own registered endpoint report `0`. A model with no known price omits the field, and the usage page shows it unpriced. When a server-side retry fired, the metered first attempt also bills, and `usage.cost` covers only the answer you received.
 
 Calls are attributed to the calling API key and draw on your organization's balance; an organization with no balance and no card gets `402` before any model is called.
 
@@ -71,14 +71,14 @@ Under **Token compression** (a per-project toggle under **Project Permissions**,
 
 ## Reasoning controls
 
-Belvedir may turn thinking off on calls with a small `max_tokens` (or `max_completion_tokens`) or on calls routed to the Small tier; set `reasoning`, `reasoning_effort`, or `chat_template_kwargs` yourself to override. Your setting is translated to what the serving model accepts, and an off setting (`none`, `minimal`, `enable_thinking: false`, `thinking: {"type": "disabled"}`) becomes that model's off-switch. Graded effort levels are honored on OpenAI reasoning models and on open models that support them; Claude models on this endpoint honor only off, Claude Fable 5.1 and Claude Opus 5.5 never run with thinking off, and Grok's reasoning is fixed per model id.
+Belvedir may turn thinking off on some calls; set `reasoning`, `reasoning_effort`, or `chat_template_kwargs` yourself to override. Your setting is translated to what the serving model accepts, and an off setting (`none`, `minimal`, `enable_thinking: false`, `thinking: {"type": "disabled"}`) becomes that model's off-switch. Graded effort levels are honored on OpenAI reasoning models and on open models that support them; Claude models on this endpoint honor only off, Claude Fable 5.1 and Claude Opus 5.5 never run with thinking off, and Grok's reasoning is fixed per model id.
 
 ## Server-side retries
 
 When Belvedir retried a call rather than return an empty answer, the response says so in `x-belvedir-retry`:
 
-- **`thinking-disabled`**: a reasoning model returned an empty answer after spending its budget on reasoning, and was retried once with thinking off.
-- **`content-filter-fallback`**: a model the router chose returned an empty answer (`finish_reason: "content_filter"`), and the call was retried on another tier of your router. If your code named the model, you get that model's verdict unretried.
+- **`thinking-disabled`**: the call was retried once with thinking off.
+- **`content-filter-fallback`**: the call was retried on another model of your router. A call that names its model is not retried this way.
 - **`tool-choice-auto`**: the serving model rejects forced tool choice, so the call was sent with `tool_choice: "auto"`; see [Capabilities and limits](/inference/capabilities#what-belvedir-cannot-do).
 
 With **Smart routing** off, the content-filter fallback never switches models.

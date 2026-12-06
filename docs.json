@@ -37,7 +37,7 @@
         "tab": "Documentation",
         "groups": [
           {
-            "group": "Get started",
+            "group": "Overview",
             "pages": [
               "index",
               "quickstart",
@@ -46,34 +46,12 @@
             ]
           },
           {
-            "group": "Node SDK",
+            "group": "Data",
             "pages": [
               "sdk/installation",
               "sdk/configuration",
-              "sdk/supported-providers"
-            ]
-          },
-          {
-            "group": "Guides",
-            "pages": [
-              "guides/nextjs",
-              "guides/ai-sdk",
-              "guides/custom-agent-loops",
-              "guides/background-workers",
-              "guides/otel-agents",
+              "sdk/supported-providers",
               "importing-traces"
-            ]
-          },
-          {
-            "group": "Inference",
-            "pages": [
-              "inference/route-your-calls",
-              "inference/models",
-              "inference/mixture-of-models",
-              "inference/capabilities",
-              "inference/playground",
-              "inference/hosted",
-              "inference/local-models"
             ]
           },
           {
@@ -92,11 +70,33 @@
             ]
           },
           {
+            "group": "Inference",
+            "pages": [
+              "inference/route-your-calls",
+              "inference/models",
+              "inference/mixture-of-models",
+              "inference/capabilities",
+              "inference/playground",
+              "inference/hosted",
+              "inference/local-models"
+            ]
+          },
+          {
             "group": "Resources",
             "pages": [
               "cli",
               "data-handling",
               "troubleshooting/common-issues"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/nextjs",
+              "guides/ai-sdk",
+              "guides/custom-agent-loops",
+              "guides/background-workers",
+              "guides/otel-agents"
             ]
           }
         ]
