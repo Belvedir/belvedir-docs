@@ -22,6 +22,20 @@ curl https://platform.belvedir.ai/api/v1/traces \
 
 Both headers are accepted on every endpoint. Choose whichever fits your HTTP client.
 
+## Permissions and expiration
+
+When you create a key on the **API Keys** page you can limit what it does and how long it lasts. Both are optional; a key with neither behaves as keys always have.
+
+| Permission | Accepted on |
+|---|---|
+| Full access (default) | Every endpoint |
+| Traces only | Sending traces and reporting [outcomes](/api-reference/outcomes) |
+| Inference only | [Chat completions](/api-reference/chat-completions), [Messages](/api-reference/messages), [embeddings](/api-reference/embeddings) and [batches](/api-reference/batches) |
+
+A key used outside its permission gets `403` with a message saying what the key is for (`401` on the batch endpoints).
+
+Expiration can be never (the default), 7, 30 or 90 days, or 1 year from creation. An expired key gets `401`, like a revoked one, and shows as **Expired** on the API Keys page. Permissions and expiration are fixed at creation: to change them, create a new key and revoke the old one.
+
 ## Anthropic SDK clients
 
 The Anthropic SDK sends `x-api-key` when you set `apiKey` (or `ANTHROPIC_API_KEY`) and `Authorization: Bearer` when you set `authToken` (or `ANTHROPIC_AUTH_TOKEN`); Belvedir accepts either, so both env vars work as the key carrier with `ANTHROPIC_BASE_URL=https://platform.belvedir.ai/api`. See [Messages](/api-reference/messages).

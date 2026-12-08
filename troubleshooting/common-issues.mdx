@@ -14,7 +14,7 @@ If your app still imports `@fractalresearch/loop`, `fractal-loop`, `@belvedir/lo
 
 ## Ingest or the router returns 402 or 429
 
-Neither is a code bug. (A `401` is different: the key is unknown or revoked. Check that the request carries a current `bv_live_` key from this project's **API Keys** page.)
+Neither is a code bug. (A `401` is different: the key is unknown, revoked or expired. Check that the request carries a current `bv_live_` key from this project's **API Keys** page. A `403` means the key's permission does not cover the endpoint, for example an Inference only key sending traces; see [Authentication](/api-reference/authentication).)
 
 A `402` from the router means the organization's credit balance is used up. Buy credits on **Organization Settings → Billing**, or turn on **Auto reload** or pay as you go there with a saved card (saving a card alone does not restore traffic). A `402` from trace ingest means the project is not attached to an organization with billing: create one for it under **Organizations**. Trace ingestion itself is not billed.
 
