@@ -8,6 +8,8 @@ Fine-tune an open model on your own data: a dataset you upload, imported convers
 
 Training compute is your choice in the setup wizard: the **managed fleet** (the default; training data is sent there for the run) or **Private (our GPUs)**, which keeps training data on Belvedir's own hardware. [Data handling](/data-handling) covers the per-project gates on what training may read.
 
+A managed-fleet run that fails is refunded. Where the base model can train on more than one fleet, Belvedir then retries it once automatically as a new run; the failed run stays in the list with a note saying so.
+
 ## What it trains on
 
 Successful tasks that captured both an input and an output, shown as the example count on the **Training** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. The **Training Sets** page (Data section, below Task Groups) shows exactly what a run on each task group would see: the group's successful tasks, minus the holdout and what cleaning removes. Open a set to browse its examples.
@@ -26,7 +28,7 @@ Pick one per run, from the dashboard, the CLI (`belvedir train <project> --metho
 
 The base model picker in the setup wizard lists what your training compute can train.
 
-- **Managed fleet**: Qwen 3.5 9B (the default), plus Qwen 3.5 4B, Qwen 3 8B, Qwen 3.5 9B Base, Qwen 3.8 27B, Qwen 3.6 35B, Qwen 3.5 35B Base, Qwen 3.5 397B, DeepSeek V4.1 Flash, Kimi K2.6, GLM 5.3 Flash, Nemotron 3.5 Lightning 30B, Nemotron 3 Super 120B, Nemotron 3.5 Super VL 120B, Nemotron 3 Ultra 550B, GPT-OSS 20B, and GPT-OSS 120B.
+- **Managed fleet**: Qwen 3.5 9B (the default), plus Qwen 3.5 4B, Qwen 3 8B, Qwen 3.5 9B Base, Qwen 3.8 27B, Qwen 3.6 35B, Qwen 3.5 35B Base, Qwen 3.5 122B, Qwen 3.5 397B, DeepSeek V4.1 Flash, Kimi K2.6, GLM 5.3 Flash, Nemotron 3.5 Lightning 30B, Nemotron 3 Super 120B, Nemotron 3.5 Super VL 120B, Nemotron 3 Ultra 550B, GPT-OSS 20B, and GPT-OSS 120B.
 - **Private GPUs**: Qwen 2.5 7B Instruct and Llama 3.1 8B Instruct. Llama is gated on HuggingFace, so a run on it asks for an HF token; the token is used only for that run and never stored.
 
 Fine-tunes of Qwen 3.5 9B, Qwen 2.5 7B Instruct, and Llama 3.1 8B Instruct run in the playground and in benchmarks. The other bases are train-and-download: the adapter is yours to download and host, and it does not run in the playground or in benchmarks.
