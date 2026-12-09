@@ -141,7 +141,7 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
+      "label": "Platform",
       "href": "https://platform.belvedir.ai"
     }
   },
