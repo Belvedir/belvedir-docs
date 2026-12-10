@@ -1,5 +1,6 @@
 /* Matches the platform's type: Figtree, light body, medium tight headings,
-   black-on-white selection, and the same system mono stack. Fonts and colors
+   black-on-white selection, the same system mono stack, and the platform's
+   boxes (hairline border, 0.5rem corners, a soft shadow). Fonts and colors
    themselves are set in docs.json; this file only covers what it cannot.
 
    Mintlify's markup is not a stable API. Every selector below targets an id,
@@ -17,6 +18,56 @@
   :root {
     --content-width: 44rem;
   }
+}
+
+/* ---------- The platform's palette ---------- */
+
+/* Same values as the platform's globals.css. The page itself stays white
+   (black in dark mode) with Mintlify's straight layout: a rounded floating
+   frame on a sand page was tried Dec 10 2026 and rejected. Only the boxes
+   borrow the platform's look. */
+:root {
+  --bv-card: #ffffff;
+  --bv-rule: #e8e8e8;
+  --bv-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 2px 6px rgb(0 0 0 / 0.05);
+}
+
+.dark {
+  --bv-card: #171717;
+  --bv-rule: #2e2e2e;
+  --bv-shadow: none; /* dark boxes stay flat and border-led */
+}
+
+/* ---------- Boxes: white, hairline, softly lifted ---------- */
+
+.code-block,
+.callout,
+#search-bar-entry,
+#pagination,
+.mdx-content .card,
+.mdx-content [data-component-part="card-content-container"] {
+  border-color: var(--bv-rule) !important;
+}
+
+.code-block,
+#search-bar-entry {
+  background-color: var(--bv-card) !important;
+  box-shadow: var(--bv-shadow) !important;
+}
+
+/* The platform's control radius. */
+#search-bar-entry,
+#pagination {
+  border-radius: 0.5rem !important;
+}
+
+#pagination {
+  background-color: transparent !important;
+}
+
+/* The code area inside a block paints its own fill; let the box's show. */
+.code-block [data-component-part="code-block-root"] {
+  background-color: transparent !important;
 }
 
 body {
@@ -123,8 +174,9 @@ b {
 
 /* ---------- Code blocks ---------- */
 
+/* 0.5rem is the platform's card radius. */
 .code-block {
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
 }
 
 /* ---------- Callouts ---------- */
@@ -132,9 +184,10 @@ b {
 /* Monochrome, like the rest of the site: no green tips or blue notes. A
    warning keeps a dark left rule so it still reads as one. */
 .callout {
-  border-radius: 0.75rem;
-  border-color: rgba(10, 10, 10, 0.08) !important;
-  background-color: #fafafa !important;
+  border-radius: 0.5rem;
+  border-color: var(--bv-rule) !important;
+  background-color: var(--bv-card) !important;
+  box-shadow: var(--bv-shadow);
 }
 
 .callout [data-component-part="callout-content"],
@@ -145,8 +198,8 @@ b {
 }
 
 .dark .callout {
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  background-color: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--bv-rule) !important;
+  background-color: var(--bv-card) !important;
 }
 
 .dark .callout [data-component-part="callout-content"],
