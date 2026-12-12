@@ -40,7 +40,7 @@ belvedir members my-org              # roster + pending invites
 belvedir access my-agent             # per-member project access
 belvedir balance [my-org]            # organization credit balance
 belvedir billing my-org              # the org's credit ledger
-belvedir github                      # connected GitHub accounts
+belvedir github                      # GitHub accounts connected to your organizations
 belvedir help                        # every command and flag
 ```
 
@@ -61,7 +61,7 @@ belvedir projects delete my-agent --yes   # org owner only
 belvedir keys revoke <key-id>
 belvedir keys rename <key-id> production
 belvedir repos add my-agent you/agent     # project repository access (repos remove to drop it)
-belvedir github connect                   # opens the GitHub App install page
+belvedir github connect                   # opens Organization Settings → Integrations (owner or admin)
 belvedir outcome my-agent <session-id> fail
 ```
 
