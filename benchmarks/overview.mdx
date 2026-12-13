@@ -34,7 +34,7 @@ BELVEDIR_GRADING       # "pass@1" (average success over attempts),
 
 Drivers written against the legacy `FRACTAL_*` names keep working; see [Migrating from Fractal](/migrating-from-fractal). If the task-set file cannot be downloaded at startup, the run fails with a `belvedir:` note rather than running taskless.
 
-Harness env variables are yours to define, with one restriction: build and loader variables that change how the sandbox itself installs or runs (`PATH`, `HOME`, proxy settings) are refused when you save the harness, and the error names the key. Put that configuration in your install command instead.
+Harness env variables are yours to define. A few that would change how the sandbox itself installs or runs (such as `PATH`) are refused when you save the harness, and the error names the key; put that configuration in your install command instead.
 
 ### Report a score
 
@@ -44,7 +44,7 @@ Before exiting, write `results.json` at the repo root with a top-level numeric `
 { "score": 0.85, "passed": 17, "failed": 3 }
 ```
 
-A score in (1, 100] is read as a percentage and divided by 100, with a `belvedir:` note in the run's log tail; a negative score, one past 100, or exiting 0 without a numeric score fails the run. Belvedir records the model the run was launched with as `results.model`; a `model` field your harness writes is informational, and if it disagrees with the launch configuration it is kept as `results.model_reported` with a note in the log tail. Runs attributed to a fine-tuned model's name appear in that model's **View benchmarks** panel on the **Models** page.
+A score between 1 and 100 is read as a percentage; a negative score, one past 100, or exiting 0 without a numeric score fails the run. Belvedir records the model the run was launched with as `results.model`. Runs attributed to a fine-tuned model's name appear in that model's **View benchmarks** panel on the **Models** page.
 
 ## Which model runs
 

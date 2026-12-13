@@ -18,7 +18,7 @@ Neither is a code bug. (A `401` is different: the key is unknown, revoked or exp
 
 A `402` from the router means the organization's credit balance is used up. Buy credits on **Organization Settings → Billing**, or turn on **Auto reload** or pay as you go there with a saved card (saving a card alone does not restore traffic). A `402` from trace ingest means the project is not attached to an organization with billing: create one for it under **Organizations**. Trace ingestion itself is not billed.
 
-A `429` is the per-key rate limit. Ingest and outcome reports allow 2 requests per second sustained with a burst of 120; ingest additionally allows 20 new sessions per second with a burst of 2,000 (an exporter that stamps a fresh session id on every span trips that one). The router allows 25 requests per second with a burst of 300. Back off for the `Retry-After` seconds and retry.
+A `429` is the per-key rate limit. Back off for the `Retry-After` seconds and retry. Trace ingest also limits new session ids per second, so an exporter that stamps a fresh session id on every span trips that one. The numbers are on [Capabilities and limits](/inference/capabilities#operational-limits).
 
 ## No traces appearing on Vercel
 
@@ -30,23 +30,11 @@ export const runtime = 'nodejs'
 
 ## I see HTTP spans but no anthropic.chat / openai.chat span
 
-The patch didn't take. This happens when the LLM SDK was imported before `initialize()` ran. In Next.js, keep initialization in `instrumentation.ts` (not a route file) and restart `next dev`. If you see the `initialize() ran after ... was imported` warning on startup, that's the cause. In a plain CommonJS Node process, call `initialize()` at the very top of your entry file, before importing OpenAI/Anthropic.
+The LLM SDK was loaded in a way `initialize()` could not patch. The fix depends on where the app runs:
 
-In an ESM entry point (`.mjs`, or `"type": "module"` in `package.json`) the same failure happens **with no warning at all**: static imports hoist above the `initialize()` call and dynamic `import()` bypasses the require hook, so auto-instrumentation never sees the LLM SDK. In ESM, always pass the SDKs via `instrumentModules`.
-
-In Next.js there's a second cause: the bundler inlines the LLM SDK into the route, or loads it as an ES module; either way the `require()` hook auto-instrumentation relies on never fires, even with `serverExternalPackages` set. The reliable fix is to pass your LLM SDKs to `initialize()` via `instrumentModules` so they are patched directly, no matter how they were loaded:
-
-```ts
-// instrumentation.ts
-const openai = await import("openai");
-const anthropic = await import("@anthropic-ai/sdk");
-initialize({
-  apiKey: process.env.BELVEDIR_API_KEY!,
-  instrumentModules: { openAI: openai.OpenAI, anthropic },
-});
-```
-
-**Also keep the LLM SDKs and `belvedir` itself external** (`serverExternalPackages` on Next 15 and later; `experimental.serverComponentsExternalPackages` on Next 13/14, where the Next 15 key is silently ignored). An inlined copy is patched or flushed separately from the one your routes use, so spans drop with no error. Setup is in the [Next.js guide](/guides/nextjs#keep-llm-sdks-external).
+- **Plain CommonJS Node**: call `initialize()` at the very top of your entry file, before importing OpenAI or Anthropic. An `initialize() ran after ... was imported` warning on startup confirms this cause.
+- **ESM entry point** (`.mjs`, or `"type": "module"` in `package.json`): there is no warning. Pass your LLM SDKs to `initialize()` via `instrumentModules`; see [Trace a Node agent](/quickstart#esm-and-bundled-code-pass-instrumentmodules).
+- **Next.js**: initialize in `instrumentation.ts` (not a route file), always pass `instrumentModules`, and keep the LLM SDKs and `belvedir` itself in `serverExternalPackages` (`experimental.serverComponentsExternalPackages` on Next 13/14, where the Next 15 key is silently ignored). Then restart `next dev`. The setup is in the [Next.js guide](/guides/nextjs).
 
 ## AI SDK app (the `ai` package) produces no LLM spans
 
@@ -66,7 +54,7 @@ Serverless functions (Vercel, Lambda, Cloud Functions) can freeze or exit as soo
 
 ## Traces show up but no tasks or task groups
 
-Tasks and task groups only form for work wrapped in `withSession` (Python: `session()`). Make sure your agent runs inside it, and give the session a short period of inactivity: segmentation only runs once a session goes quiet. See [How it works](/how-it-works). A `withSession` call with no session id logs a warning; spans without a session never form tasks.
+Tasks and task groups only form for work wrapped in `withSession` (Python: `session()`). Make sure your agent runs inside it, and give the session a short period of inactivity: segmentation only runs once a session goes quiet. See [How conversations become tasks](/how-it-works). A `withSession` call with no session id logs a warning; spans without a session never form tasks.
 
 ## `reportOutcome` returns false (or `POST /api/v1/outcomes` returns 404)
 

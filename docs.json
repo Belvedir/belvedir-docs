@@ -37,28 +37,25 @@
         "tab": "Documentation",
         "groups": [
           {
-            "group": "Overview",
+            "group": "Get started",
             "pages": [
-              "index",
+              "index"
+            ]
+          },
+          {
+            "group": "Data",
+            "pages": [
+              "importing-data",
+              "dataset-format",
               "how-it-works"
             ]
           },
           {
             "group": "Training",
             "pages": [
+              "training/first-model",
               "training/overview",
               "training/optimization-loops"
-            ]
-          },
-          {
-            "group": "Data sources",
-            "pages": [
-              "importing-data",
-              "quickstart",
-              "sdk/python",
-              "sdk/installation",
-              "sdk/configuration",
-              "sdk/supported-providers"
             ]
           },
           {
@@ -77,26 +74,37 @@
               "inference/mixture-of-models",
               "inference/capabilities",
               "inference/playground",
-              "inference/hosted",
+              "inference/hosted"
+            ]
+          },
+          {
+            "group": "Tracing",
+            "pages": [
+              "tracing",
+              "quickstart",
+              "sdk/python",
+              "sdk/configuration",
+              "sdk/supported-providers",
+              "guides/nextjs",
+              "guides/ai-sdk",
+              "guides/custom-agent-loops",
+              "guides/background-workers",
+              "guides/otel-agents",
               "inference/local-models"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "organizations",
+              "data-handling"
             ]
           },
           {
             "group": "Resources",
             "pages": [
               "cli",
-              "data-handling",
               "troubleshooting/common-issues"
-            ]
-          },
-          {
-            "group": "Guides",
-            "pages": [
-              "guides/nextjs",
-              "guides/ai-sdk",
-              "guides/custom-agent-loops",
-              "guides/background-workers",
-              "guides/otel-agents"
             ]
           }
         ]
@@ -165,6 +173,10 @@
     {
       "source": "/importing-traces",
       "destination": "/importing-data"
+    },
+    {
+      "source": "/sdk/installation",
+      "destination": "/quickstart"
     }
   ]
 }

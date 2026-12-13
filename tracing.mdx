@@ -1,0 +1,30 @@
+---
+title: "Trace your agent"
+sidebarTitle: "Trace your agent"
+description: "Use a running agent's live traffic as a data source. Pick the setup that matches how your agent is built."
+---
+
+Live traffic from an agent you run is one of Belvedir's data sources, next to [uploaded datasets and imported history](/importing-data). Once the agent is connected, each run arrives as a conversation and feeds tasks, task groups, and training sets like any other data.
+
+## Pick your setup
+
+| Your agent | Start here |
+| --- | --- |
+| Node.js or TypeScript | [Trace a Node agent](/quickstart) |
+| Python | [Trace a Python agent](/sdk/python) |
+| A Next.js app | [Next.js and Vercel](/guides/nextjs) |
+| Built on the AI SDK (the `ai` package) | [AI SDK and AI Gateway](/guides/ai-sdk) |
+| A hand-rolled agent loop | [Custom agent loops](/guides/custom-agent-loops) |
+| Work that runs in queues, workers, or threads | [Background workers](/guides/background-workers) |
+| An agent you didn't write, or anything that speaks OpenTelemetry | [Agents without the SDK](/guides/otel-agents) |
+| Calls a local or self-hosted model | [Local and hosted models](/inference/local-models) |
+
+[Providers](/sdk/supported-providers) lists which LLM libraries and call styles are captured, and [Configuration](/sdk/configuration) covers every SDK option.
+
+## What every setup needs
+
+- **Sessions.** Wrap each agent run in a session so its calls can be segmented into tasks. Traffic without a session is stored but never forms tasks.
+- **A flush before short-lived processes exit.** Serverless handlers, scripts, and queue jobs must flush before they return; see [Flush on serverless](/sdk/configuration#flush-on-serverless).
+- **Outcomes, when you know them.** Report whether a session really worked and a failed one stays out of training data; see [Outcomes](/api-reference/outcomes).
+
+Prompts and completions are stored as your instrumentation sends them. [Data handling](/data-handling) covers what is kept and how to limit it.

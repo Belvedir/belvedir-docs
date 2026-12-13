@@ -8,7 +8,7 @@ Apps built on the [AI SDK](https://ai-sdk.dev) (the `ai` package) work with Belv
 
 ## 1. Initialize Belvedir before importing the AI SDK
 
-`initialize()` must run before the AI SDK loads, the same [init-order rule](/sdk/installation) as every Node integration. In Next.js, initialize from `instrumentation.ts` ([Next.js guide](/guides/nextjs)); in an ESM entry point, import the AI SDK dynamically after `initialize()`:
+`initialize()` must run before the AI SDK loads, the same [init-order rule](/quickstart#3-initialize-before-importing-your-llm-sdk) as every Node integration. In Next.js, initialize from `instrumentation.ts` ([Next.js guide](/guides/nextjs)); in an ESM entry point, import the AI SDK dynamically after `initialize()`:
 
 ```ts
 import { initialize, withSession, flush } from "belvedir";

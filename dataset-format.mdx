@@ -1,0 +1,75 @@
+---
+title: "Dataset format"
+sidebarTitle: "Dataset format"
+description: "The file shapes Belvedir accepts when you upload your own data: JSONL, JSON, and CSV, with an example of each."
+---
+
+Upload a file on **Data → Import Data** (or from the shell; see [Importing data](/importing-data)). The format is read from the file extension: `.jsonl` (or `.ndjson`), `.json`, or `.csv`.
+
+Every file is read as a set of conversations. A conversation is a list of messages, each with a role (`user`, `assistant`, `system`, or `tool`) and its content. Field and column names are not case-sensitive.
+
+## JSONL
+
+One conversation per line, in the OpenAI messages shape:
+
+```json
+{"messages": [{"role": "system", "content": "You are a support agent."}, {"role": "user", "content": "Where is my order?"}, {"role": "assistant", "content": "It shipped yesterday."}]}
+```
+
+Or one exchange per line, as an input and an output:
+
+```json
+{"input": "Where is my order?", "output": "It shipped yesterday."}
+```
+
+These field pairs are read as one user message and one assistant reply:
+
+| User side | Assistant side |
+| --- | --- |
+| `input` | `output` |
+| `inputs` | `outputs` |
+| `prompt` | `response` |
+| `prompt` | `completion` |
+| `question` | `answer` |
+| `user` | `assistant` |
+
+Two optional fields apply to either shape:
+
+- **A conversation id** (`id`, `session_id`, `conversation_id`, `thread_id`, or `session`): lines that share an id are joined into one conversation, in file order.
+- **A timestamp** (`timestamp`, `created_at`, `time`, or `date`): when the conversation happened.
+
+A line that is not valid JSON stops the upload, and the error names the line.
+
+## JSON
+
+A `.json` file holds the same content as one document. Any of these works:
+
+- An array of conversation objects, each shaped like a JSONL line above.
+- An array of message arrays, one conversation per inner array.
+- A single array of messages, read as one conversation.
+
+## CSV
+
+The first row is the header. Two layouts are recognized:
+
+**One exchange per row.** Use any column pair from the table above. Each row is its own conversation unless a `session_id`, `conversation_id`, `thread_id`, or `session` column groups rows together.
+
+```csv
+session_id,input,output
+order-17,Where is my order?,It shipped yesterday.
+order-17,Can I change the address?,"Yes, until it leaves the depot."
+```
+
+**One message per row.** Use a `role` column and a `content` column (`message` or `text` also work). Rows that share a value in one of those same id columns form one conversation; with no id column, the whole file is one conversation.
+
+```csv
+session_id,role,content
+order-17,user,Where is my order?
+order-17,assistant,It shipped yesterday.
+```
+
+## What makes a usable example
+
+- **Both sides present.** Training uses examples that have an input and an output, so each conversation needs a user message and an assistant reply.
+- **Outcomes come from the conversation.** A file has no column for marking an example good or bad. Belvedir judges each task's outcome from the conversation itself, and training uses the successful ones.
+- **Enough of them.** A training run needs at least 200 successful examples. The **Training Sets** page shows the count; see [LoRA finetuning](/training/overview#what-it-trains-on).

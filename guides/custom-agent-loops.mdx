@@ -24,7 +24,7 @@ grep -rn "api.openai.com\|api.anthropic.com\|openrouter.ai\|embeddings" src/
 
 ## Check what is captured
 
-Not every call style is captured; the table on [Providers](/sdk/supported-providers#what-is-captured) says which are. A client-SDK call site has exactly one capture path, so if `initialize()` didn't run before that library was imported there is no HTTP-level fallback ([init-order rule](/sdk/installation)).
+Not every call style is captured; the table on [Providers](/sdk/supported-providers#what-is-captured) says which are. A client-SDK call site has exactly one capture path, so if `initialize()` didn't run before that library was imported there is no HTTP-level fallback ([init-order rule](/quickstart#3-initialize-before-importing-your-llm-sdk)).
 
 ## Place the session, then the tasks
 

@@ -1,0 +1,52 @@
+---
+title: "Train your first model"
+sidebarTitle: "Train your first model"
+description: "Take a project from data to a fine-tuned open model you can test, deploy, and serve."
+---
+
+This walkthrough fine-tunes an open model on your project's data. Each step links to the page that covers it in full.
+
+<Steps>
+  <Step title="Bring your data">
+    Create a project, then give it data from any mix of sources: upload a file or import history with [Importing data](/importing-data) (file shapes are on [Dataset format](/dataset-format)), or connect a running agent with [Trace your agent](/tracing).
+  </Step>
+  <Step title="Check you have enough examples">
+    Training needs at least 200 successful examples, each with an input and an output. Open **Training Sets** in the dashboard's Data section: it shows, per task group, exactly what a run would train on. If the count is short, bring in more data.
+  </Step>
+  <Step title="Set up training">
+    Open **Training → Loops → Make a loop**. The wizard has four steps:
+
+    1. **Receive traces**: choose which of the project's data sources training may use.
+    2. **Define what to improve**: describe the goal in your own words.
+    3. **Choose your approach**: select **Train a model**, then pick the training compute (the **managed fleet** or **Private (our GPUs)**) and a base model.
+    4. **Launch**: shows whether the project has enough examples yet.
+
+    The choices are explained on [LoRA finetuning](/training/overview).
+  </Step>
+  <Step title="Start the run">
+    Launch the run from the [CLI](/cli):
+
+    ```bash
+    npm install -g @belvedir/cli
+    belvedir login
+    belvedir train my-agent
+    ```
+
+    That starts supervised fine-tuning, the default method. `--method`, `--base`, and `--group` pick another method, another base model, or a single task group; see [Training methods](/training/overview#training-methods). Training runs are not billed.
+  </Step>
+  <Step title="Watch it finish">
+    **Training → Overview** lists the project's runs. Open a run for its loss curve, example count, evaluation loss, configuration, and log. `belvedir runs my-agent` shows the same list from the shell.
+  </Step>
+  <Step title="Test the model">
+    The finished model appears on the **Models** page. Click **Run inference** to chat with it, or use the same session as an API endpoint from your own code; see [Test a fine-tuned model](/training/overview#test-a-fine-tuned-model).
+  </Step>
+  <Step title="Deploy and serve it">
+    Click **Deploy** to put the model on an endpoint in your own account, or download the adapter and host it yourself; see [Deploy a fine-tuned model](/training/overview#deploy-a-fine-tuned-model). Register the endpoint under [Cloud Inference](/inference/hosted) so Belvedir's router can serve it.
+  </Step>
+</Steps>
+
+## Next steps
+
+- [Environments](/benchmarks/environments) score the model on held-out tasks from your own data.
+- [Auto-training](/training/overview#auto-training) repeats your last completed run as new data arrives.
+- [Optimization loops](/training/optimization-loops) improve your agent's prompts and code from the same data.

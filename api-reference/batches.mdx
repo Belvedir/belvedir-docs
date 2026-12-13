@@ -120,10 +120,9 @@ A submission whose every provider portion is refused returns `502` with the prov
 
 | Limit | Value |
 | --- | --- |
-| Submissions and upload requests | 30 per minute per API key, burst 30 (`429`) |
-| Status polls | 60 per minute per API key, burst 120 (`429`); results reads are not limited |
+| Submissions, upload requests and status polls | rate-limited per API key (`429`); results reads are not limited. The numbers are on [Capabilities and limits](/inference/capabilities#operational-limits) |
 | `custom_id` | 1 to 64 characters, unique within the batch |
 | `idempotency_key` | up to 128 characters, unique per project |
 | Inline body | about 4.5 MB per request (`413`); larger submissions go through the upload flow |
 
-When batch capacity is momentarily full, submission returns a retryable `503`; retry after the `Retry-After` header. The one-page summary of every inference limit is on [Capabilities and limits](/inference/capabilities).
+When batch capacity is momentarily full, submission returns a retryable `503`; retry after the `Retry-After` header.

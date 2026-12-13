@@ -1,0 +1,41 @@
+---
+title: "Organizations and permissions"
+sidebarTitle: "Organizations and permissions"
+description: "How organizations, projects, and roles fit together: who can do what, inviting people, limiting project access, and the per-project switches."
+---
+
+Your account can belong to several organizations. An organization holds projects and is what gets billed. A project holds its own API keys, data, models, and training loops.
+
+## Roles
+
+Every organization has one owner, plus any number of admins and members.
+
+| Role | What they can do |
+| --- | --- |
+| Owner | Everything in the organization |
+| Admin | Everything the owner can, except delete a project, delete the organization, remove the owner, or change the owner's role |
+| Member | Work in the organization's projects. Members cannot invite or remove people or change roles |
+
+## Invite people
+
+On the organization's **People** page, an owner or admin enters an email address, picks **Member** or **Admin**, and clicks **Invite**. The invitee receives a link by email, signs in with that same email address, and accepts. From the shell: `belvedir members invite my-org teammate@example.com --role member`.
+
+An owner or admin can remove a person or change their role from the same page.
+
+## Limit a member to certain projects
+
+Every member can open every project in the organization by default. To change that, open the menu on the member's row of the **People** page, choose **Project access**, and turn individual projects off. A project turned off for a member no longer appears for them at all. From the shell: `belvedir access set my-agent <user-id> off`.
+
+## Move ownership
+
+The owner can hand the organization to an existing member with **Move Owner**, on the owner's own row of the **People** page. The previous owner stays in the organization as an admin.
+
+## Per-project switches
+
+Each project has its own switches under **Project Permissions**: **Chinese models**, **Smart routing**, **Automatic updates**, **Token compression**, **Model training**, and **Harness access**. What each one does is on [Data handling](/data-handling#the-per-project-controls-at-a-glance).
+
+API keys also belong to the project. A key can be limited to traces or to inference, and can expire; see [Authentication](/api-reference/authentication#permissions-and-expiration).
+
+## Billing
+
+Billing is per organization, under **Organization Settings → Billing**. Inference is billed per token at the rates on the Pricing page; training runs and benchmark runs are not billed.

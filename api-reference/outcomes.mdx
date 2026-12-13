@@ -17,4 +17,4 @@ A report for a session the platform hasn't seen yet returns 404; call `flush()` 
 
 ## Limits
 
-Rate limit: 2 requests per second sustained per API key, burst 120; `429` with a `Retry-After` header beyond it.
+Reports are rate-limited per API key: `429` with a `Retry-After` header beyond the limit. The numbers are on [Capabilities and limits](/inference/capabilities#operational-limits).

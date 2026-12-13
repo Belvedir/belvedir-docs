@@ -92,7 +92,7 @@ With **Smart routing** off, the content-filter fallback never switches models.
 | `402` | the project has no billing organization, or the organization has no balance and no card |
 | `403` | a Chinese-lab model on a project with **Chinese models** off (see [Data handling](/data-handling)) |
 | `413` | body over 1 MB |
-| `429` | rate limit: 25 requests per second sustained per API key with a burst of 300 by default; retry after a short backoff. Adjustable per organization, up to no limit at all: use **Speak to sales** on the Billing page |
+| `429` | the per-key rate limit; retry after a short backoff. The numbers are on [Capabilities and limits](/inference/capabilities#operational-limits). Adjustable per organization: use **Speak to sales** on the Billing page |
 | `502` | the upstream did not respond, or `gateway_redirect`: a registered endpoint answered with a redirect |
 
 Upstream provider errors are returned with the provider's status and body. The full limits table is on [Capabilities and limits](/inference/capabilities).

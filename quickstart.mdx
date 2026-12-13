@@ -1,12 +1,14 @@
 ---
 title: "Trace a Node agent"
 sidebarTitle: "Trace a Node agent"
-description: "Use your agent's live traffic as a data source: install the Node SDK, connect it to your app, and see conversations in your dashboard in under 5 minutes."
+description: "Use your agent's live traffic as a data source: install the Node SDK, initialize it before your LLM SDK, and wrap agent runs in sessions."
 ---
+
+The Belvedir Node SDK records your agent's LLM and tool calls with a single `initialize()` call. Coming from `@fractalresearch/loop`, `@belvedir/loop`, or `belvedir-loop`? See [Migrating from Fractal](/migrating-from-fractal).
 
 ## 1. Create a project
 
-Sign in to the platform and create a new project, one per agent you monitor. Copy the API key the **Quick Start** page shows you (the copy is recorded on the project's **API Keys** page), or create one under **Project Settings**, on the **API Keys** page; keys start with `bv_live_`. Save it somewhere secure; it won't be shown again.
+Sign in to the platform and create a new project, one per agent. Copy the API key the **Quick Start** page shows you (the copy is recorded on the project's **API Keys** page), or create one under **Project Settings**, on the **API Keys** page; keys start with `bv_live_`. Save it somewhere secure; it won't be shown again.
 
 ## 2. Install the SDK
 
@@ -16,7 +18,7 @@ npm install belvedir
 
 ## 3. Initialize before importing your LLM SDK
 
-`initialize()` patches your LLM client, so it must run **before the LLM SDK is imported**. Call it once at the top of your entry file:
+The SDK patches your LLM client the moment `initialize()` runs, so `initialize()` must run **before the LLM SDK is imported**. Call it once at process start. In a plain CommonJS Node process, that is the top of your entry file:
 
 ```ts
 import { initialize } from "belvedir";
@@ -29,7 +31,25 @@ initialize({
 // import OpenAI/Anthropic *after* initialize()
 ```
 
-In an ESM entry point or any bundled app, also pass the LLM SDKs you use via `instrumentModules`; see [Installation](/sdk/installation). In Next.js, put the call in `instrumentation.ts` and always pass `instrumentModules`; see the [Next.js guide](/guides/nextjs).
+Never call `initialize()` from inside a route or handler file: by then the LLM SDK is already imported and the patch won't take. In Next.js, the only place guaranteed to run first is `instrumentation.ts` at your project root; see the [Next.js guide](/guides/nextjs).
+
+### ESM and bundled code: pass `instrumentModules`
+
+In an ESM entry point (`.mjs`, or `"type": "module"` in `package.json`) and in any bundled environment (Next.js, webpack, esbuild), **always pass your LLM SDKs via `instrumentModules`**; auto-instrumentation produces no LLM spans there, with no warning. Pass only the SDKs you actually use; either the SDK class or the module namespace is accepted:
+
+```ts
+import { initialize } from "belvedir";
+import OpenAI from "openai";
+import * as anthropic from "@anthropic-ai/sdk";
+
+initialize({
+  apiKey: process.env.BELVEDIR_API_KEY!,
+  appName: "my-agent",
+  instrumentModules: { openAI: OpenAI, anthropic },
+});
+```
+
+In Next.js, also keep the LLM SDKs and `belvedir` itself out of your bundles with `serverExternalPackages`, so every bundle shares one runtime copy; see [Keep LLM SDKs external](/guides/nextjs#keep-llm-sdks-external).
 
 ## 4. Wrap agent work in sessions
 
@@ -51,7 +71,7 @@ await loop.withSession(
 );
 ```
 
-Without `withSession` you still get raw traces, but they can't be linked into sessions or segmented into tasks.
+Without `withSession` the spans are still stored, but they can't be linked into sessions or segmented into tasks.
 
 On serverless (Vercel, Lambda, Cloud Functions), `await flush()` before each handler returns, or the spans are silently lost; see [Flush on serverless](/sdk/configuration#flush-on-serverless):
 
@@ -63,32 +83,25 @@ await flush();
 return Response.json(result);
 ```
 
-## 5. Route your LLM calls through Belvedir (optional)
+## 5. View your tasks and task groups
 
-Belvedir can also execute your LLM calls. Point any OpenAI-compatible client at the router and use your Belvedir key in place of the provider key; keep the model each call already names.
-
-```ts
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: "https://platform.belvedir.ai/api/v1/route",
-  apiKey: process.env.BELVEDIR_API_KEY, // was OPENAI_API_KEY
-});
-```
-
-You are billed per token at the rates on the Pricing page. Anthropic SDK call sites point at a different base URL; [Route your calls](/inference/route-your-calls) has the setup for both.
-
-## 6. View your tasks and task groups
-
-Traces appear in the dashboard within seconds. Shortly after a session goes quiet, it is segmented into tasks: open **Tasks** to see each one and **Task Groups** to see tasks of the same type gathered together. [How it works](/how-it-works) explains the stages.
+Conversations appear in the dashboard within seconds. Shortly after a session goes quiet, it is segmented into tasks: open **Tasks** to see each one and **Task Groups** to see tasks of the same type gathered together. [How conversations become tasks](/how-it-works) explains the stages.
 
 <Tip>
 Working with a coding agent? The dashboard's **Quick Start** page has a **Copy prompt for AI** button. Paste the prompt into your coding agent and it installs the Belvedir skill into your codebase (as `.claude/skills/belvedir/SKILL.md`) and instruments the app for you. The same guide is at [platform.belvedir.ai/agents.md](https://platform.belvedir.ai/agents.md).
 </Tip>
 
+## Multiple apps and providers
+
+- **Several apps, one project.** Set a different `appName` per app; each app's traces carry it. To filter the Data pages per app, give each app its own API key.
+- **Several providers.** Pass every provider you use to `instrumentModules`, for example `{ openAI: openai.OpenAI, anthropic }`. Every span records which provider and model served it.
+- **Your API key stays server-side.** `instrumentation.ts` and your entry file run on the server; never expose `BELVEDIR_API_KEY` to client-side code.
+- **Runtimes.** The Node SDK needs the Node.js runtime; the Edge runtime on Vercel and similar platforms does not work. The [Python SDK](/sdk/python) needs Python 3.10 or newer.
+
 ## Next steps
 
-- [Trace a Python agent](/sdk/python) if your agent is in Python.
-- [Importing data](/importing-data) to train on a dataset or history you already have.
+- [Configuration](/sdk/configuration): the SDK API, every option accepted by `initialize()`, and environment variables.
+- [Providers](/sdk/supported-providers): every LLM provider Belvedir auto-instruments, and which call styles are captured.
 - [Next.js and Vercel](/guides/nextjs), [AI SDK](/guides/ai-sdk), or [custom agent loops](/guides/custom-agent-loops) for stack-specific setup.
-- [Common issues](/troubleshooting/common-issues) if no traces show up.
+- [Route your calls](/inference/route-your-calls) to have Belvedir serve the same LLM calls.
+- [Common issues](/troubleshooting/common-issues) if nothing shows up.

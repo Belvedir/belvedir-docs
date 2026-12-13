@@ -24,7 +24,7 @@ Python takes the same options, snake\_cased (`api_key`, `base_url`, `app_name`, 
 | `baseUrl` | Belvedir platform URL. Defaults to `https://platform.belvedir.ai`. Set it only when your traces should go to a different platform host. |
 | `appName` | Your application name. Used to label traces. Defaults to `belvedir-loop-app`. |
 | `disableBatch` | Send spans immediately instead of batching. Useful for testing. |
-| `instrumentModules` | Your imported LLM SDKs, e.g. `{ openAI: openai.OpenAI, anthropic }`. Required in Next.js and other bundled or ESM environments. See [Installation](/sdk/installation). |
+| `instrumentModules` | Your imported LLM SDKs, e.g. `{ openAI: openai.OpenAI, anthropic }`. Required in Next.js and other bundled or ESM environments. See [Trace a Node agent](/quickstart#esm-and-bundled-code-pass-instrumentmodules). |
 | `instrumentFetch` | Node (Python: `instrument_http`). Capture LLM calls made with raw `fetch` to OpenAI-compatible endpoints (`POST .../chat/completions`), streamed responses included. Defaults to `true`; set `false` to opt out. Very long content is truncated on the span (completions at 200,000 characters, each prompt message at 100,000). |
 
 ## Environment variables

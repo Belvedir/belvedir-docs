@@ -10,12 +10,12 @@ Loops are configured per project from **Training → Overview → Set up a loop*
 
 ## Harness evolution and prompt evolution
 
-Both loops start from your repo as it is today, and each example is one real trace: what your agent did, plus its outcome. The difference is what may be touched:
+Both loops start from your repo as it is today, and each example is one real conversation from your project's data: what your agent did, plus its outcome. The difference is what may be touched:
 
 - **Prompt evolution** changes only the scaffolding: system prompts, skills, instructions, memory files. Application logic is never edited.
 - **Harness evolution** can change the whole repo: prompts, tools, and code together.
 
-Your agent is not run against live users; proposals are scored against recorded traces, and every proposed change cites the traces that motivated it.
+Your agent is not run against live users; proposals are scored against recorded conversations, and every proposed change cites the examples that motivated it.
 
 ### Two designs
 

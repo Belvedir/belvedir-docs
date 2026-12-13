@@ -60,6 +60,7 @@ Per-surface refusals (local and fine-tuned ids without a registered endpoint, Op
 | Rate: chat, messages, embeddings | 25 requests per second sustained per API key, burst 300 (default; adjustable per organization on request, including unlimited) |
 | Rate: batch submissions | 30 per minute per API key, burst 30 (status polls: 60 per minute, burst 120; results reads are not rate-limited) |
 | Rate: trace ingest | 2 requests per second sustained per key, burst 120; separately, 20 new session ids per second, burst 2,000 |
+| Rate: outcome reports | 2 requests per second sustained per key, burst 120 |
 | Live call duration | 5 minutes end to end; stream long generations |
 | Batch size | 100,000 requests per batch (Anthropic); 50,000 (OpenAI); 1,000 requests and about 2 MB serialized for the hosted open models with a batch tier |
 | Batch `custom_id` | 1 to 64 characters, unique per batch |
@@ -67,4 +68,4 @@ Per-surface refusals (local and fine-tuned ids without a registered endpoint, Op
 | Batch results retention | 29 days after the batch ends |
 | Session pin lifetime | 24 hours |
 
-Beyond the rate limits the endpoints return `429`; retry after a short backoff. When batch capacity is momentarily full, submission returns a retryable `503`; retry after the `Retry-After` header.
+Beyond the rate limits the endpoints return `429` with a `Retry-After` header; back off for that long and retry. When batch capacity is momentarily full, submission returns a retryable `503`; retry after the `Retry-After` header.

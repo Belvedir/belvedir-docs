@@ -4,7 +4,7 @@ sidebarTitle: "Next.js and Vercel"
 description: "Add Belvedir tracing to a Next.js app: initialization order, keeping SDKs external, the Node.js runtime, and deploying on Vercel."
 ---
 
-`initialize()` must run before your LLM SDK is imported (the rule is explained on [Installation](/sdk/installation)). In Next.js the only place that's guaranteed is the `instrumentation.ts` hook at your project root (or `src/instrumentation.ts` if you use a `src/` folder):
+`initialize()` must run before your LLM SDK is imported (the rule is explained on [Trace a Node agent](/quickstart#3-initialize-before-importing-your-llm-sdk)). In Next.js the only place that's guaranteed is the `instrumentation.ts` hook at your project root (or `src/instrumentation.ts` if you use a `src/` folder):
 
 ```ts
 // instrumentation.ts  (project root)

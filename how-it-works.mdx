@@ -1,16 +1,16 @@
 ---
-title: "How it works"
-sidebarTitle: "How it works"
+title: "How conversations become tasks"
+sidebarTitle: "How conversations become tasks"
 description: "What happens to your data: bring it in, segment it into tasks, gather and clean them, then train and optimize."
 ---
 
-Five stages, in order:
+When you upload, import, or trace conversations, Belvedir organizes them into tasks. You can explore those tasks without starting a training run.
 
-1. **Bring data.** A project's data comes from any mix of three sources: a dataset you upload (CSV, JSONL, or JSON), conversation history imported from another platform (see [Importing data](/importing-data)), and your agent's live traffic, sent by the Belvedir SDK or any OpenTelemetry exporter. Every source lands as conversations on the **Conversations** page: imports carry a label for their source, live traffic the API key that sent it.
+1. **Bring data.** A project's data comes from any mix of three sources: a dataset you upload (CSV, JSONL, or JSON), conversation history imported from another platform (see [Importing data](/importing-data)), and your agent's live traffic, sent by the Belvedir SDK or any OpenTelemetry exporter (see [Trace your agent](/tracing)). Every source lands as conversations on the **Conversations** page: imports carry a label for their source, live traffic the API key that sent it.
 2. **Segment.** Belvedir splits each conversation into the discrete tasks it contains, each with a title, summary, tool calls, and an outcome. They appear on the **Tasks** page. For live traffic this happens shortly after a session goes quiet, and a task is not cut off by a session boundary: when the same user comes back to continue what they were doing, the new activity extends the existing task instead of starting another one (that needs a user id on the session; see [Sessions and outcomes](#sessions-and-outcomes)).
 3. **Gather.** Tasks of the same kind are gathered into task groups, so you can see how often each kind of task runs and how it performs (**Task Groups** page). Task groups are listed by value, the ones worth improving first at the top, each with an estimated dollar figure per week.
 4. **Clean.** Task groups are tidied over time, and every change is recorded on the **Cleaning Log**. Each task group's successful tasks become a training set, shown on the **Training Sets** page; see [LoRA finetuning](/training/overview#what-it-trains-on).
-5. **Train and optimize.** Task groups and their training sets feed [LoRA finetuning](/training/overview) of open models, [optimization loops](/training/optimization-loops) that propose changes to your agent's prompts and code, [benchmark environments](/benchmarks/environments), and [routing](/inference/mixture-of-models).
+5. **Optional next steps.** Task groups and their training sets feed [LoRA finetuning](/training/overview) of open models, [optimization loops](/training/optimization-loops) that propose changes to your agent's prompts and code, [benchmark environments](/benchmarks/environments), and [routing](/inference/mixture-of-models).
 
 ## Sessions and outcomes
 

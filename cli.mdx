@@ -12,37 +12,40 @@ belvedir login          # opens your browser: click Approve
 belvedir projects
 ```
 
-Email/password accounts can skip the browser: `belvedir login --email you@example.com`. The session is stored at `~/.config/belvedir/credentials.json` (`.config\belvedir\credentials.json` under your profile folder on Windows; set `XDG_CONFIG_HOME` to relocate it) and refreshes automatically. `belvedir logout` revokes that session on the server and deletes the file. The CLI runs anywhere Node 18 or newer does and has no dependencies. On a headless machine, copy the approve URL the terminal prints into a browser on any device; the link expires after 10 minutes, so re-run `belvedir login` if it timed out.
+- **Requirements**: Node 18 or newer. The CLI has no dependencies.
+- **Email/password accounts** can skip the browser: `belvedir login --email you@example.com`.
+- **Headless machines**: copy the approve URL the terminal prints into a browser on any device. The link expires after 10 minutes, so re-run `belvedir login` if it timed out.
+- **Your session** is stored at `~/.config/belvedir/credentials.json` (`.config\belvedir\credentials.json` under your profile folder on Windows; set `XDG_CONFIG_HOME` to relocate it) and refreshes automatically. `belvedir logout` revokes it on the server and deletes the file.
 
 ## Reading your data
 
-```bash
-belvedir whoami                      # the signed-in account
-belvedir orgs                        # organizations, roles, balances
-belvedir projects                    # projects you can access
-belvedir keys my-agent               # your API keys in a project
-belvedir conversations my-agent -n 50
-belvedir traces my-agent             # raw spans (name, model, status)
-belvedir tasks my-agent
-belvedir groups my-agent             # task groups
-belvedir cleaning my-agent           # the cleaning log
-belvedir models [my-agent]           # fine-tuned models (all projects, or one)
-belvedir runs my-agent               # training + optimization runs
-belvedir benchmarks [my-agent]       # harnesses + recent runs
-belvedir benchmarks show <run-id>    # status, score, log tail
-belvedir environments my-agent       # generated environments + simulations
-belvedir harness my-agent            # harness maps + their status
-belvedir repos my-agent              # the project's connected repos
-belvedir review my-agent             # proposals awaiting review
-belvedir setup my-agent              # target / loops / design / autonomy
-belvedir routing my-agent
-belvedir members my-org              # roster + pending invites
-belvedir access my-agent             # per-member project access
-belvedir balance [my-org]            # organization credit balance
-belvedir billing my-org              # the org's credit ledger
-belvedir github                      # GitHub accounts connected to your organizations
-belvedir help                        # every command and flag
-```
+| Command | Shows |
+| --- | --- |
+| `belvedir whoami` | The signed-in account |
+| `belvedir orgs` | Organizations, roles, balances |
+| `belvedir projects` | Projects you can access |
+| `belvedir keys my-agent` | Your API keys in a project |
+| `belvedir conversations my-agent -n 50` | Recent conversations |
+| `belvedir traces my-agent` | Raw spans (name, model, status) |
+| `belvedir tasks my-agent` | Tasks |
+| `belvedir groups my-agent` | Task groups |
+| `belvedir cleaning my-agent` | The cleaning log |
+| `belvedir models [my-agent]` | Fine-tuned models (all projects, or one) |
+| `belvedir runs my-agent` | Training and optimization runs |
+| `belvedir benchmarks [my-agent]` | Harnesses and recent runs |
+| `belvedir benchmarks show <run-id>` | A run's status, score, and log tail |
+| `belvedir environments my-agent` | Generated environments and simulations |
+| `belvedir harness my-agent` | Harness maps and their status |
+| `belvedir repos my-agent` | The project's connected repos |
+| `belvedir review my-agent` | Proposals awaiting review |
+| `belvedir setup my-agent` | Target, loops, design, autonomy |
+| `belvedir routing my-agent` | The project's routing setup |
+| `belvedir members my-org` | Roster and pending invites |
+| `belvedir access my-agent` | Per-member project access |
+| `belvedir balance [my-org]` | Organization credit balance |
+| `belvedir billing my-org` | The organization's credit ledger |
+| `belvedir github` | GitHub accounts connected to your organizations |
+| `belvedir help` | Every command and flag |
 
 Projects are referenced by UUID or by name when it is unambiguous. Every read takes `--json` for raw output ready to pipe into `jq`, and list reads take `-n <count>` (default 20, max 200).
 
@@ -70,9 +73,17 @@ belvedir outcome my-agent <session-id> fail
 The flags are explained on [Optimization loops](/training/optimization-loops) (`--design`, `--autonomy`, signals) and [LoRA finetuning](/training/overview) (methods, bases, auto-training).
 
 ```bash
-belvedir setup my-agent --target "Fewer failed orders" --loops harness,lora --codebase https://github.com/you/agent --autonomy harness=review --design loop2 --keys all
-belvedir train my-agent --method sft      # launch a LoRA training run (sft | opsd | rl)
-belvedir train my-agent --base meta-llama/Llama-3.1-8B-Instruct --group <group-id> --hf-token hf_...   # pick the base, one task group, and a token for gated bases
+# configure the project's loops
+belvedir setup my-agent --target "Fewer failed orders" --loops harness,lora \
+  --codebase https://github.com/you/agent --autonomy harness=review --design loop2 --keys all
+
+# launch a LoRA training run (sft | opsd | rl)
+belvedir train my-agent --method sft
+
+# pick the base, one task group, and a token for gated bases
+belvedir train my-agent --base meta-llama/Llama-3.1-8B-Instruct \
+  --group <group-id> --hf-token hf_...
+
 belvedir train my-agent --method rl --reward similarity --algorithm auto
 belvedir train cancel <run-id>
 belvedir autotrain my-agent --traces 500  # or --days 7, or --off
@@ -82,7 +93,9 @@ belvedir harness map my-agent you/agent   # map a connected repo's harness
 belvedir signals my-agent                 # error / latency / frustration signals
 belvedir validation my-agent              # success rates + shipped deltas
 belvedir models download <model-id>       # signed adapter URL
-belvedir deploy <model-id> [--key <together-key>]   # deploy a fine-tune to your own Together account
+
+# deploy a fine-tune to your own Together account
+belvedir deploy <model-id> [--key <together-key>]
 ```
 
 ### Benchmarks and environments
@@ -91,18 +104,40 @@ The harness contract, presets, and attempts/grading are on [Benchmarks](/benchma
 
 ```bash
 belvedir benchmarks catalog               # the public presets and their env
-belvedir benchmarks create my-agent --name smoke --git-url https://github.com/you/harness --run "python run.py" [--install "pip install -e ."] [--compute cpu|gpu] [--tasks-file ./tasks.jsonl]
-belvedir benchmarks add my-agent swe-bench-verified --env MODEL=anthropic/claude-sonnet-5[,MODAL_TOKEN_ID=...,MODAL_TOKEN_SECRET=...]   # add Modal tokens to run on your own account
+
+# register a harness of your own
+belvedir benchmarks create my-agent --name smoke \
+  --git-url https://github.com/you/harness --run "python run.py" \
+  [--install "pip install -e ."] [--compute cpu|gpu] [--tasks-file ./tasks.jsonl]
+
+# add a catalog preset (add Modal tokens to run on your own account)
+belvedir benchmarks add my-agent swe-bench-verified \
+  --env MODEL=anthropic/claude-sonnet-5[,MODAL_TOKEN_ID=...,MODAL_TOKEN_SECRET=...]
+
 belvedir benchmarks run <harness-id> --attempts 5 --grading pass@k
-belvedir benchmarks run <harness-id> --model <trained-model-id> [--hf-token hf_...]   # GPU eval of a fine-tune (token for gated bases)
+
+# GPU eval of a fine-tune (token for gated bases)
+belvedir benchmarks run <harness-id> --model <trained-model-id> [--hf-token hf_...]
+
 belvedir benchmarks cancel <run-id>
 belvedir benchmarks delete <harness-id> --yes
-belvedir environments generate my-agent --group <group-id> [--preset harbor-runner|belvedir] [--synthesize [--no-wait]] [--repo https://github.com/you/agent --run "python eval.py"]
-belvedir environments status <environment-id> [--wait]   # a synthesis's progress
-belvedir environments export my-agent --id <environment-id> --out ./env [--limit 3]   # Harbor dataset: harbor run -p ./env
+
+belvedir environments generate my-agent --group <group-id> \
+  [--preset harbor-runner|belvedir] [--synthesize [--no-wait]] \
+  [--repo https://github.com/you/agent --run "python eval.py"]
+
+# a synthesis's progress
+belvedir environments status <environment-id> [--wait]
+
+# Harbor dataset: harbor run -p ./env
+belvedir environments export my-agent --id <environment-id> --out ./env [--limit 3]
+
 belvedir environments simulate my-agent --group <group-id>
-belvedir environments declare my-agent --name "Refund requests" --description "Customer asks for a refund..."
-belvedir simulations run <simulation-id> --episodes 8 [--model <model-id>]   # the model that plays the agent: a priced Claude, Grok, or hosted open model
+belvedir environments declare my-agent --name "Refund requests" \
+  --description "Customer asks for a refund..."
+
+# --model is the model that plays the agent: a priced Claude, Grok, or hosted open model
+belvedir simulations run <simulation-id> --episodes 8 [--model <model-id>]
 ```
 
 ### Routing
@@ -110,7 +145,10 @@ belvedir simulations run <simulation-id> --episodes 8 [--model <model-id>]   # t
 Tiers, task-group assignments, and the auto router are explained on [Model routing](/inference/mixture-of-models).
 
 ```bash
-belvedir routing set my-agent --default qwen3:4b --strong zai-org/GLM-5.2-FP8 --small Qwen/Qwen3.5-9B   # --default = Medium, --strong = Big
+# --default = Medium, --strong = Big
+belvedir routing set my-agent --default qwen3:4b \
+  --strong zai-org/GLM-5.2-FP8 --small Qwen/Qwen3.5-9B
+
 belvedir routing pin my-agent <group-id> qwen3:4b
 belvedir routing unpin my-agent <group-id>
 belvedir routing routers my-agent         # all routers: auto + drafts
@@ -120,20 +158,32 @@ belvedir routing stats my-agent           # per-task-group model records + recom
 
 ### Organization and billing
 
-Roles and billing live under **Organization Settings** in the dashboard.
+Roles are explained on [Organizations and permissions](/organizations); billing lives under **Organization Settings** in the dashboard.
 
 ```bash
 belvedir orgs create "my team"
 belvedir orgs rename my-org "my team v2"  # owner or admin
 belvedir orgs delete my-org --yes         # empty orgs only, owner only
-belvedir members invite my-org teammate@example.com [--role member|admin]   # owner or admin, either role
-belvedir members remove my-org <user-id>  # owner or admin (not the owner); your own id = leave
-belvedir members role my-org <user-id> admin|member   # owner or admin; the owner's role can't change
+
+# owner or admin, either role
+belvedir members invite my-org teammate@example.com [--role member|admin]
+
+# owner or admin (not the owner); your own id = leave
+belvedir members remove my-org <user-id>
+
+# owner or admin; the owner's role can't change
+belvedir members role my-org <user-id> admin|member
+
 belvedir access set my-agent <user-id> off
+
 belvedir billing buy my-org --amount 20   # opens the checkout page
 belvedir billing redeem my-org <code>
-belvedir billing payg my-org              # save the org's card (auto reload / pay as you go)
-belvedir billing payg my-org --on|--off|--remove   # pause, resume or remove the org's saved card (owner or admin)
+
+# save the org's card (auto reload / pay as you go)
+belvedir billing payg my-org
+
+# pause, resume or remove the org's saved card (owner or admin)
+belvedir billing payg my-org --on|--off|--remove
 ```
 
 ### Login
@@ -150,4 +200,4 @@ belvedir logout
 
 If an AI coding agent will run `belvedir`, sign in with `belvedir login --readonly`: the session is marked server-side and every write command (approving proposals, launching runs, changing members or routing) is rejected at the platform, even if something bypasses the CLI and calls the API directly or pastes the token into a browser. `belvedir logout` is the one write a read-only session can make. Prefer a member account with project exclusions over the org owner's account for agent machines. Never approve a sign-in link you did not initiate: the approve page shows a verification code that must match the one your terminal printed.
 
-Sending traces is not the CLI's job; that is the [`belvedir`](/sdk/installation) SDK.
+Sending traces is not the CLI's job; that is the [`belvedir`](/tracing) SDK.

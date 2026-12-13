@@ -36,7 +36,7 @@ const res = await client.chat.completions.create({
 
 ## 3. Trace it as usual
 
-Initialize the SDK and wrap agent runs in `withSession` as usual; see [Installation](/sdk/installation). Spans arrive with the model name (for example `qwen3:4b`), so local, hosted and cloud-provider calls stay distinguishable in the dashboard.
+Initialize the SDK and wrap agent runs in `withSession` as usual; see [Trace a Node agent](/quickstart). Spans arrive with the model name (for example `qwen3:4b`), so local, hosted and cloud-provider calls stay distinguishable in the dashboard.
 
 <Note>
 Inference stays on your machine, but traces do not: prompts and completions are exported to Belvedir like any instrumented app. Only enable tracing for local workloads you're comfortable sending.

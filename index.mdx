@@ -1,27 +1,25 @@
 ---
-title: "Introduction"
-description: "Train models on your own data, measure them on your own tasks, and serve them behind one API."
+title: "What do you want to do?"
+sidebarTitle: "Choose a starting point"
+description: "You can use each part of Belvedir independently. Pick the guide that fits what you already have."
 ---
 
-Belvedir trains models on your data and puts them to work in your product.
+## Train a model or improve an agent
 
-Your data can come from wherever the work already happens: a dataset you bring, conversations from the apps your team uses (such as Slack), or your agent's live traffic. Belvedir sorts it into the tasks it covers, builds training sets from the good examples, and uses them to fine-tune open models, improve your agent's prompts and code, and route each call to the right model.
+- [Fine-tune a model](/training/first-model) on a dataset or past conversations. If you already have a file, [check its format](/dataset-format) and upload it directly. You can skip the tracing SDK.
+- [Improve an agent's prompts or code](/training/optimization-loops) using your repository and examples of how the agent handled real tasks.
 
-## Get started
+## Try models or call them from your app
 
-<Steps>
-  <Step title="Bring your data">
-    Upload a dataset or import conversation history with [Importing data](/importing-data). To learn from an agent as it runs, connect it with the [Node](/quickstart) or [Python](/sdk/python) SDK.
-  </Step>
-  <Step title="Train">
-    [LoRA finetuning](/training/overview) trains an open model on your successful examples. [Optimization loops](/training/optimization-loops) propose changes to your agent's prompts and code.
-  </Step>
-  <Step title="Measure">
-    [Benchmarks](/benchmarks/overview) and [environments](/benchmarks/environments) score a model or agent on your own tasks before you ship it.
-  </Step>
-  <Step title="Serve">
-    [Route your calls](/inference/route-your-calls) through Belvedir, and register your fine-tuned models under [Cloud Inference](/inference/hosted) so the router can serve them.
-  </Step>
-</Steps>
+- [Compare models in Playground](/inference/playground) by sending the same prompt to several models in your browser. No installation required.
+- [Route API calls](/inference/route-your-calls) with your existing OpenAI-compatible or Anthropic client and a Belvedir key. You can use a [supported model](/inference/models) right away.
+- [Connect your own endpoint](/inference/hosted) if you already serve a model and want to call it through Belvedir.
 
-[How it works](/how-it-works) walks through what happens to your data along the way.
+## Benchmark an agent
+
+[Run a benchmark](/benchmarks/overview) with a preset from the catalog or your own repository. If you already have task groups in Belvedir, you can [build a benchmark environment](/benchmarks/environments) from their held-out examples.
+
+## Understand what your agent does
+
+- [Import past conversations](/importing-data) to explore [tasks and task groups](/how-it-works) without changing your agent.
+- [Trace a running agent](/tracing) to see new conversations as they happen. Choose the Node or Python SDK, or use your existing OpenTelemetry exporter.

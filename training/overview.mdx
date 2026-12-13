@@ -4,11 +4,11 @@ description: "Fine-tune an open model on your own data with LoRA adapters, then 
 sidebarTitle: "LoRA finetuning"
 ---
 
-Fine-tune an open model on your own data: a dataset you upload, imported conversation history, or your agent's live traffic ([Importing data](/importing-data) covers the first two). Belvedir builds a dataset from the project's successful tasks, whatever source they came from, and trains a LoRA adapter. The finished adapter appears on the **Models** page and is yours to download.
+Fine-tune an open model on your own data: a dataset you upload, imported conversation history, or your agent's live traffic ([Importing data](/importing-data) covers the first two). New here? Follow [Train your first model](/training/first-model). Belvedir builds a dataset from the project's successful tasks, whatever source they came from, and trains a LoRA adapter. The finished adapter appears on the **Models** page and is yours to download.
 
 Training compute is your choice in the setup wizard: the **managed fleet** (the default; training data is sent there for the run) or **Private (our GPUs)**, which keeps training data on Belvedir's own hardware. [Data handling](/data-handling) covers the per-project gates on what training may read.
 
-A managed-fleet run that fails is refunded. Where the base model can train on more than one fleet, Belvedir then retries it once automatically as a new run; the failed run stays in the list with a note saying so.
+Where the base model can train on more than one fleet, a managed-fleet run that fails is retried once automatically as a new run; the failed run stays in the list with a note saying so.
 
 ## What it trains on
 
@@ -18,7 +18,7 @@ Training needs at least 200 examples. Sessions you report as `"fail"` through [o
 
 ## Training methods
 
-Pick one per run, from the dashboard, the CLI (`belvedir train <project> --method sft|opsd|rl`), or [auto-training](#auto-training):
+Pick one per run when you launch it from the CLI (`belvedir train <project> --method sft|opsd|rl`); [auto-training](#auto-training) repeats the method of your last completed run:
 
 - **Supervised fine-tuning** (`sft`): the default and the cheapest; trains on your successful outputs directly.
 - **On-policy self-distillation** (`opsd`): the model generates its own answers and is trained toward the known-good output.
