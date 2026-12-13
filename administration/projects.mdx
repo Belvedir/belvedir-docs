@@ -1,0 +1,22 @@
+---
+title: "Projects and API keys"
+description: "Choose the project that should own your data and usage before you connect an app."
+---
+
+## Choose a project
+
+Use the project switcher to select a project or click **+ New project**. Check the organization first. Projects in one organization share its [billing account](/administration/billing), but each project has its own data and keys.
+
+For example, create separate projects for staging and production if you want to keep test conversations out of production training sets. To distinguish two apps in the same project, give each one a separate key.
+
+If a teammate can't see a project, check [project access](/organizations#limit-a-member-to-certain-projects).
+
+## Connect an app
+
+1. Open **Project Settings → API Keys** in the destination project.
+2. Create a key with the [permissions and expiration](/api-reference/authentication#permissions-and-expiration) your app needs. Choose **Inference only** for a model client or **Traces only** for an exporter.
+3. Save the key in your app's secret store when it appears. Use it for [inference](/inference/quickstart) or [tracing](/tracing).
+
+## Replace a key
+
+Create a replacement, update each app using the old key, and verify a request in the intended project. Revoke the old key on **API Keys**. If you suspect a key has been exposed, revoke it immediately.

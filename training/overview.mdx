@@ -22,7 +22,7 @@ Pick one per run when you launch it from the CLI (`belvedir train <project> --me
 
 - **Supervised fine-tuning** (`sft`): the default and the cheapest; trains on your successful outputs directly.
 - **On-policy self-distillation** (`opsd`): the model generates its own answers and is trained toward the known-good output.
-- **Reinforcement learning** (`rl`): trains toward a score against your reference outputs. The wizard offers the reward and algorithm choices available for the base you pick.
+- **Reinforcement learning** (`rl`): trains toward a score against your reference outputs.
 
 ## Base models
 
@@ -37,9 +37,7 @@ Projects with **Chinese models** turned off are not offered bases from Chinese l
 
 ## Auto-training
 
-Enable auto-training in the Training setup wizard to launch runs on their own: when enough new data has arrived since the last run, or on a fixed cadence, with a cooldown between runs. It is off by default, repeats the configuration of your last completed run, and its runs are treated exactly like manual ones. Turn it off from the same wizard or with `belvedir autotrain <project> --off`.
-
-Auto-training cannot repeat a run that used a gated base (Llama), because the HF token is never stored; a project that wants auto-training should train on an ungated base.
+[Configure auto-training](/training/auto-training) to repeat a completed run on a schedule or as new data arrives.
 
 ## What you get back
 
@@ -49,18 +47,12 @@ Load a ready adapter on its base with `peft`, vLLM's `--lora-modules`, or any ru
 
 ## Test a fine-tuned model
 
-Every finished model on a base that runs in the playground (see [Base models](#base-models)) has a **Run inference** button on the **Models** page. It serves the base model with your adapter attached and opens a chat panel against it. A test session costs about $2 and runs for up to 60 minutes; warm-up takes from a few minutes to about 25 for bases whose adapters must be merged first.
-
-The session is also an OpenAI-compatible server, so no provider account is needed to test from code. Open **Use as an API endpoint** next to the chat and copy the snippet: a base URL, a session key, and the model name `adapter`. Point any OpenAI SDK or curl at it. The endpoint lives for the session's 60 minutes and the key stops working when the session ends.
-
-Keep two things in the request (the snippet includes both): the model name must be `adapter` (the base model name would skip your LoRA), and `chat_template_kwargs: {"enable_thinking": false}` (thinking bases like Qwen3 otherwise spend the token budget on reasoning).
+[Start a temporary test session](/training/deployment#test-a-fine-tuned-model) to try the adapter in chat or from your client.
 
 ## Deploy a fine-tuned model
 
-Click **Deploy** on the model's row (**Models** page) and paste a Together API key: Belvedir uploads a merged copy of the model (adapter plus base weights) to a managed, scale-to-zero endpoint in your Together account; expect roughly 10 to 40 minutes depending on the base size. The key is used for the deploy and never stored. Then point your agent at that endpoint, and register it under [Cloud Inference](/inference/hosted) if the router should serve it.
-
-Two preconditions, each refused with a clear message: the model needs a training checkpoint to merge from (models trained on the managed fleet have one), and the base model must be on Together's supported dedicated-endpoint list. The panel also has prefilled steps for Fireworks and self-hosted vLLM, and the adapter downloads as a plain PEFT zip that loads anywhere. Belvedir is never in the request path.
+[Deploy or download the adapter](/training/deployment#deploy-a-fine-tuned-model) when you're ready to serve it.
 
 ## Pricing and limits
 
-Training runs are not billed; only inference is, at the rates on the Pricing page. Runs are capped at 2 hours.
+Training runs are free. See [Billing and usage](/administration/billing) for testing and inference costs. Runs are capped at 2 hours.

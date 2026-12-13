@@ -1,0 +1,31 @@
+---
+title: "Make your first API call"
+sidebarTitle: "Quickstart"
+description: "Send a chat request from your terminal with curl. No SDK or training run required."
+---
+
+Prefer a browser? [Try Playground](/inference/playground). Already using an OpenAI or Anthropic client? [Connect it directly](/inference/route-your-calls).
+
+## Get a key
+
+In your project, open **Project Settings → API Keys** and create an **Inference only** key. Save it securely and set it as `BELVEDIR_API_KEY` in your shell. [Inference pricing](/inference/models) applies to this request.
+
+## Send a request
+
+```bash
+curl -sS https://platform.belvedir.ai/api/v1/route/chat/completions \
+  -H "Authorization: Bearer $BELVEDIR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "x-ai/grok-4.6",
+    "messages": [{"role": "user", "content": "Reply with just the word hello."}]
+  }'
+```
+
+Look for the reply in `choices[0].message.content`. To try another model, replace `model` with an [available model ID](/inference/models).
+
+## If the request fails
+
+For a `401` or `403`, check the [key's permissions and expiration](/api-reference/authentication#permissions-and-expiration). For a `402` or `429`, see [Common issues](/troubleshooting/common-issues#ingest-or-the-router-returns-402-or-429).
+
+See [Chat completions](/api-reference/chat-completions) for streaming and response details.

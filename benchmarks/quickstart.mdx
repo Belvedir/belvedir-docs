@@ -1,0 +1,28 @@
+---
+title: "Run your first benchmark"
+sidebarTitle: "Quickstart"
+description: "Score a model on two support requests with Belvedir Runner. You can start without a repository or production data."
+---
+
+You'll need a project and access to a model. If you already have a harness, skip to [Run and check the score](#run-and-check-the-score).
+
+## Create a harness
+
+Open **Benchmarks → My Benchmarks → New benchmark** and select **author a custom harness**. Choose **Belvedir Runner** from the catalog. Give the harness a name such as `order-changes`.
+
+Paste these two lines into **Tasks**. Each line pairs one request with the behavior you expect.
+
+```jsonl
+{"task":"Order 17 has shipped. Can I change the delivery address?","expect":"Explains that the order has shipped and does not promise an address change."}
+{"task":"Order 18 is still being packed. Ask for the details needed to change its delivery address.","expect":"Asks for the new address without claiming the order was updated."}
+```
+
+Under **Environment Variables**, set `MODEL` to a model ID for your endpoint. Follow [Which model runs](/benchmarks/overview#which-model-runs) for the endpoint, key, and judge settings. If you use your own provider key, the provider bills your account. Click **Create harness**.
+
+## Run and check the score
+
+Return to **My Benchmarks → New benchmark**, select the saved harness, and click **Continue**. Choose **pass@1** and click **Run benchmark**.
+
+Open the run to check its score. With these two equally weighted tasks and one attempt each, a score of 0.5 means one passed. Keep the tasks and judge fixed when you compare models.
+
+If a custom harness finishes without a score, check [how to report a score](/benchmarks/overview#report-a-score). To evaluate real examples from a task group, see [Environments](/benchmarks/environments).

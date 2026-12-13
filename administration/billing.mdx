@@ -1,0 +1,16 @@
+---
+title: "Billing and usage"
+description: "Check charges across projects and find the rate for a model."
+---
+
+Open **Organization Settings → Billing** for the organization that owns the project. From the [CLI](/cli), run `belvedir billing my-org` with your organization name to inspect its credit ledger.
+
+## What counts toward usage?
+
+- **Inference.** Check **Inference → Pricing** for per-token rates. [Cloud Inference](/inference/hosted) explains how calls to your own endpoints appear in usage.
+- **Training.** There is no charge for a training run. [Testing a fine-tuned model](/training/deployment) is a separate session with its own cost.
+- **Benchmarks.** Belvedir does not charge for benchmark runs. If you supply a model key or your own compute account, check [model usage](/benchmarks/overview#which-model-runs) and [Harbor compute](/benchmarks/harbor) with your providers.
+
+## Why do daily totals differ?
+
+Daily dashboard graphs use your device's time zone unless you set **Account → Time zone**. Billing uses UTC. A call late in your local evening can fall on the next UTC billing day.

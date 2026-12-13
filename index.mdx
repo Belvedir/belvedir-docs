@@ -1,25 +1,30 @@
 ---
 title: "What do you want to do?"
-sidebarTitle: "Choose a starting point"
-description: "You can use each part of Belvedir independently. Pick the guide that fits what you already have."
+sidebarTitle: "Introduction"
+description: "Choose a starting point for your project. You only need to set up tracing if you want to collect live agent activity."
 ---
 
-## Train a model or improve an agent
+<CardGroup cols={2}>
+  <Card title="Call a model" icon="code" href="/inference/quickstart">
+    Send your first API request with a project key and curl.
+  </Card>
+  <Card title="Compare models" icon="comments" href="/inference/playground">
+    Try one prompt across several models in your browser.
+  </Card>
+  <Card title="Fine-tune a model" icon="sliders" href="/training/first-model">
+    Train on examples from a file or past conversations.
+  </Card>
+  <Card title="Improve an agent" icon="code-pull-request" href="/optimization/quickstart">
+    Review changes to prompts or code based on real failures.
+  </Card>
+  <Card title="Run a benchmark" icon="list-check" href="/benchmarks/quickstart">
+    Score a model on a small set of tasks you write.
+  </Card>
+  <Card title="Explore agent activity" icon="magnifying-glass" href="/observability/quickstart">
+    Follow a conversation from the first request to the outcome.
+  </Card>
+</CardGroup>
 
-- [Fine-tune a model](/training/first-model) on a dataset or past conversations. If you already have a file, [check its format](/dataset-format) and upload it directly. You can skip the tracing SDK.
-- [Improve an agent's prompts or code](/training/optimization-loops) using your repository and examples of how the agent handled real tasks.
+## Already have data?
 
-## Try models or call them from your app
-
-- [Compare models in Playground](/inference/playground) by sending the same prompt to several models in your browser. No installation required.
-- [Route API calls](/inference/route-your-calls) with your existing OpenAI-compatible or Anthropic client and a Belvedir key. You can use a [supported model](/inference/models) right away.
-- [Connect your own endpoint](/inference/hosted) if you already serve a model and want to call it through Belvedir.
-
-## Benchmark an agent
-
-[Run a benchmark](/benchmarks/overview) with a preset from the catalog or your own repository. If you already have task groups in Belvedir, you can [build a benchmark environment](/benchmarks/environments) from their held-out examples.
-
-## Understand what your agent does
-
-- [Import past conversations](/importing-data) to explore [tasks and task groups](/how-it-works) without changing your agent.
-- [Trace a running agent](/tracing) to see new conversations as they happen. Choose the Node or Python SDK, or use your existing OpenTelemetry exporter.
+[Upload a dataset](/dataset-format), [import conversation history](/importing-data), or [connect a running agent](/tracing).

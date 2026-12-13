@@ -1,0 +1,29 @@
+---
+title: "Inspect your first conversation"
+sidebarTitle: "Quickstart"
+description: "Find out what a user asked for, what the agent did, and whether it worked. Start with a file, imported history, or a live agent."
+---
+
+## Pick a conversation
+
+If your project already has conversations, open **Conversations** and choose one. Otherwise, pick one source.
+
+- **A file.** Save the line below as `orders.jsonl` and upload it in **Data → Import Data**.
+- **Existing history.** [Import conversations](/importing-data) from the platform you already use.
+- **Live runs.** [Connect your agent](/tracing) and send it a request.
+
+```jsonl
+{"messages":[{"role":"user","content":"Has order 17 shipped?"},{"role":"assistant","content":"Yes, order 17 shipped this morning."}]}
+```
+
+## Inspect the result
+
+Open **Conversations** and find the exchange by its source. For the sample file, check that both the order question and the reply appear.
+
+Once Belvedir has processed the conversation, open **Tasks**. Compare the task summary and outcome with the exchange. In this example, the agent gave an answer, but the conversation alone can't prove that the order shipped.
+
+## Find similar requests
+
+As you add more conversations, open **Task Groups** to see which requests recur and how often they succeed. See [How conversations become tasks](/how-it-works) for how the groups form.
+
+If live conversations appear without tasks, check [session boundaries](/how-it-works#sessions-and-outcomes). If your app knows the actual result, [report the outcome](/api-reference/outcomes).

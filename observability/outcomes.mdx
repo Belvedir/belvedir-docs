@@ -1,0 +1,17 @@
+---
+title: "Check task outcomes"
+sidebarTitle: "Outcomes"
+description: "Decide when a transcript is enough to evaluate a task and when your app should report the result."
+---
+
+Belvedir judges each task from the conversation. A customer might ask to change a delivery address and receive a confident confirmation. Your order system can tell you whether the update actually succeeded.
+
+## When your app knows the result
+
+Keep the session ID with the order request. Once the order system confirms or rejects the change, [report the outcome](/api-reference/outcomes) with that same ID and a key from the project where you recorded the session.
+
+A failure applies to every task in the session. A success records the session result and leaves individual task judgments in place. If one conversation contains several unrelated requests, consider what a failure would mean for all of them before reporting it.
+
+## When you only have conversation history
+
+Start with the [task summary and transcript](/observability/quickstart#inspect-the-result). Compare several examples in the same task group to check whether a pattern repeats. You can explore imported conversations without adding reporting code.

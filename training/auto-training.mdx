@@ -1,0 +1,19 @@
+---
+title: "Auto-training"
+description: "Repeat a completed training run when new data arrives or on a schedule."
+---
+
+Complete a [first run](/training/first-model) with the configuration you want to repeat. Use an ungated base model. Auto-training can't repeat a gated run because Belvedir doesn't store the access token.
+
+## Choose a trigger
+
+Auto-training is off by default. Enable it in the training setup wizard or use the [CLI](/cli). Replace `my-agent` with your project name and choose one trigger.
+
+- For uneven traffic, use a data threshold. For example, `belvedir autotrain my-agent --traces 500` waits for 500 new traces.
+- For a regular schedule, use a time interval. For example, `belvedir autotrain my-agent --days 7` sets a weekly cadence.
+
+## Check or stop future runs
+
+Open **Training → Overview** to check run history. Allow for a cooldown between runs. Each run repeats the latest completed configuration, so check the base and method after a manual run.
+
+To disable future runs, turn off auto-training in the wizard or run `belvedir autotrain my-agent --off`.

@@ -1,0 +1,25 @@
+---
+title: "Review your first prompt change"
+sidebarTitle: "Quickstart"
+description: "Use recorded conversations to find a recurring failure and review a proposed fix before opening a pull request."
+---
+
+Start with a repository that contains your agent's instructions and a project with examples of the problem. You can [import conversations](/importing-data) from an existing system.
+
+## Connect the repository
+
+Follow [Repository access](/training/optimization-loops#repository-access) to connect GitHub and select the repository for this project. If the repository is missing, check both the organization's GitHub grant and the project's **Harness access** permission.
+
+## Define one improvement
+
+Open **Training → Overview → Set up a loop**. In **Receive traces**, keep all sources selected to include imports without an API key. Under **Define what to improve**, give the agent a specific target. For example, “When a customer asks to change an address, check whether the order has shipped before promising an update.”
+
+## Run the analysis
+
+Under **Choose your approach**, select **Improve the harness**. Choose **Prompt evolution** for this example and keep **Review first**. Leave model training off. In **Launch**, click **Run analysis**.
+
+## Check the proposal
+
+Open **Training → History**. If the analysis proposes a change, compare the file diff with the conversations it cites. For this example, check that the instructions cover both shipped and unshipped orders. Approve the proposal when you're ready to open a pull request.
+
+If the fix needs a new tool or a code change, see [Harness evolution](/training/optimization-loops#harness-evolution-and-prompt-evolution).

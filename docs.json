@@ -39,36 +39,15 @@
           {
             "group": "Get started",
             "pages": [
-              "index"
-            ]
-          },
-          {
-            "group": "Data",
-            "pages": [
-              "importing-data",
-              "dataset-format",
-              "how-it-works"
-            ]
-          },
-          {
-            "group": "Training",
-            "pages": [
-              "training/first-model",
-              "training/overview",
-              "training/optimization-loops"
-            ]
-          },
-          {
-            "group": "Benchmarks",
-            "pages": [
-              "benchmarks/overview",
-              "benchmarks/environments",
-              "benchmarks/harbor"
+              "index",
+              "choose-your-setup",
+              "concepts"
             ]
           },
           {
             "group": "Inference",
             "pages": [
+              "inference/quickstart",
               "inference/route-your-calls",
               "inference/models",
               "inference/mixture-of-models",
@@ -78,8 +57,43 @@
             ]
           },
           {
-            "group": "Tracing",
+            "group": "Training",
             "pages": [
+              "training/first-model",
+              "training/overview",
+              "training/auto-training",
+              "training/deployment"
+            ]
+          },
+          {
+            "group": "Agent optimization",
+            "pages": [
+              "optimization/quickstart",
+              "training/optimization-loops"
+            ]
+          },
+          {
+            "group": "Benchmarks",
+            "pages": [
+              "benchmarks/quickstart",
+              "benchmarks/overview",
+              "benchmarks/environments",
+              "benchmarks/harbor"
+            ]
+          },
+          {
+            "group": "Observability",
+            "pages": [
+              "observability/quickstart",
+              "how-it-works",
+              "observability/outcomes"
+            ]
+          },
+          {
+            "group": "Data integrations",
+            "pages": [
+              "importing-data",
+              "dataset-format",
               "tracing",
               "quickstart",
               "sdk/python",
@@ -94,9 +108,11 @@
             ]
           },
           {
-            "group": "Account",
+            "group": "Administration",
             "pages": [
               "organizations",
+              "administration/projects",
+              "administration/billing",
               "data-handling"
             ]
           },

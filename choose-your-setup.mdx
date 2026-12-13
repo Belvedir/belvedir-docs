@@ -1,0 +1,22 @@
+---
+title: "Choose your setup"
+description: "Start with the tools and data you already have. Each row is a separate way to use Belvedir."
+---
+
+| What you have | Where to start |
+| --- | --- |
+| A prompt and a browser | [Compare answers in Playground](/inference/playground) |
+| An OpenAI or Anthropic client | [Change the base URL and API key](/inference/route-your-calls) |
+| A model on your own endpoint | [Register it in Cloud Inference](/inference/hosted) |
+| A file of successful examples | [Check the file format](/dataset-format), then [train a model](/training/first-model) |
+| An agent repository and examples of failures | [Propose a prompt or code change](/optimization/quickstart) |
+| Tasks with expected answers | [Benchmark a model](/benchmarks/quickstart) |
+| A benchmark in a Git repository | [Check the harness contract](/benchmarks/overview#the-harness-contract) |
+| Conversation history | [Inspect tasks and outcomes](/observability/quickstart) |
+| A running agent | [Choose an SDK or OpenTelemetry setup](/tracing) |
+
+## Do I need to change my app?
+
+You can explore existing conversations, train from a file, and run benchmarks without changing your app. For inference, you can keep your current client.
+
+If you want to inspect live agent runs, connect a trace exporter. Sending inference requests alone [doesn't create traces](/data-handling#what-belvedir-stores).

@@ -1,0 +1,22 @@
+---
+title: "Core concepts"
+description: "Where work lives in Belvedir and how the products fit together."
+---
+
+## Where does my work live?
+
+An [organization](/organizations) groups people and pays for usage. Select a [project](/administration/projects) to choose the data, keys, and models you work with.
+
+## What can I learn from a conversation?
+
+Imagine a customer asks an agent to find an order and then change the delivery address. That's one conversation with two tasks. The agent might find the order but fail to update the address. Each task has its own outcome.
+
+A [task group](/how-it-works) brings similar requests together across conversations. You can look at address changes as a group to see how often the agent succeeds.
+
+## What do I want to change?
+
+- **The model's answers.** [Training](/training/overview) uses successful examples to fine-tune a model.
+- **The agent's behavior.** [Agent optimization](/training/optimization-loops) proposes edits to prompts, instructions, or code in your repository.
+- **Which model handles a call.** [Routing](/inference/mixture-of-models) lets you configure model selection for requests.
+
+To check whether a change helped, run the same [benchmark](/benchmarks/quickstart) before and after it. For the address example, include both an order that can still be changed and one that has already shipped.
