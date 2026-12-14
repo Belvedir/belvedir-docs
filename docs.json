@@ -108,7 +108,7 @@
             ]
           },
           {
-            "group": "Administration",
+            "group": "Settings",
             "pages": [
               "organizations",
               "administration/projects",
