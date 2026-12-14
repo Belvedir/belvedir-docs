@@ -1,10 +1,10 @@
 ---
-title: "LoRA finetuning"
-description: "Fine-tune an open model on your own data with LoRA adapters, then test and deploy it."
-sidebarTitle: "LoRA finetuning"
+title: "LoRA training"
+description: "Train an open model on your own data with LoRA adapters, then test and deploy it."
+sidebarTitle: "LoRA training"
 ---
 
-Fine-tune an open model on your own data: a dataset you upload, imported conversation history, or your agent's live traffic ([Importing data](/importing-data) covers the first two). New here? Follow [Train your first model](/training/first-model). Belvedir builds a dataset from the project's successful tasks, whatever source they came from, and trains a LoRA adapter. The finished adapter appears on the **Models** page and is yours to download.
+Train an open model on your own data: a dataset you upload, imported conversation history, or your agent's live traffic ([Importing data](/importing-data) covers the first two). New here? Follow [Train your first model](/training/first-model). Belvedir builds a dataset from the project's successful tasks, whatever source they came from, and trains a LoRA adapter. The finished adapter appears on the **Models** page and is yours to download.
 
 Training compute is your choice in the setup wizard: the **managed fleet** (the default; training data is sent there for the run) or **Private (our GPUs)**, which keeps training data on Belvedir's own hardware. [Data handling](/data-handling) covers the per-project gates on what training may read.
 
@@ -20,7 +20,7 @@ Training needs at least 200 examples. Sessions you report as `"fail"` through [o
 
 Pick one per run when you launch it from the CLI (`belvedir train <project> --method sft|opsd|rl`); [auto-training](#auto-training) repeats the method of your last completed run:
 
-- **Supervised fine-tuning** (`sft`): the default and the cheapest; trains on your successful outputs directly.
+- **Supervised training** (`sft`): the default and the cheapest; trains on your successful outputs directly.
 - **On-policy self-distillation** (`opsd`): the model generates its own answers and is trained toward the known-good output.
 - **Reinforcement learning** (`rl`): trains toward a score against your reference outputs.
 
@@ -31,7 +31,7 @@ The base model picker in the setup wizard lists what your training compute can t
 - **Managed fleet**: Qwen 3.5 9B (the default), plus Qwen 3.5 4B, Qwen 3 8B, Qwen 3.5 9B Base, Qwen 3.8 27B, Qwen 3.6 35B, Qwen 3.5 35B Base, Qwen 3.5 122B, Qwen 3.5 397B, DeepSeek V4.1 Flash, Kimi K2.6, GLM 5.3 Flash, Nemotron 3.5 Lightning 30B, Nemotron 3 Super 120B, Nemotron 3.5 Super VL 120B, Nemotron 3 Ultra 550B, GPT-OSS 20B, and GPT-OSS 120B.
 - **Private GPUs**: Qwen 2.5 7B Instruct and Llama 3.1 8B Instruct. Llama is gated on HuggingFace, so a run on it asks for an HF token; the token is used only for that run and never stored.
 
-Fine-tunes of Qwen 3.5 9B, Qwen 2.5 7B Instruct, and Llama 3.1 8B Instruct run in the playground and in benchmarks. The other bases are train-and-download: the adapter is yours to download and host, and it does not run in the playground or in benchmarks.
+Models trained on Qwen 3.5 9B, Qwen 2.5 7B Instruct, and Llama 3.1 8B Instruct run in the playground and in benchmarks. The other bases are train-and-download: the adapter is yours to download and host, and it does not run in the playground or in benchmarks.
 
 Projects with **Chinese models** turned off are not offered bases from Chinese labs.
 
@@ -41,17 +41,17 @@ Projects with **Chinese models** turned off are not offered bases from Chinese l
 
 ## What you get back
 
-Metrics recorded on the run (train and eval loss for supervised fine-tuning, distillation loss for self-distillation, mean reward for RL) and the LoRA adapter, a zip of standard PEFT files. A run whose model does not pass evaluation on the held-out data is marked _failed_ instead of ready, with the comparison recorded on the run.
+Metrics recorded on the run (train and eval loss for supervised training, distillation loss for self-distillation, mean reward for RL) and the LoRA adapter, a zip of standard PEFT files. A run whose model does not pass evaluation on the held-out data is marked _failed_ instead of ready, with the comparison recorded on the run.
 
 Load a ready adapter on its base with `peft`, vLLM's `--lora-modules`, or any runtime that speaks LoRA, or use the test session and the **Deploy** button below, which handle any merge step the base needs.
 
-## Test a fine-tuned model
+## Test a trained model
 
-[Start a temporary test session](/training/deployment#test-a-fine-tuned-model) to try the adapter in chat or from your client.
+[Start a temporary test session](/training/deployment#test-a-trained-model) to try the adapter in chat or from your client.
 
-## Deploy a fine-tuned model
+## Deploy a trained model
 
-[Deploy or download the adapter](/training/deployment#deploy-a-fine-tuned-model) when you're ready to serve it.
+[Deploy or download the adapter](/training/deployment#deploy-a-trained-model) when you're ready to serve it.
 
 ## Pricing and limits
 

@@ -1,10 +1,10 @@
 ---
-title: "Test and deploy a fine-tuned model"
+title: "Test and deploy a trained model"
 sidebarTitle: "Testing and deployment"
 description: "Try a ready adapter in a temporary session, deploy it to your provider, or host it yourself."
 ---
 
-## Test a fine-tuned model
+## Test a trained model
 
 Every finished model on a base that runs in the playground (see [Base models](/training/overview#base-models)) has a **Run inference** button on the **Models** page. It serves the base model with your adapter attached and opens a chat panel against it. A test session costs about $2 and runs for up to 60 minutes; warm-up takes from a few minutes to about 25 for bases whose adapters must be merged first.
 
@@ -12,7 +12,7 @@ The session is also an OpenAI-compatible server, so no provider account is neede
 
 Keep two things in the request (the snippet includes both): the model name must be `adapter` (the base model name would skip your LoRA), and `chat_template_kwargs: {"enable_thinking": false}` (thinking bases like Qwen3 otherwise spend the token budget on reasoning).
 
-## Deploy a fine-tuned model
+## Deploy a trained model
 
 Click **Deploy** on the model's row (**Models** page) and paste a Together API key: Belvedir uploads a merged copy of the model (adapter plus base weights) to a managed, scale-to-zero endpoint in your Together account; expect roughly 10 to 40 minutes depending on the base size. The key is used for the deploy and never stored. Then point your agent at that endpoint, and register it under [Cloud Inference](/inference/hosted) if the router should serve it.
 

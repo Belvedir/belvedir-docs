@@ -101,5 +101,5 @@ With **Chinese models** off under **Project Permissions**, Chinese-lab identifie
 ## Your own models
 
 - **Local models** (Ollama-style `name:tag` ids such as `qwen3:4b`, `llama3.1:8b`, `gpt-oss:20b`): the [decision endpoint](/api-reference/route) can route to them, but your app executes the call; the inference endpoints return a clear `400` for them.
-- **Fine-tuned models** (your project's trained models, by name): same rule; the decision endpoint routes to them and your app serves them.
-- **Bring your own provider**: register a model id with your own base URL and key under **Cloud Inference** in the dashboard, and the inference endpoint executes that id on your endpoint instead, metered but never billed. This lifts the `400` for local and fine-tuned ids too. See [Cloud Inference](/inference/hosted).
+- **Trained models** (your project's models, by name): same rule; the decision endpoint routes to them and your app serves them.
+- **Bring your own provider**: register a model id with your own base URL and key under **Cloud Inference** in the dashboard, and the inference endpoint executes that id on your endpoint instead, metered but never billed. This lifts the `400` for local and trained ids too. See [Cloud Inference](/inference/hosted).

@@ -36,7 +36,7 @@ What **Smart routing** and **Automatic updates** change is on [Model routing](/i
 
 ## Models
 
-The catalog with identifiers, batch tiers, and the rules for local, fine-tuned, and your own registered models is on [Available models](/inference/models); the Messages passthrough accepts Claude models plus the open models listed on [Messages](/api-reference/messages#models).
+The catalog with identifiers, batch tiers, and the rules for local, trained, and your own registered models is on [Available models](/inference/models); the Messages passthrough accepts Claude models plus the open models listed on [Messages](/api-reference/messages#models).
 
 ## What Belvedir cannot do
 
@@ -45,7 +45,7 @@ The catalog with identifiers, batch tiers, and the rules for local, fine-tuned, 
 - **No token-counting, files, image generation, audio, or realtime APIs**: the surfaces above are text-in, text-out chat, embeddings, and batches.
 - **Chinese-lab models when the project turned them off** (**Project Permissions**): `403` on every surface, never a silent substitution. See [Data handling](/data-handling).
 
-Per-surface refusals (local and fine-tuned ids without a registered endpoint, OpenAI's pro and codex families, `"auto"` on the Messages passthrough or in batches, server tools, redirects from your endpoint, unpriced ids) are listed in each endpoint's Errors section.
+Per-surface refusals (local and trained ids without a registered endpoint, OpenAI's pro and codex families, `"auto"` on the Messages passthrough or in batches, server tools, redirects from your endpoint, unpriced ids) are listed in each endpoint's Errors section.
 
 ## Operational limits
 

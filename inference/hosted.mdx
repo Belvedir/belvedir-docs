@@ -1,10 +1,10 @@
 ---
 title: "Cloud Inference"
-description: "Register your own OpenAI-compatible endpoints so the router serves fine-tuned, self-hosted, or third-party models on your account."
+description: "Register your own OpenAI-compatible endpoints so the router serves trained, self-hosted, or third-party models on your account."
 sidebarTitle: "Cloud Inference"
 ---
 
-The **Cloud Inference** page registers model ids that Belvedir executes on an endpoint of yours instead of its own account: a fine-tuned model you deployed, a self-hosted vLLM server, or a model on a provider account you hold. Calls to a registered id run on your endpoint with your key, metered for the usage graphs but never billed by Belvedir.
+The **Cloud Inference** page registers model ids that Belvedir executes on an endpoint of yours instead of its own account: a trained model you deployed, a self-hosted vLLM server, or a model on a provider account you hold. Calls to a registered id run on your endpoint with your key, metered for the usage graphs but never billed by Belvedir.
 
 ## Register an endpoint
 
@@ -16,6 +16,6 @@ Leave the base URL blank instead, and **Model id it runs as** names a hosted mod
 
 ## Where registered models appear
 
-A registered id is accepted by the [chat-completions endpoint](/api-reference/chat-completions), can be placed in any router tier or task-group assignment on the **Routers** page, and is listed in the [Playground](/inference/playground). Without a registration, local and fine-tuned model ids return `400` on the inference endpoints; the [decision endpoint](/api-reference/route) still routes to them for calls your own code runs.
+A registered id is accepted by the [chat-completions endpoint](/api-reference/chat-completions), can be placed in any router tier or task-group assignment on the **Routers** page, and is listed in the [Playground](/inference/playground). Without a registration, local and trained model ids return `400` on the inference endpoints; the [decision endpoint](/api-reference/route) still routes to them for calls your own code runs.
 
-Models fine-tuned on Belvedir can be tested and deployed from the **Models** page before you register anything; see [LoRA finetuning](/training/deployment#test-a-fine-tuned-model).
+Models trained on Belvedir can be tested and deployed from the **Models** page before you register anything; see [LoRA training](/training/deployment#test-a-trained-model).

@@ -44,7 +44,7 @@ Before exiting, write `results.json` at the repo root with a top-level numeric `
 { "score": 0.85, "passed": 17, "failed": 3 }
 ```
 
-A score between 1 and 100 is read as a percentage; a negative score, one past 100, or exiting 0 without a numeric score fails the run. Belvedir records the model the run was launched with as `results.model`. Runs attributed to a fine-tuned model's name appear in that model's **View benchmarks** panel on the **Models** page.
+A score between 1 and 100 is read as a percentage; a negative score, one past 100, or exiting 0 without a numeric score fails the run. Belvedir records the model the run was launched with as `results.model`. Runs attributed to a trained model's name appear in that model's **View benchmarks** panel on the **Models** page.
 
 ## Which model runs
 
@@ -56,7 +56,7 @@ MODEL_API_BASE  # OpenAI-compatible base URL
 MODEL_API_KEY   # key for that endpoint, billed to your account
 ```
 
-Any OpenAI-compatible endpoint works with a key of your own: an OpenRouter account (`https://openrouter.ai/api/v1`, where one key covers most hosted models, addressed as `vendor/model` ids like `anthropic/claude-sonnet-5`), a fine-tune deployed to your own Together account, or your own vLLM. On a CPU harness leaving the base blank infers the provider from the model id. You can leave the model key blank and Belvedir covers the model usage for supported open models, spend-capped per run; those runs follow the project's **Chinese models** permission, so naming a Chinese-lab model on a project with it off refuses the launch. LLM-judged drivers take the judge separately as `JUDGE_MODEL` / `JUDGE_API_BASE` / `JUDGE_API_KEY`, so the grader stays fixed while the model under test varies.
+Any OpenAI-compatible endpoint works with a key of your own: an OpenRouter account (`https://openrouter.ai/api/v1`, where one key covers most hosted models, addressed as `vendor/model` ids like `anthropic/claude-sonnet-5`), a trained model deployed to your own Together account, or your own vLLM. On a CPU harness leaving the base blank infers the provider from the model id. You can leave the model key blank and Belvedir covers the model usage for supported open models, spend-capped per run; those runs follow the project's **Chinese models** permission, so naming a Chinese-lab model on a project with it off refuses the launch. LLM-judged drivers take the judge separately as `JUDGE_MODEL` / `JUDGE_API_BASE` / `JUDGE_API_KEY`, so the grader stays fixed while the model under test varies.
 
 A GPU harness can serve the model instead of calling one: leave `MODEL_API_BASE` blank and serve `MODEL` (a HuggingFace id) in-sandbox with vLLM. That takes a GPU harness of your own; the catalog's GPU presets are [not yet available](#start-from-the-catalog).
 
@@ -87,9 +87,9 @@ await withSession({ sessionId: process.env.BELVEDIR_RUN_ID }, async () => {
 await flush(); // required: the sandbox exits right after your command
 ```
 
-## Benchmark a fine-tuned model
+## Benchmark a trained model
 
-A GPU harness that serves the model in-sandbox can be launched from the **Models** page against one of your fine-tuned models. The sandbox is then given extra environment variables: `MODEL` (base HuggingFace id), `ADAPTER_URL` (a short-lived signed URL to the LoRA zip), `MODEL_LABEL` (the model's name, recorded as `results.model`), and `HF_TOKEN` for gated bases. Serve base plus adapter and the run shows up in that model's **View benchmarks** panel.
+A GPU harness that serves the model in-sandbox can be launched from the **Models** page against one of your trained models. The sandbox is then given extra environment variables: `MODEL` (base HuggingFace id), `ADAPTER_URL` (a short-lived signed URL to the LoRA zip), `MODEL_LABEL` (the model's name, recorded as `results.model`), and `HF_TOKEN` for gated bases. Serve base plus adapter and the run shows up in that model's **View benchmarks** panel.
 
 ## Limits
 

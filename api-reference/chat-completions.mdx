@@ -35,7 +35,7 @@ Client-side routing parameters in the body are ignored: `model` is the only rout
 
 ## Your own endpoints
 
-A **local model** (Ollama-style `name:tag` ids) or one of your **fine-tuned models** returns `400` here unless you registered an endpoint for that model id under **Cloud Inference**: then the call runs on your endpoint with your key, metered but never billed. Without a registration, use the [decision endpoint](/api-reference/route) and run the call yourself. Registered endpoints must be `https`, publicly resolvable, and not a Belvedir host; a `3xx` from them is not followed and returns `502` with `code: "gateway_redirect"`, so register the final host. See [Cloud Inference](/inference/hosted).
+A **local model** (Ollama-style `name:tag` ids) or one of your **trained models** returns `400` here unless you registered an endpoint for that model id under **Cloud Inference**: then the call runs on your endpoint with your key, metered but never billed. Without a registration, use the [decision endpoint](/api-reference/route) and run the call yourself. Registered endpoints must be `https`, publicly resolvable, and not a Belvedir host; a `3xx` from them is not followed and returns `502` with `code: "gateway_redirect"`, so register the final host. See [Cloud Inference](/inference/hosted).
 
 ## Streaming, tools, structured output
 
@@ -87,7 +87,7 @@ With **Smart routing** off, the content-filter fallback never switches models.
 
 | Status | When |
 | --- | --- |
-| `400` | `"auto"` on a project with no router; the literal `"*"` as a model id; a local or fine-tuned model id with no registered endpoint; an OpenAI pro or codex id; an unpriced Anthropic, OpenAI or hosted open model id |
+| `400` | `"auto"` on a project with no router; the literal `"*"` as a model id; a local or trained model id with no registered endpoint; an OpenAI pro or codex id; an unpriced Anthropic, OpenAI or hosted open model id |
 | `401` | missing or invalid API key |
 | `402` | the project has no billing organization, or the organization has no balance and no card |
 | `403` | a Chinese-lab model on a project with **Chinese models** off (see [Data handling](/data-handling)) |

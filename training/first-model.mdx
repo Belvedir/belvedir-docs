@@ -1,7 +1,7 @@
 ---
 title: "Train your first model"
 sidebarTitle: "Quickstart"
-description: "Take a project from data to a fine-tuned open model you can test, deploy, and serve."
+description: "Take a project from data to a trained open model you can test, deploy, and serve."
 ---
 
 You'll need a project, conversation examples, and Node.js for the CLI. If you already have a dataset, you can skip tracing.
@@ -21,7 +21,7 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
     3. **Choose your approach**: select **Train a model**, then pick the training compute (the **managed fleet** or **Private (our GPUs)**) and a base model.
     4. **Launch**: shows whether the project has enough examples yet.
 
-    The choices are explained on [LoRA finetuning](/training/overview).
+    The choices are explained on [LoRA training](/training/overview).
   </Step>
   <Step title="Start the run">
     Launch the run from the [CLI](/cli). Replace `my-agent` with your project name or ID.
@@ -32,16 +32,16 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
     belvedir train my-agent
     ```
 
-    That starts supervised fine-tuning, the default method. `--method`, `--base`, and `--group` pick another method, another base model, or a single task group; see [Training methods](/training/overview#training-methods). Training runs are not billed.
+    That starts supervised training, the default method. `--method`, `--base`, and `--group` pick another method, another base model, or a single task group; see [Training methods](/training/overview#training-methods). Training runs are not billed.
   </Step>
   <Step title="Watch it finish">
     **Training → Overview** lists the project's runs. Open a run for its loss curve, example count, evaluation loss, configuration, and log. `belvedir runs my-agent` shows the same list from the shell.
   </Step>
   <Step title="Test the model">
-    The finished model appears on the **Models** page. For a supported base, check the [test session cost](/training/deployment) and click **Run inference** to chat with it, or use the same session as an API endpoint from your own code; see [Test a fine-tuned model](/training/deployment#test-a-fine-tuned-model).
+    The finished model appears on the **Models** page. For a supported base, check the [test session cost](/training/deployment) and click **Run inference** to chat with it, or use the same session as an API endpoint from your own code; see [Test a trained model](/training/deployment#test-a-trained-model).
   </Step>
   <Step title="Deploy and serve it">
-    Click **Deploy** to put the model on an endpoint in your own account, or download the adapter and host it yourself; see [Deploy a fine-tuned model](/training/deployment#deploy-a-fine-tuned-model). Register the endpoint under [Cloud Inference](/inference/hosted) so Belvedir's router can serve it.
+    Click **Deploy** to put the model on an endpoint in your own account, or download the adapter and host it yourself; see [Deploy a trained model](/training/deployment#deploy-a-trained-model). Register the endpoint under [Cloud Inference](/inference/hosted) so Belvedir's router can serve it.
   </Step>
 </Steps>
 

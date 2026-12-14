@@ -30,7 +30,7 @@ belvedir projects
 | `belvedir tasks my-agent` | Tasks |
 | `belvedir groups my-agent` | Task groups |
 | `belvedir cleaning my-agent` | The cleaning log |
-| `belvedir models [my-agent]` | Fine-tuned models (all projects, or one) |
+| `belvedir models [my-agent]` | Trained models (all projects, or one) |
 | `belvedir runs my-agent` | Training and optimization runs |
 | `belvedir benchmarks [my-agent]` | Harnesses and recent runs |
 | `belvedir benchmarks show <run-id>` | A run's status, score, and log tail |
@@ -70,7 +70,7 @@ belvedir outcome my-agent <session-id> fail
 
 ### Training
 
-The flags are explained on [Optimization loops](/training/optimization-loops) (`--design`, `--autonomy`, signals) and [LoRA finetuning](/training/overview) (methods, bases, auto-training).
+The flags are explained on [Optimization loops](/training/optimization-loops) (`--design`, `--autonomy`, signals) and [LoRA training](/training/overview) (methods, bases, auto-training).
 
 ```bash
 # configure the project's loops
@@ -94,7 +94,7 @@ belvedir signals my-agent                 # error / latency / frustration signal
 belvedir validation my-agent              # success rates + shipped deltas
 belvedir models download <model-id>       # signed adapter URL
 
-# deploy a fine-tune to your own Together account
+# deploy a trained model to your own Together account
 belvedir deploy <model-id> [--key <together-key>]
 ```
 
@@ -116,7 +116,7 @@ belvedir benchmarks add my-agent swe-bench-verified \
 
 belvedir benchmarks run <harness-id> --attempts 5 --grading pass@k
 
-# GPU eval of a fine-tune (token for gated bases)
+# GPU eval of a trained model (token for gated bases)
 belvedir benchmarks run <harness-id> --model <trained-model-id> [--hf-token hf_...]
 
 belvedir benchmarks cancel <run-id>
