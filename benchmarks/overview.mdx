@@ -92,6 +92,8 @@ await flush(); // required: the sandbox exits right after your command
 
 The run's page lists these as **Rollouts**: one row per session your harness opens. Open one session per task so each attempt is its own rollout; a harness that wraps the whole run in a single session shows a single rollout.
 
+Click a rollout to see the tasks it was split into, with each task's outcome. Click a task to open its trace, as the conversation or as the span tree. Tasks appear about 30 seconds after the rollout goes quiet; until then the rollout's traces are listed instead.
+
 ## Benchmark a trained model
 
 A GPU harness that serves the model in-sandbox can be launched from the **Models** page against one of your trained models. The sandbox is then given extra environment variables: `MODEL` (base HuggingFace id), `ADAPTER_URL` (a short-lived signed URL to the LoRA zip), `MODEL_LABEL` (the model's name, recorded as `results.model`), and `HF_TOKEN` for gated bases. Serve base plus adapter and the run shows up in that model's **View benchmarks** panel.
