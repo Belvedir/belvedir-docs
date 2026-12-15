@@ -94,6 +94,8 @@ The run's page lists these as **Rollouts**: one row per session your harness ope
 
 Click a rollout to see the tasks it was split into, with each task's outcome. Click a task to open its trace, as the conversation or as the span tree. Tasks appear about 30 seconds after the rollout goes quiet; until then the rollout's traces are listed instead.
 
+Rollouts stay on the run. They are not added to the project's **Conversations**, **Traces** or **Tasks** pages, they never join a task group, and they are never used as training data, so a benchmark cannot leak into the data its own tasks were built from. The tokens a run uses still count in the project's usage graphs.
+
 ## Benchmark a trained model
 
 A GPU harness that serves the model in-sandbox can be launched from the **Models** page against one of your trained models. The sandbox is then given extra environment variables: `MODEL` (base HuggingFace id), `ADAPTER_URL` (a short-lived signed URL to the LoRA zip), `MODEL_LABEL` (the model's name, recorded as `results.model`), and `HF_TOKEN` for gated bases. Serve base plus adapter and the run shows up in that model's **View benchmarks** panel.
