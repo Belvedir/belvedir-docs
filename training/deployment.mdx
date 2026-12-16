@@ -6,7 +6,7 @@ description: "Try a ready adapter in a temporary session, deploy it to your prov
 
 ## Test a trained model
 
-Every finished model on a base that runs in the playground (see [Base models](/training/overview#base-models)) has a **Run inference** button on the **Models** page. It serves the base model with your adapter attached and opens a chat panel against it. A test session costs about $2 and runs for up to 60 minutes; warm-up takes from a few minutes to about 25 for bases whose adapters must be merged first.
+Every finished model on a base that runs in the playground (see [Base models](/training/overview#base-models)) has a **Test** button on the **Models** page. It serves the base model with your adapter attached and opens a chat panel against it. A test session costs about $2 and runs for up to 60 minutes; warm-up takes from a few minutes to about 25 for bases whose adapters must be merged first.
 
 The session is also an OpenAI-compatible server, so no provider account is needed to test from code. Open **Use as an API endpoint** next to the chat and copy the snippet: a base URL, a session key, and the model name `adapter`. Point any OpenAI SDK or curl at it. The endpoint lives for the session's 60 minutes and the key stops working when the session ends.
 
