@@ -24,7 +24,7 @@ A training set is an [SFT set](/data-types#sft-set): prompts paired with good an
 - **Upload**: a JSONL, JSON, or CSV file, one example per row.
 - **Hugging Face**: rows copied from a public dataset.
 
-Each card says whether a set is ready to train or how many more examples it needs. To add one, click **Add data**, then **SFT set**. A row can hold a `messages` list, an input and output pair (any pair on [Dataset format](/dataset-format#jsonl)), or `instruction`, `input`, and `output`. A `system` column is optional. Rows without both an input and an output are skipped, and the page says how many. Everything else is trained on as you gave it: added sets are not cleaned, and they do not create conversations or tasks. A set holds up to 10,000 examples.
+Each card says whether a set is ready to train or how many more examples it needs. To add one, click **Add data** and drop in the file, or start from Hugging Face. A row can hold a `messages` list, an input and output pair (any pair on [Dataset format](/dataset-format#jsonl)), or `instruction`, `input`, and `output`. A `system` column is optional. Rows without both an input and an output are skipped, and the page says how many. Everything else is trained on as you gave it: added sets are not cleaned, and they do not create conversations or tasks. A set holds up to 10,000 examples.
 
 Open a set to browse its examples. To train on one, pass its ID to the CLI; the page of a set you added shows the full command:
 

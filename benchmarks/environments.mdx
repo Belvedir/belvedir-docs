@@ -8,7 +8,7 @@ An environment, also called an [RL environment](/data-types#rl-environment), is 
 
 ## Upload an environment
 
-Open **Data → Add data → RL environment** and choose **Upload your own**. Pick a JSONL, JSON, or CSV file with one task per row, then a harness and the model to test. Each row needs the task and something to grade it against:
+Open **Data → Add data** and drop in a JSONL, JSON, or CSV file with one task per row. Belvedir sees that the rows are tasks and fills in the rest: the name, the harness, and the model to test. Click **Change** to pick another harness or model. Each row needs the task and something to grade it against:
 
 ```json
 {"task": "Refund order 881, bought 12 days ago.", "expect": "Approved: inside the 30 day window."}
@@ -22,7 +22,7 @@ Keep uploaded tasks out of your training sets. A model scored on examples it tra
 
 ## Generate an environment
 
-Open **Data → Add data → RL environment** and pick a harness and a task group. The task group's held-out successful examples become the task list, one JSON object per line:
+Open **Data → Add data**, click **a task group** under the box, and choose the group. Click **Change** to pick another harness or model. The task group's held-out successful examples become the task list, one JSON object per line:
 
 ```json
 {"task": "...", "expect": "..."}
@@ -40,7 +40,7 @@ Only harnesses that accept a task list can back an environment: the Belvedir Run
 
 ## Synthesize verifiers
 
-The wizard offers **Synthesize verifiers**: each task gets a rubric of specific criteria, graded with partial credit instead of a single pass or fail. If synthesis does not succeed, the environment uses the standard judge and says so.
+Turn on **Grade with a detailed rubric** and each task gets a rubric of specific criteria, graded with partial credit instead of a single pass or fail. If synthesis does not succeed, the environment uses the standard judge and says so.
 
 Synthesis runs in the background for several minutes (around ten on a full task group): the environment appears on the **My Data** page immediately, shows its progress, and gets its Run button once the verifiers land (`belvedir environments status <id> --wait` from the CLI). An environment whose synthesis is marked abandoned can be generated again. Complete suites like SWE-bench bring their own tasks and are refused. The generated task set caps at 512 KB, and very long inputs or outputs are truncated per field; a task group whose examples are too long to be useful is refused with a clear message.
 

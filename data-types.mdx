@@ -72,9 +72,25 @@ In Belvedir, an RL environment does two jobs: it measures how well a model or ag
 | Learn from thumbs up and down | Feedback set |
 | Teach the vocabulary of a field | Raw data |
 
+## Add your data
+
+1. Open **Data → Add data**.
+2. Drop in a JSONL, JSON, or CSV file. Belvedir reads the rows and fills in the type, the name, how much it holds, and whether that is enough to train on.
+3. Check the first rows, change anything you want, and click **Add data**.
+
+Rows with a `task` and an `expect` or `verify` field become an RL environment. Rows with an input and an output become an SFT set. If your file could be either, switch between **SFT set** and **RL environment** at the top of the card, and the same file is read the other way.
+
+No file? Use the links under the box:
+
+- **Hugging Face**: copy a public dataset into an SFT set.
+- **A task group**: make an RL environment from [your own traffic](/benchmarks/environments#generate-an-environment).
+- **A simulation**: let a model practice against a task group's recorded sessions. Simulations are for testing only.
+
+For the row shapes each type accepts, see [Training sets](/training/overview#training-sets) and [Upload an environment](/benchmarks/environments#upload-an-environment).
+
 ## Use other data in Belvedir
 
-Reshape it into an SFT set, then add it under **Data → Add data → SFT set**:
+Reshape it into an SFT set, then drop the file in under **Data → Add data**:
 
 - **Preference set**: keep each prompt with its better answer, in `prompt` and `response` columns.
 - **Feedback set**: remove the answers marked bad first. The mark itself is not read, so a bad answer left in the file is trained on as a good one.
