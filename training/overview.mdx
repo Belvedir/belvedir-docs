@@ -79,7 +79,7 @@ Pick one per run when you launch it from the CLI (`belvedir train <project> --me
 
 - **Supervised training** (`sft`): the default and the cheapest; trains on your successful outputs directly.
 - **On-policy self-distillation** (`opsd`): the model generates its own answers and is trained toward the known-good output.
-- **Distillation** (`distill`): a larger open model answers your prompts, and your model trains on those answers. Use it when you have the tasks but not good answers to them. Pick the larger model with `--teacher glm-5.2` (the default), `kimi-k2.6`, or `gpt-oss-120b`.
+- **Distillation** (`distill`): a larger open model answers your prompts, and your model trains on those answers. Use it when you have the tasks but not good answers to them. Pick the larger model with `--teacher glm-5.2` (the default), `kimi-k2.6`, or `gemma-4-31b`.
 - **Reinforcement learning** (`rl`): the model writes answers and trains toward the ones that score higher. `--algorithm grpo` (the default) compares several answers to the same prompt; `--algorithm ppo` scores one answer per prompt and covers more prompts.
 
 ## Base models
