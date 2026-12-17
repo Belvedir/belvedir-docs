@@ -12,7 +12,7 @@ Where the base model can train on more than one fleet, a managed-fleet run that 
 
 ## What it trains on
 
-Successful tasks that captured both an input and an output, counted per task group on the **Data** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. You can also train on a [training set](#training-sets) you added, or on an [RL environment](#rl-environments).
+Successful tasks that captured both an input and an output, counted per task group on the **My Data** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. You can also train on a [training set](#training-sets) you added, or on an [RL environment](#rl-environments).
 
 Training needs at least 200 examples, or 50 tasks for an environment. Sessions you report as `"fail"` through [outcomes](/api-reference/outcomes) are excluded.
 
@@ -32,7 +32,7 @@ Open a set to browse its examples. To train on one, pass its ID to the CLI; the 
 belvedir train my-agent --group <training-set-id>
 ```
 
-**Public Data** lists ready-made sets for common skills, such as customer support, function calling, and coding. Adding one copies 1,000 examples, sampled across the dataset, into your project. The license shown is the dataset's own; check it fits your use.
+**Public Data** lists ready-made sets for common skills, such as customer support, function calling, and coding, next to public test suites. Click one to see an example from it, then add it: that copies 1,000 examples, sampled across the dataset, into **My Data**. The license shown is the dataset's own; check it fits your use.
 
 ## Curriculums
 

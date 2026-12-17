@@ -42,11 +42,11 @@ Only harnesses that accept a task list can back an environment: the Belvedir Run
 
 The wizard offers **Synthesize verifiers**: each task gets a rubric of specific criteria, graded with partial credit instead of a single pass or fail. If synthesis does not succeed, the environment uses the standard judge and says so.
 
-Synthesis runs in the background for several minutes (around ten on a full task group): the environment appears on the **Data** page immediately, shows its progress, and gets its Run button once the verifiers land (`belvedir environments status <id> --wait` from the CLI). An environment whose synthesis is marked abandoned can be generated again. Complete suites like SWE-bench bring their own tasks and are refused. The generated task set caps at 512 KB, and very long inputs or outputs are truncated per field; a task group whose examples are too long to be useful is refused with a clear message.
+Synthesis runs in the background for several minutes (around ten on a full task group): the environment appears on the **My Data** page immediately, shows its progress, and gets its Run button once the verifiers land (`belvedir environments status <id> --wait` from the CLI). An environment whose synthesis is marked abandoned can be generated again. Complete suites like SWE-bench bring their own tasks and are refused. The generated task set caps at 512 KB, and very long inputs or outputs are truncated per field; a task group whose examples are too long to be useful is refused with a clear message.
 
 ## Run it
 
-Click an environment on the **Data** page to open it: its scores over time, every task with how it is checked, and its past runs.
+Click an environment on the **My Data** page to open it: its scores over time, every task with how it is checked, and its past runs.
 
 Environment runs are ordinary benchmark runs: same sandbox, same pricing, same results contract. Click **Run** on the environment, or launch it from the **New Benchmark** wizard with attempts and a grading rule like any other harness; see [Benchmarks](/benchmarks/overview#run-with-attempts-and-grading).
 
