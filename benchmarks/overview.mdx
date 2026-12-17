@@ -48,7 +48,7 @@ A score between 1 and 100 is read as a percentage; a negative score, one past 10
 
 ## Which model runs
 
-Public benchmark drivers do not hardcode a model. The model under test is ordinary harness env, set when you run:
+Public benchmark drivers do not hardcode a model. You choose it each time you click **Run** (see [Run a benchmark](#run-a-benchmark)); the one saved with the harness is the default. It is ordinary harness env:
 
 ```bash
 MODEL           # model id to evaluate
@@ -60,9 +60,17 @@ Any OpenAI-compatible endpoint works with a key of your own: an OpenRouter accou
 
 A GPU harness can serve the model instead of calling one: leave `MODEL_API_BASE` blank and serve `MODEL` (a HuggingFace id) in-sandbox with vLLM. That takes a GPU harness of your own; the catalog's GPU presets are [not yet available](#start-from-the-catalog).
 
-## Run with attempts and grading
+## Run a benchmark
 
-The **New Benchmark** wizard (Evaluate → Benchmarks → New benchmark) picks one of your benchmarks, how many times each task runs, and the grading rule: `pass@1`, `pass@k`, or mean score. The choice is stamped on the run and handed to the sandbox as `BELVEDIR_TASK_ATTEMPTS` / `BELVEDIR_GRADING`. Grading is the harness's job: run each task that many times and fold the attempts into the top-level `score`.
+On **Evaluate → Benchmarks**, each benchmark is a card with one column per model at its latest score, best first. Point at a card and click **Run**. A small popup asks three things:
+
+- **Model.** Models you have already tested on this benchmark are listed first, with their last score. On a benchmark that calls OpenRouter you can pick any listed model or type another model id; on one that calls your own endpoint you can keep its model or type another id that endpoint serves. A GPU benchmark also lists your trained models. A benchmark whose harness never reads `MODEL` shows no choice.
+- **Attempts per task**, from 1 to 10.
+- **Score each task by**, when there is more than one attempt: the average attempt, or the best one. Harbor-format suites always average, so the choice is not shown for them.
+
+The model applies to that run only. The run is recorded under the model you chose, so its score lands on that model's column.
+
+Attempts and scoring are handed to the sandbox as `BELVEDIR_TASK_ATTEMPTS` and `BELVEDIR_GRADING` (`pass@1` for one attempt, `mean` for the average, `pass@k` for the best). Grading is the harness's job: run each task that many times and fold the attempts into the top-level `score`. The **New Benchmark** wizard offers the same attempts and grading for a first run.
 
 ## Choose a compute type
 

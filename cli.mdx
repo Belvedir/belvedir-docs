@@ -120,6 +120,8 @@ belvedir benchmarks add my-agent swe-bench-verified \
   --env MODEL=anthropic/claude-sonnet-5[,MODAL_TOKEN_ID=...,MODAL_TOKEN_SECRET=...]
 
 belvedir benchmarks run <harness-id> --attempts 5 --grading pass@k
+# Test another model for this run only
+belvedir benchmarks run <harness-id> --model anthropic/claude-sonnet-5
 
 # GPU eval of a trained model (token for gated bases)
 belvedir benchmarks run <harness-id> --model <trained-model-id> [--hf-token hf_...]
