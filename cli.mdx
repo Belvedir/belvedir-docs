@@ -77,7 +77,7 @@ The flags are explained on [Optimization loops](/training/optimization-loops) (`
 belvedir setup my-agent --target "Fewer failed orders" --loops harness,lora \
   --codebase https://github.com/you/agent --autonomy harness=review --design loop2 --keys all
 
-# launch a LoRA training run (sft | opsd | rl)
+# launch a LoRA training run (sft | opsd | distill | rl)
 belvedir train my-agent --method sft
 
 # pick the base, one task group, and a token for gated bases
@@ -85,6 +85,11 @@ belvedir train my-agent --base meta-llama/Llama-3.1-8B-Instruct \
   --group <task-group-or-training-set-id> --hf-token hf_...
 
 belvedir train my-agent --method rl --reward similarity --algorithm auto
+belvedir train my-agent --method distill --teacher glm-5.2
+
+# train on an RL environment
+belvedir train my-agent --group <environment-id> --method rl
+
 belvedir train cancel <run-id>
 belvedir autotrain my-agent --traces 500  # or --days 7, or --off
 belvedir analyze my-agent                 # queue an optimization run

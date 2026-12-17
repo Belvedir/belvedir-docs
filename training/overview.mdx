@@ -12,13 +12,13 @@ Where the base model can train on more than one fleet, a managed-fleet run that 
 
 ## What it trains on
 
-Successful tasks that captured both an input and an output, counted per task group on the **Training Sets** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. You can also train on a [training set](#training-sets) you added.
+Successful tasks that captured both an input and an output, counted per task group on the **Training Sets** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. You can also train on a [training set](#training-sets) you added, or on an [RL environment](#rl-environments).
 
-Training needs at least 200 examples. Sessions you report as `"fail"` through [outcomes](/api-reference/outcomes) are excluded.
+Training needs at least 200 examples, or 50 tasks for an environment. Sessions you report as `"fail"` through [outcomes](/api-reference/outcomes) are excluded.
 
 ## Training sets
 
-The **Data** section lists every set of examples the project can train on, with its source:
+A training set is a list of prompts paired with good answers. The **Data** section lists every one the project can train on, with its source:
 
 - **Conversations**: one set per task group, built for you from the group's successful tasks, minus the holdout and what cleaning removes. It grows as conversations arrive.
 - **Upload**: a JSONL, JSON, or CSV file, one example per row.
@@ -32,13 +32,55 @@ Open a set to browse its examples. To train on one, pass its ID to the CLI; the 
 belvedir train my-agent --group <training-set-id>
 ```
 
+**Public Training Sets** lists ready-made sets for common skills, such as customer support, function calling, and coding. Adding one copies 1,000 examples, sampled across the dataset, into your project. The license shown is the dataset's own; check it fits your use.
+
+## Curriculums
+
+A curriculum is a chain of training sets in a fixed order. One run trains on the first set, then the next, and so on, and produces one model. Use it to teach general skills first and your own work last.
+
+To make one, open **Data > Curriculums**, click **New curriculum**, and add up to 20 training sets in order. You can mix sets from your task groups with sets you added. Drag a set to move it.
+
+For each set you can choose:
+
+- **Examples**: the most a run takes from it. Left on Auto, each set gets an equal share of the run's 1,000 examples, and what a small set doesn't need goes to the larger ones.
+- **Passes**: how many times the run goes over it, from 1 to 5. The default is 2. Passes apply to supervised training and distillation.
+
+Click **Train** to pick a base model and a method. Turn on **Compare with shuffled training** to train a second model on the same examples in no particular order; the curriculum's page then shows which one did better.
+
+From the CLI, pass the curriculum's ID:
+
+```bash
+belvedir train my-agent --group <curriculum-id>
+```
+
+After supervised training or distillation, the run's page shows how the model did on each set: before training, right after that set, and at the end. A set that got worse again while later sets were trained is marked in red.
+
+If the curriculum uses task group sets, turn on **Retraining** to repeat your last finished run once enough new examples arrive, at most once a day.
+
+A run doesn't start if one of the sets is empty or no longer exists.
+
+## RL environments
+
+An [RL environment](/benchmarks/environments) can be trained on as well as tested with. Any method works: reinforcement learning scores each answer with the task's own check, supervised training and self-distillation learn from its expected answer, and distillation has a larger model write one. Pass the environment's ID to the CLI:
+
+```bash
+belvedir train my-agent --group <environment-id> --method rl
+```
+
+- **Test tasks stay separate.** About one task in five is never trained on. Once a model has trained on an environment, every later run of it uses only the test tasks, for every model, so a score never comes from a task a model trained on. Earlier runs used all the tasks, so don't compare their scores with later ones.
+- **What can be trained on.** Tasks checked against an expected answer or a list of criteria. Tasks checked by code or by files are used for testing only, and a method that learns from expected answers skips tasks without one.
+- **One reply per task.** During training the model writes one reply to each task and has no tools.
+
+An environment needs at least 50 tasks that can be trained on. Auto-training doesn't repeat runs on an environment.
+
 ## Training methods
 
-Pick one per run when you launch it from the CLI (`belvedir train <project> --method sft|opsd|rl`); [auto-training](#auto-training) repeats the method of your last completed run:
+Pick one per run when you launch it from the CLI (`belvedir train <project> --method sft|opsd|distill|rl`); [auto-training](#auto-training) repeats the method of your last completed run:
 
 - **Supervised training** (`sft`): the default and the cheapest; trains on your successful outputs directly.
 - **On-policy self-distillation** (`opsd`): the model generates its own answers and is trained toward the known-good output.
-- **Reinforcement learning** (`rl`): trains toward a score against your reference outputs.
+- **Distillation** (`distill`): a larger open model answers your prompts, and your model trains on those answers. Use it when you have the tasks but not good answers to them. Pick the larger model with `--teacher glm-5.2` (the default), `kimi-k2.6`, or `gpt-oss-120b`.
+- **Reinforcement learning** (`rl`): the model writes answers and trains toward the ones that score higher. `--algorithm grpo` (the default) compares several answers to the same prompt; `--algorithm ppo` scores one answer per prompt and covers more prompts.
 
 ## Base models
 
