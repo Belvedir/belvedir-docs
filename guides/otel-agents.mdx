@@ -39,7 +39,7 @@ In `~/.openclaw/openclaw.json`, then restart the Gateway (`openclaw gateway rest
 }
 ```
 
-`hooks.allowConversationAccess` is OpenClaw's consent gate for message content: without it the plugin still runs but only structure and timing arrive, and nothing can be segmented into tasks. Set `BELVEDIR_PRIVACY_MODE=true` (or `config.privacyMode`) to send usage and structure only. To confirm the wiring without spending model tokens, run the plugin's simulator from a checkout of the repo; it sends a two-turn session and prints the session id to look for on the Data pages:
+`hooks.allowConversationAccess` is OpenClaw's consent gate for message content: without it the plugin still runs but only structure and timing arrive, and nothing can be segmented into tasks. Set `BELVEDIR_PRIVACY_MODE=true` (or `config.privacyMode`) to send usage and structure only. To confirm the wiring without spending model tokens, run the plugin's simulator from a checkout of the repo; it sends a two-turn session and prints the session id to look for on the Observability pages:
 
 ```bash
 git clone https://github.com/Belvedir/openclaw-belvedir && cd openclaw-belvedir
@@ -85,4 +85,4 @@ OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuf
 OTEL_EXPORTER_OTLP_HEADERS="x-api-key=bv_live_...,x-belvedir-session-from=trace"
 ```
 
-Traffic is attributed to the API key in the header like SDK traffic, so you can filter by it on the Data pages. Tasks appear once a session goes quiet; see [How conversations become tasks](/how-it-works).
+Traffic is attributed to the API key in the header like SDK traffic, so you can filter by it on the Observability pages. Tasks appear once a session goes quiet; see [How conversations become tasks](/how-it-works).

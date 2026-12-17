@@ -4,7 +4,7 @@ sidebarTitle: "Dataset format"
 description: "The file shapes Belvedir accepts when you upload your own data: JSONL, JSON, and CSV, with an example of each."
 ---
 
-Upload a file on **Data → Import Data** (or from the shell; see [Importing data](/importing-data)). The format is read from the file extension: `.jsonl` (or `.ndjson`), `.json`, or `.csv`.
+This page covers files imported as conversations, on **Observability → Conversations → Import** or from the shell; see [Importing data](/importing-data). A file added under **Data → New training set** is read one row per example instead; see [Training sets](/training/overview#training-sets). The format is read from the file extension: `.jsonl` (or `.ndjson`), `.json`, or `.csv`.
 
 Every file is read as a set of conversations. A conversation is a list of messages, each with a role (`user`, `assistant`, `system`, or `tool`) and its content. Field and column names are not case-sensitive.
 

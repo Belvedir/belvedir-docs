@@ -62,7 +62,7 @@ A GPU harness can serve the model instead of calling one: leave `MODEL_API_BASE`
 
 ## Run with attempts and grading
 
-The **New Benchmark** wizard (My Benchmarks → New benchmark) picks one of your benchmarks, how many times each task runs, and the grading rule: `pass@1`, `pass@k`, or mean score. The choice is stamped on the run and handed to the sandbox as `BELVEDIR_TASK_ATTEMPTS` / `BELVEDIR_GRADING`. Grading is the harness's job: run each task that many times and fold the attempts into the top-level `score`.
+The **New Benchmark** wizard (Evaluate → Benchmarks → New benchmark) picks one of your benchmarks, how many times each task runs, and the grading rule: `pass@1`, `pass@k`, or mean score. The choice is stamped on the run and handed to the sandbox as `BELVEDIR_TASK_ATTEMPTS` / `BELVEDIR_GRADING`. Grading is the harness's job: run each task that many times and fold the attempts into the top-level `score`.
 
 ## Choose a compute type
 

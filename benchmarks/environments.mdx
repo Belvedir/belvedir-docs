@@ -1,14 +1,28 @@
 ---
 title: "Environments"
-description: "Turn a task group's real production examples into a runnable benchmark environment."
+description: "Turn your own tasks, or a task group's real production examples, into a runnable benchmark environment."
 sidebarTitle: "Environments"
 ---
 
-An environment is a harness plus a task set drawn from your production traffic. A task group can generate one once it has collected enough successful examples. The task set is built only from the task group's evaluation holdout (the tasks that [training never sees](/training/overview#what-it-trains-on)), so a model is never scored on tasks it trained on; more traffic means a larger task set. The Environments page lists which task groups are ready and which are still collecting.
+An environment is a harness plus a task set. [Upload the tasks](#upload-an-environment) yourself, or generate them from your production traffic. A task group can generate one once it has collected enough successful examples. The task set is built only from the task group's evaluation holdout (the tasks that [training never sees](/training/overview#what-it-trains-on)), so a model is never scored on tasks it trained on; more traffic means a larger task set. The Environments page lists which task groups are ready and which are still collecting.
+
+## Upload an environment
+
+Open **Data → Environments → New environment** and choose **Upload your own**. Pick a JSONL, JSON, or CSV file with one task per row, then a harness. Each row needs the task and something to grade it against:
+
+```json
+{"task": "Refund order 881, bought 12 days ago.", "expect": "Approved: inside the 30 day window."}
+```
+
+In a CSV, use `task` and `expect` columns. Rows shaped like a [training set](/training/overview#training-sets) also work: the input becomes the task and the output the expected answer. Rows can carry a verifier tag, described below.
+
+The page shows how many tasks it read and why any row was skipped. A file can be up to 900 KB, and the task set up to 512 KB. Tasks checked by code or by expected files run only on **Belvedir Runner on Harbor** or your own repo.
+
+Keep uploaded tasks out of your training sets. A model scored on examples it trained on looks better than it is.
 
 ## Generate an environment
 
-On the **Environments** page, pick a harness and a task group. The task group's held-out successful examples become the task list, one JSON object per line:
+Open **Data → Environments**, start a new environment, and pick a harness and a task group. The task group's held-out successful examples become the task list, one JSON object per line:
 
 ```json
 {"task": "...", "expect": "..."}

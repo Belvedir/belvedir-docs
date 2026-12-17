@@ -8,14 +8,14 @@ Explore [tasks and outcomes](/observability/quickstart) or [train a model](/trai
 
 ## 1. From the dashboard
 
-Open **Data → Import Data**.
+Open **Observability → Conversations → Import**. To train on a file exactly as it is, without turning it into conversations, [add it as a training set](/training/overview#training-sets) instead.
 
 - **Your own dataset**: upload a CSV, JSONL, or JSON file of conversations. OpenAI-style `{"messages": [...]}` lines, input/output exchange rows, and role+content CSV columns are detected automatically; [Dataset format](/dataset-format) has an example of each.
 - **Another platform**: connect LangSmith, Langfuse (Cloud and self-hosted, including older deployments), Phoenix, Braintrust, PostHog, or Mastra directly. Paste the provider's API credentials, preview the recent conversations, and import the ones you pick. Credentials are encrypted for the length of the import and deleted when it finishes; self-hosted deployments need a public https URL.
 
-The import runs in the background: you can leave the page, and progress (with a **Cancel** button and per-conversation failures) shows at the top of **Import Data**.
+The import runs in the background: you can leave the page, and progress (with a **Cancel** button and per-conversation failures) shows at the top of **Import Conversations**.
 
-Imported conversations are labeled by source ("LangSmith", "PostHog", "File import", and so on) rather than by an API key: pick that label in the API key filter on the Data pages, or as a data source in the training wizard, to work with just the imported data. No API key is created for an import.
+Imported conversations are labeled by source ("LangSmith", "PostHog", "File import", and so on) rather than by an API key: pick that label in the API key filter on the Observability pages, or as a data source in the training wizard, to work with just the imported data. No API key is created for an import.
 
 ## 2. Or from the shell
 
@@ -62,10 +62,10 @@ imp.import_conversations(
 
 ## What to expect
 
-Data imported from the shell or Python is attributed to the API key you pass, like live traffic; filter by it on the Data pages (dashboard imports carry their source label instead). Full message history, tool calls (an assistant turn that only calls tools is kept as `[tool_call] name(arguments)`), token counts, and errors are preserved, so failure signals, usage graphs, and optimization treat imported sessions like live ones. Tasks appear once the imported session goes quiet; see [How conversations become tasks](/how-it-works).
+Data imported from the shell or Python is attributed to the API key you pass, like live traffic; filter by it on the Observability pages (dashboard imports carry their source label instead). Full message history, tool calls (an assistant turn that only calls tools is kept as `[tool_call] name(arguments)`), token counts, and errors are preserved, so failure signals, usage graphs, and optimization treat imported sessions like live ones. Tasks appear once the imported session goes quiet; see [How conversations become tasks](/how-it-works).
 
 <Note>
 Importing the same conversation twice from the dashboard doesn't double it. The shell and Python importers have no such check, so import a conversation once from there.
 </Note>
 
-A very large dashboard import stops at a size limit (what landed is kept; start another for the rest). A conversation that fails is listed with its reason at the top of **Import Data** and the import moves on, so check the per-conversation failures and counts there when the totals look short. If the source stops accepting the credentials partway through, the import stops with that message instead of failing every remaining conversation; fix the key and start a new import for the rest.
+A very large dashboard import stops at a size limit (what landed is kept; start another for the rest). A conversation that fails is listed with its reason at the top of **Import Conversations** and the import moves on, so check the per-conversation failures and counts there when the totals look short. If the source stops accepting the credentials partway through, the import stops with that message instead of failing every remaining conversation; fix the key and start a new import for the rest.

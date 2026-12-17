@@ -93,7 +93,7 @@ Working with a coding agent? The dashboard's **Quick Start** page has a **Copy p
 
 ## Multiple apps and providers
 
-- **Several apps, one project.** Set a different `appName` per app; each app's traces carry it. To filter the Data pages per app, give each app its own API key.
+- **Several apps, one project.** Set a different `appName` per app; each app's traces carry it. To filter the Observability pages per app, give each app its own API key.
 - **Several providers.** Pass every provider you use to `instrumentModules`, for example `{ openAI: openai.OpenAI, anthropic }`. Every span records which provider and model served it.
 - **Your API key stays server-side.** `instrumentation.ts` and your entry file run on the server; never expose `BELVEDIR_API_KEY` to client-side code.
 - **Runtimes.** The Node SDK needs the Node.js runtime; the Edge runtime on Vercel and similar platforms does not work. The [Python SDK](/sdk/python) needs Python 3.10 or newer.

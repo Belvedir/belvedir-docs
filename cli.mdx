@@ -82,7 +82,7 @@ belvedir train my-agent --method sft
 
 # pick the base, one task group, and a token for gated bases
 belvedir train my-agent --base meta-llama/Llama-3.1-8B-Instruct \
-  --group <group-id> --hf-token hf_...
+  --group <task-group-or-training-set-id> --hf-token hf_...
 
 belvedir train my-agent --method rl --reward similarity --algorithm auto
 belvedir train cancel <run-id>

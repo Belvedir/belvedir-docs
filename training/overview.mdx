@@ -4,7 +4,7 @@ description: "Train an open model on your own data with LoRA adapters, then test
 sidebarTitle: "LoRA training"
 ---
 
-Train an open model on your own data: a dataset you upload, imported conversation history, or your agent's live traffic ([Importing data](/importing-data) covers the first two). New here? Follow [Train your first model](/training/first-model). Belvedir builds a dataset from the project's successful tasks, whatever source they came from, and trains a LoRA adapter. The finished adapter appears on the **Models** page and is yours to download.
+Train an open model on your own data: a dataset you upload, imported conversation history, or your agent's live traffic ([Importing data](/importing-data) covers the first two). New here? Follow [Train your first model](/training/first-model). Belvedir trains a LoRA adapter on the project's successful tasks or on a training set you add. The finished adapter appears on the **Models** page and is yours to download.
 
 Training compute is your choice in the setup wizard: the **managed fleet** (the default; training data is sent there for the run) or **Private (our GPUs)**, which keeps training data on Belvedir's own hardware. [Data handling](/data-handling) covers the per-project gates on what training may read.
 
@@ -12,9 +12,25 @@ Where the base model can train on more than one fleet, a managed-fleet run that 
 
 ## What it trains on
 
-Successful tasks that captured both an input and an output, shown as the example count on the **Training** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. The **Training Sets** page (Data section, below Task Groups) shows exactly what a run on each task group would see: the group's successful tasks, minus the holdout and what cleaning removes. Open a set to browse its examples.
+Successful tasks that captured both an input and an output, counted per task group on the **Training Sets** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. You can also train on a [training set](#training-sets) you added.
 
 Training needs at least 200 examples. Sessions you report as `"fail"` through [outcomes](/api-reference/outcomes) are excluded.
+
+## Training sets
+
+The **Data** section lists every set of examples the project can train on, with its source:
+
+- **Conversations**: one set per task group, built for you from the group's successful tasks, minus the holdout and what cleaning removes. It grows as conversations arrive.
+- **Upload**: a JSONL, JSON, or CSV file, one example per row.
+- **Hugging Face**: rows copied from a public dataset.
+
+To add one, click **New training set**. A row can hold a `messages` list, an input and output pair (any pair on [Dataset format](/dataset-format#jsonl)), or `instruction`, `input`, and `output`. A `system` column is optional. Rows without both an input and an output are skipped, and the page says how many. Everything else is trained on as you gave it: added sets are not cleaned, and they do not create conversations or tasks. A set holds up to 10,000 examples.
+
+Open a set to browse its examples. To train on one, pass its ID to the CLI; the page of a set you added shows the full command:
+
+```bash
+belvedir train my-agent --group <training-set-id>
+```
 
 ## Training methods
 

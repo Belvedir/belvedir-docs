@@ -8,13 +8,13 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
 
 <Steps>
   <Step title="Bring your data">
-    Create a project, then give it data from any mix of sources: upload a file or import history with [Importing data](/importing-data) (file shapes are on [Dataset format](/dataset-format)), or connect a running agent with [Trace your agent](/tracing).
+    Create a project, then give it data from any mix of sources: upload a file or import history with [Importing data](/importing-data) (file shapes are on [Dataset format](/dataset-format)), add a file or a Hugging Face dataset as a [training set](/training/overview#training-sets), or connect a running agent with [Trace your agent](/tracing).
   </Step>
   <Step title="Check you have enough examples">
-    Training needs at least 200 successful examples, each with an input and an output. Open **Training Sets** in the dashboard's Data section: it shows, per task group, exactly what a run would train on. If the count is short, bring in more data.
+    Training needs at least 200 successful examples, each with an input and an output. Open **Data** in the dashboard: it lists the project's [training sets](/training/overview#training-sets) and how many examples each has. If the count is short, bring in more data.
   </Step>
   <Step title="Set up training">
-    Open **Training → Overview → Set up a loop**. The wizard has four steps:
+    Open **Improve → Model Training → Set up a loop**. The wizard has four steps:
 
     1. **Receive traces**: keep all sources selected to include file uploads and imports without an API key.
     2. **Define what to improve**: describe the goal in your own words.
@@ -32,10 +32,10 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
     belvedir train my-agent
     ```
 
-    That starts supervised training, the default method. `--method`, `--base`, and `--group` pick another method, another base model, or a single task group; see [Training methods](/training/overview#training-methods). Training runs are not billed.
+    That starts supervised training, the default method. `--method`, `--base`, and `--group` pick another method, another base model, or a single task group or training set; see [Training methods](/training/overview#training-methods). Training runs are not billed.
   </Step>
   <Step title="Watch it finish">
-    **Training → Overview** lists the project's runs. Open a run for its loss curve, example count, evaluation loss, configuration, and log. `belvedir runs my-agent` shows the same list from the shell.
+    **Improve → Model Training** lists the project's runs. Open a run for its loss curve, example count, evaluation loss, configuration, and log. `belvedir runs my-agent` shows the same list from the shell.
   </Step>
   <Step title="Test the model">
     The finished model appears on the **Models** page. For a supported base, check the [test session cost](/training/deployment) and click **Test** to chat with it, or use the same session as an API endpoint from your own code; see [Test a trained model](/training/deployment#test-a-trained-model).

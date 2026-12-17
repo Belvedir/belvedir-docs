@@ -24,9 +24,9 @@ The answers security reviews ask for, in one place: what Belvedir keeps, which m
 
 ## What trains on a project's data
 
-- **Training data never leaves the project.** Training datasets are built exclusively from the project's own tasks, and the resulting model belongs to that project. There is no cross-project or platform-global training on customer data.
+- **Training data never leaves the project.** Training datasets are built exclusively from the project's own tasks and the training sets you add to it, and the resulting model belongs to that project. There is no cross-project or platform-global training on customer data.
 - **Nothing trains unless the project starts it.** Start a manual training run from the [CLI](/training/first-model). [Auto-training](/training/auto-training) exists but is **off by default** and repeats only a configuration a completed manual run already used, on the schedule or trace threshold the project sets.
-- **Three more per-project gates apply to every run**, automatic or manual: the **Model training** permission turns training off entirely; the **Data sources** selection in the Training setup wizard's first step (**Receive traces**) restricts which API keys' traffic is eligible (leaving every key selected means all of the project's own traffic); and sessions you report as `"fail"` via [outcomes](/api-reference/outcomes) are excluded from training data.
+- **Three more per-project gates apply to every run**, automatic or manual: the **Model training** permission turns training off entirely; the **Data sources** selection in the Training setup wizard's first step (**Receive traces**) restricts which API keys' traffic is eligible (leaving every key selected means all of the project's own traffic; a training set you added is not traffic, so this does not apply to it); and sessions you report as `"fail"` via [outcomes](/api-reference/outcomes) are excluded from training data.
 - **Training compute is selectable.** Runs execute on the **managed fleet** by default (training data is sent there for the run); the setup wizard's **Private (our GPUs)** option keeps training data on Belvedir's own hardware instead.
 
 ## The per-project controls at a glance
