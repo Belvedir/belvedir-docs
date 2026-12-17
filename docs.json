@@ -92,6 +92,7 @@
           {
             "group": "Data integrations",
             "pages": [
+              "data-types",
               "importing-data",
               "dataset-format",
               "tracing",

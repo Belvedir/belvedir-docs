@@ -1,0 +1,83 @@
+---
+title: "Types of training data"
+sidebarTitle: "Data types"
+description: "The five kinds of data used to train models: raw data, SFT sets, preference sets, feedback sets, and RL environments."
+---
+
+Training data is grouped by what the model learns from it. There are five types. Belvedir works with two of them, SFT sets and RL environments, and [the others can often be turned into an SFT set](#use-other-data-in-belvedir).
+
+| Type | One item is | The model learns to |
+| --- | --- | --- |
+| [Raw data](#raw-data) | A document | Know a subject and its vocabulary |
+| [SFT set](#sft-set) | A prompt and a good answer | Answer the same way |
+| [Preference set](#preference-set) | A prompt and two answers, one marked better | Tell a better answer from a worse one |
+| [Feedback set](#feedback-set) | A prompt and one answer, marked good or bad | Do more of the good and less of the bad |
+| [RL environment](#rl-environment) | A task and a way to score the result | Find what works by trying |
+
+## Raw data
+
+Plain documents with no questions or answers: manuals, specs, articles, code. Raw data teaches a model the language and facts of a field. It does not teach it to do a task.
+
+```json wrap
+{"text": "Type S mortar is used for exterior masonry at or below grade."}
+```
+
+## SFT set
+
+Prompts paired with good answers. The model learns to answer the way the examples do. This is the data for supervised training (`sft`), and the place to start when you teach a model a new task. Belvedir calls these [training sets](/training/overview#training-sets).
+
+```json wrap
+{"prompt": "2 in. copper elbows, qty 60", "response": "22-1116, Domestic water piping"}
+```
+
+An example can be a **single answer**, with one prompt and one reply, or a **chat**, with several turns.
+
+## Preference set
+
+Two answers to the same prompt, with the better one marked. Use one to improve tone, style, and judgment in a model that can already do the task. Preference sets take more work to build, because every prompt needs two answers. Other tools call this DPO data.
+
+```json wrap
+{"prompt": "Write today's site report.", "chosen": "Slab 3 placed. One hour lost to a late pump.", "rejected": "Today was a busy day with a lot going on."}
+```
+
+## Feedback set
+
+Single answers marked good or bad, like a thumbs up or down. Feedback is easier to collect than preferences, because you don't need two answers to compare. Each mark says less, so you usually need more of them. Other tools call this unpaired preference or KTO data.
+
+```json wrap
+{"prompt": "Which fire rating applies at corridor 2B?", "completion": "Two hours.", "label": false}
+```
+
+## RL environment
+
+Tasks, plus a way to score the result. The model has no answer to copy. It makes an attempt, and the attempt gets a score. RL stands for reinforcement learning. RL environments come in two forms:
+
+- **Single step**: one prompt, one reply, one score. Some tools call this an RL dataset.
+- **Multi-step**: the agent takes many steps and uses tools, and the result is scored at the end.
+
+In Belvedir, an RL environment does two jobs: it measures how well a model or agent does your tasks, and you can [train a model on it](/training/overview#rl-environments). Training uses single-step tasks. Find yours on the **Data** page; [Environments](/benchmarks/environments) covers how to upload, generate, and run one.
+
+```json wrap
+{"task": "Refund order 881, bought 12 days ago.", "expect": "Approved: inside the 30 day window."}
+```
+
+## Which one do I need?
+
+| You want to | Use |
+| --- | --- |
+| Teach a model a new task | SFT set |
+| Measure how well a model or agent does a task | RL environment |
+| Improve a model with a score instead of answers to copy | RL environment |
+| Polish tone or judgment | Preference set |
+| Learn from thumbs up and down | Feedback set |
+| Teach the vocabulary of a field | Raw data |
+
+## Use other data in Belvedir
+
+Reshape it into an SFT set, then add it under **Data → Add data → SFT set**:
+
+- **Preference set**: keep each prompt with its better answer, in `prompt` and `response` columns.
+- **Feedback set**: remove the answers marked bad first. The mark itself is not read, so a bad answer left in the file is trained on as a good one.
+- **Raw data**: write questions and answers from the documents, one pair per row.
+
+[Training sets](/training/overview#training-sets) lists the row shapes a file can use.

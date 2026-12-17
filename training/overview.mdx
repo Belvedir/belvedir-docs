@@ -12,19 +12,19 @@ Where the base model can train on more than one fleet, a managed-fleet run that 
 
 ## What it trains on
 
-Successful tasks that captured both an input and an output, counted per task group on the **Training Sets** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. You can also train on a [training set](#training-sets) you added, or on an [RL environment](#rl-environments).
+Successful tasks that captured both an input and an output, counted per task group on the **Data** page. A share of tasks is held out for evaluation and never trained on; [generated environments](/benchmarks/environments) score against that holdout. Train on everything the agent does well, or pick a single task group to distill one kind of work into a specialist. You can also train on a [training set](#training-sets) you added, or on an [RL environment](#rl-environments).
 
 Training needs at least 200 examples, or 50 tasks for an environment. Sessions you report as `"fail"` through [outcomes](/api-reference/outcomes) are excluded.
 
 ## Training sets
 
-A training set is a list of prompts paired with good answers. The **Data** section lists every one the project can train on, with its source:
+A training set is an [SFT set](/data-types#sft-set): prompts paired with good answers. The **Data** section lists every one the project can train on, with its source:
 
 - **Conversations**: one set per task group, built for you from the group's successful tasks, minus the holdout and what cleaning removes. It grows as conversations arrive.
 - **Upload**: a JSONL, JSON, or CSV file, one example per row.
 - **Hugging Face**: rows copied from a public dataset.
 
-To add one, click **New training set**. A row can hold a `messages` list, an input and output pair (any pair on [Dataset format](/dataset-format#jsonl)), or `instruction`, `input`, and `output`. A `system` column is optional. Rows without both an input and an output are skipped, and the page says how many. Everything else is trained on as you gave it: added sets are not cleaned, and they do not create conversations or tasks. A set holds up to 10,000 examples.
+Each card says whether a set is ready to train or how many more examples it needs. To add one, click **Add data**, then **SFT set**. A row can hold a `messages` list, an input and output pair (any pair on [Dataset format](/dataset-format#jsonl)), or `instruction`, `input`, and `output`. A `system` column is optional. Rows without both an input and an output are skipped, and the page says how many. Everything else is trained on as you gave it: added sets are not cleaned, and they do not create conversations or tasks. A set holds up to 10,000 examples.
 
 Open a set to browse its examples. To train on one, pass its ID to the CLI; the page of a set you added shows the full command:
 
@@ -32,7 +32,7 @@ Open a set to browse its examples. To train on one, pass its ID to the CLI; the 
 belvedir train my-agent --group <training-set-id>
 ```
 
-**Public Training Sets** lists ready-made sets for common skills, such as customer support, function calling, and coding. Adding one copies 1,000 examples, sampled across the dataset, into your project. The license shown is the dataset's own; check it fits your use.
+**Public Data** lists ready-made sets for common skills, such as customer support, function calling, and coding. Adding one copies 1,000 examples, sampled across the dataset, into your project. The license shown is the dataset's own; check it fits your use.
 
 ## Curriculums
 
@@ -61,13 +61,13 @@ A run doesn't start if one of the sets is empty or no longer exists.
 
 ## RL environments
 
-An [RL environment](/benchmarks/environments) can be trained on as well as tested with. Any method works: reinforcement learning scores each answer with the task's own check, supervised training and self-distillation learn from its expected answer, and distillation has a larger model write one. Pass the environment's ID to the CLI:
+An [RL environment](/benchmarks/environments) can be trained on as well as tested with. Any method works: reinforcement learning scores each answer with the task's own check, supervised training and self-distillation learn from its expected answer, and distillation has a larger model write one. The environment's page shows the command:
 
 ```bash
 belvedir train my-agent --group <environment-id> --method rl
 ```
 
-- **Test tasks stay separate.** About one task in five is never trained on. Once a model has trained on an environment, every later run of it uses only the test tasks, for every model, so a score never comes from a task a model trained on. Earlier runs used all the tasks, so don't compare their scores with later ones.
+- **Test tasks stay separate.** About one task in five is never trained on; those are marked **Test only**. Once a model has trained on an environment, every later run of it uses only the test tasks, for every model, so a score never comes from a task a model trained on. Earlier runs used all the tasks, so don't compare their scores with later ones.
 - **What can be trained on.** Tasks checked against an expected answer or a list of criteria. Tasks checked by code or by files are used for testing only, and a method that learns from expected answers skips tasks without one.
 - **One reply per task.** During training the model writes one reply to each task and has no tools.
 
