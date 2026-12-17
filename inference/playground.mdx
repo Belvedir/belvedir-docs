@@ -4,17 +4,26 @@ description: "Try a prompt on any model Belvedir can serve, and compare models s
 sidebarTitle: "Playground"
 ---
 
-Open **Playground** in the sidebar, pick your models in the message box, and send a message. Add up to four models and every message goes to all of them at once, so you can compare answers, speed, and cost on the same prompt.
+Open **Playground** in the sidebar, pick your models under the message box, and send a message. Add up to four models and every message goes to all of them at once, so you can compare answers, speed, and cost on the same prompt.
 
 ## Comparing models
 
-Once you send a message, each model gets its own column. Click **Add model** in the message box for another (up to four), and click the model name at the top of a column to change its model at any time. To remove a model, point at its name and click the **×** beside it. Every column keeps its own conversation: a follow-up replays that model's own earlier answers, and a column added or swapped mid-conversation only sees the turns it answered itself. **Stop** cuts every reply short, and **Clear** starts over.
+Once you send a message, each model gets its own column. Click the small **+** after the last model to add another (up to four), and click the model name at the top of a column to change its model at any time. To remove a model, point at its name and click the **×** beside it. Every column keeps its own conversation: a follow-up replays that model's own earlier answers, and a column added or swapped mid-conversation only sees the turns it answered itself. **Stop** cuts every reply short, and **Clear** starts over.
 
 Under each reply, a stats line shows total time, the cost of that reply as billed to your organization, and output tokens; hover it for time to first token and input tokens. When you compare models, the fastest and cheapest reply to each message are marked in bold.
 
+## Images and files
+
+Click the **+** in the message box, paste a screenshot, or drag files onto the box. You can attach up to five files to a message:
+
+- **Images**: PNG, JPEG, WebP, or GIF. Large images are scaled down before they are sent.
+- **Text files**: CSV, JSON, Markdown, code, and other plain text, up to 100 KB each.
+
+Attachments go to every model and are sent again with each follow-up, so they count toward input tokens each time. A model that only reads text says so in its column, and the other models still answer. PDFs are not supported. Belvedir does not store the files; they are gone when you clear the conversation or leave the page.
+
 ## Parameters
 
-**Parameters** in the message box sets a temperature (0 to 2) and a maximum reply length for every column: drag a slider, or click the value beside its label to type any amount (up to 32,768 tokens). Leave either on **Default** to use the model's own setting. Models that reject sampling controls ignore the temperature; a very low token cap turns a thinking model's reasoning off so the answer fits.
+**Parameters** under the message box sets a temperature (0 to 2) and a maximum reply length for every column: drag a slider, or click the value beside its label to type any amount (up to 32,768 tokens). Leave either on **Default** to use the model's own setting. Models that reject sampling controls ignore the temperature; a very low token cap turns a thinking model's reasoning off so the answer fits.
 
 ## Which models are listed
 
