@@ -8,7 +8,7 @@ An environment is a harness plus a task set. [Upload the tasks](#upload-an-envir
 
 ## Upload an environment
 
-Open **Data → Environments → New environment** and choose **Upload your own**. Pick a JSONL, JSON, or CSV file with one task per row, then a harness. Each row needs the task and something to grade it against:
+Open **Data → Environments → New environment** and choose **Upload your own**. Pick a JSONL, JSON, or CSV file with one task per row, then a harness and the model to test. Each row needs the task and something to grade it against:
 
 ```json
 {"task": "Refund order 881, bought 12 days ago.", "expect": "Approved: inside the 30 day window."}
