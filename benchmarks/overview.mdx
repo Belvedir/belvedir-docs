@@ -10,7 +10,7 @@ Benchmarks run a **harness** (a git repo you register) inside an isolated sandbo
 
 The **New Harness** page offers one-click presets, every prefilled field editable before you create the harness:
 
-- **Suites** (SWE-bench Verified, Terminal-Bench 2.1, τ³-bench, GAIA, Aider Polyglot) bring their own tasks and grading. They are Harbor-format suites and run one container per task: pick the agent scaffold with `HARBOR_AGENT` (`terminus-2` by default, or any Harbor agent such as `claude-code`) and cap the run with `HARBOR_N_TASKS` (5 by default; Terminal-Bench tasks take several minutes each). Where they run is on [Run with Harbor](/benchmarks/harbor).
+- **Suites** (SWE-bench Verified, Terminal-Bench 2.1, τ³-bench, GAIA, Aider Polyglot) bring their own tasks and grading. They are Harbor-format suites and run one container per task: pick the agent scaffold with `HARBOR_AGENT` (`terminus-2` by default, or any Harbor agent such as `claude-code`) and set how many tasks a run takes with `HARBOR_N_TASKS` (5 by default; Terminal-Bench tasks take several minutes each). A run of a suite is a sample of it, and cards and run pages say so: "5 of 89 tasks". Where they run is on [Run with Harbor](/benchmarks/harbor).
 - **The two Belvedir Runners** accept a task list you author in the harness's Tasks field and grade the outcomes with an independent LLM judge, so you benchmark the work your agent does in production. **Belvedir Runner** runs the whole set in one sandbox; **Belvedir Runner on Harbor** runs each task in its own container. Both also drive [generated environments](/benchmarks/environments).
 - **Agent scaffolds** (OpenClaw, OpenCode, Pi) take the same task list and run through Harbor.
 
@@ -62,13 +62,14 @@ A GPU harness can serve the model instead of calling one: leave `MODEL_API_BASE`
 
 ## Run a benchmark
 
-On **Benchmarks**, each benchmark is a card with one column per model at its latest score, best first. Point at a card and click **Run**. A small popup asks three things:
+On **Benchmarks**, each benchmark is a card with one column per model at its latest score, best first. Point at a card and click **Run**. A small popup asks:
 
 - **Model.** Models you have already tested on this benchmark are listed first, with their last score. On a benchmark that calls OpenRouter you can pick any listed model or type another model id; on one that calls your own endpoint you can keep its model or type another id that endpoint serves. A GPU benchmark also lists your trained models. A benchmark whose harness never reads `MODEL` shows no choice.
+- **Tasks**, on a suite only: how many of its tasks to run, from 1 to 20. The model budget grows with the number, and the popup shows the most the run can be billed.
 - **Attempts per task**, from 1 to 10.
 - **Score each task by**, when there is more than one attempt: the average attempt, or the best one. Harbor-format suites always average, so the choice is not shown for them.
 
-The model applies to that run only. The run is recorded under the model you chose, so its score lands on that model's column.
+The model and the task count apply to that run only. The run is recorded under the model you chose, so its score lands on that model's column.
 
 Attempts and scoring are handed to the sandbox as `BELVEDIR_TASK_ATTEMPTS` and `BELVEDIR_GRADING` (`pass@1` for one attempt, `mean` for the average, `pass@k` for the best). Grading is the harness's job: run each task that many times and fold the attempts into the top-level `score`. The **New Benchmark** wizard offers the same attempts and grading for a first run.
 
@@ -110,8 +111,13 @@ A GPU harness that serves the model in-sandbox can be launched from the **Models
 
 ## Limits
 
-Runs are capped at 1 hour of sandbox time. Results are capped at 256 KB, the stored log tail at 16 KB, and a harness's Tasks field at 512 KB. An organization has a cap on concurrent and daily benchmark runs; past either cap the launch is refused with a clear message. The harness's git repo is checked at launch: a repo that 404s or needs access you do not have refuses the launch instead of failing mid-run. A non-zero exit code from your run command marks the run failed. Tasks and task groups form from the run's sessions like any other traffic. Runs in Belvedir's managed Harbor workspace have extra conditions, checked before launch; see [Run with Harbor](/benchmarks/harbor).
+Runs are capped at 1 hour of sandbox time. A Harbor run that is still going near the hour stops and scores the tasks that finished, and its page says it was cut short; the same happens when the run's model budget runs out. Results are capped at 256 KB, the stored log tail at 16 KB, and a harness's Tasks field at 512 KB. An organization has a cap on concurrent and daily benchmark runs; past either cap the launch is refused with a clear message. The harness's git repo is checked at launch: a repo that 404s or needs access you do not have refuses the launch instead of failing mid-run. A non-zero exit code from your run command marks the run failed. Tasks and task groups form from the run's sessions like any other traffic. Runs in Belvedir's managed Harbor workspace have extra conditions, checked before launch; see [Run with Harbor](/benchmarks/harbor).
 
 ## Pricing
 
-Benchmark runs are not billed, and that includes the model usage Belvedir covers when you leave the model key blank. Model calls made with your own provider key bill to that provider account. Managed Harbor runs still require the organization to hold credits or have pay as you go on, set under **Organization Settings → Billing**.
+The run itself is not billed: the sandbox and the task containers are free. Model usage is.
+
+- **Belvedir covers the model** when the harness calls OpenRouter and you leave the model key blank. What the run used is billed to your organization at cost when the run finishes. Each run has a budget it cannot pass: $5.00, or $1.00 per task on a suite run with more than five tasks. The **Run** popup shows the figure.
+- **Your own provider key** bills to that provider account, not to Belvedir.
+
+A run that Belvedir covers, and any run in the managed Harbor workspace, needs the organization to hold credits or have pay as you go on, set under **Organization Settings → Billing**.
