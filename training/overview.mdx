@@ -159,9 +159,9 @@ Projects with **Chinese models** turned off are not offered bases from Chinese l
 
 ## What you get back
 
-Metrics recorded on the run (train and eval loss for supervised training, distillation loss for self-distillation, mean reward for RL) and the LoRA adapter, a zip of standard PEFT files. A run whose model does not pass evaluation on the held-out data is marked _failed_ instead of ready, with the comparison recorded on the run.
+Metrics recorded on the run (training and validation loss for supervised training, distillation loss for self-distillation, mean reward for RL) and the LoRA adapter, a zip of standard PEFT files. A run whose model does not pass evaluation on the held-out data is marked _failed_ instead of ready, with the comparison recorded on the run.
 
-The **Model Training** page lists each run with its examples, steps, loss curve, starting loss, final loss, and duration. A run's own page says how far the loss moved, draws the loss curve with the loss before and after training marked on it, and gives the start, lowest, and end values. Drag **Smoothing** to see more or less of the step-to-step noise. The settings it trained with are listed beside the graph: epochs, batch size, learning rate and its schedule, gradient clipping, and LoRA rank.
+The **Model Training** page lists each run with its examples, steps, loss curve, starting loss, final loss, and duration. A run's own page says how far the loss moved, draws the training loss curve with the validation loss before and after training marked on it, and gives the start, lowest, and end values. Drag **Smoothing** to see more or less of the step-to-step noise. The settings it trained with are listed beside the graph: epochs, batch size, learning rate and its schedule, gradient clipping, and LoRA rank.
 
 Load a ready adapter on its base with `peft`, vLLM's `--lora-modules`, or any runtime that speaks LoRA, or use the test session and the **Deploy** button below, which handle any merge step the base needs.
 
