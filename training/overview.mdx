@@ -36,14 +36,15 @@ The **Library** tab lists ready-made sets for common skills, such as customer su
 
 ## Curriculums
 
-A curriculum picks what a model should train on to get better at one hard task: that task's own examples, sorted from simple to hard, and related tasks that lead up to it. One training run uses all of it and produces one model. The run shuffles the steps together unless a [test](#draft-or-tested) has shown that training them in order works better.
+A curriculum picks what a model should train on to get better at one hard task: that task's own examples, sorted from simple to hard, related tasks that lead up to it, and a sample of everything else your agent does. One training run uses all of it and produces one model. The run shuffles the steps together unless a [test](#draft-or-tested) has shown that training them in order works better.
 
 Belvedir drafts these for you. When your agent often gets a task wrong, and there are enough examples to build up to it, a curriculum for it appears under **Data > Curriculums**:
 
-1. **Groundwork**: up to two related tasks your agent already does well.
-2. **Simple cases** of the hard task: the ones most like those it gets right.
-3. **Typical cases**: a step up.
-4. **Hard cases**: the ones most like those it gets wrong.
+1. **Your agent's other tasks**: a sample of everything else it does, so the model stays good at the rest of its work.
+2. **Groundwork**: up to two related tasks your agent already does well.
+3. **Simple cases** of the hard task: the ones most like those it gets right.
+4. **Typical cases**: a step up.
+5. **Hard cases**: the ones most like those it gets wrong.
 
 A task counts as hard when at least 15% of it fails over the last 90 days. Belvedir drafts up to four curriculums, for your most valuable hard tasks, and checks them once a day. If your agent isn't struggling with anything, there are none.
 
@@ -66,14 +67,18 @@ A curriculum Belvedir drafts is marked **Draft**: its order is an estimate that 
 A test does three things:
 
 1. A model reads every case of the task and rates how hard it is. It first works out what makes a request hard for your agent, by comparing cases it got wrong with cases it got right. The curriculum's page lists what it found.
-2. A few orders each train a model: the curriculum as it is, the same steps sorted by what the model read, and the steps without the groundwork. For each order, a second model trains on that order's own examples shuffled. A draft with groundwork is six training runs.
-3. Every model is scored on examples it never saw, across every set its order trains on. An order becomes the curriculum, marked **Tested**, only if it beats its own examples shuffled by at least 10%. If more than one does, the one that ends best on the hard task is kept.
+2. A few orders each train a model: the curriculum as it is, the same steps sorted by what the model read, and the steps without the groundwork. For each order, a second model trains on that order's own examples shuffled. One more model gets normal training: a plain sample of your project, with no curriculum. A draft with groundwork is seven training runs.
+3. Every model answers the same questions: up to 120 requests for this task and 60 for your agent's other tasks. None of the models trained on them. Each answer is marked right or wrong against the known good one.
 
-Scoring every set matters. A model trained in order can end up good at the last steps and bad again at the first ones. The result lists any set an order ended clearly worse on than its shuffled run, and an order that loses its groundwork this way isn't kept.
+The curriculum's page then shows what each model got right, and answers three questions:
 
-If no order beats its own examples shuffled, the curriculum says so. Training keeps shuffling its examples together.
+- **Is it better at this task than normal training?** If so, and it isn't clearly worse at your agent's other tasks, it is marked **Tested**. If not, it is marked **No better than normal training**.
+- **What does it cost elsewhere?** The page says when a curriculum is clearly worse at your agent's other tasks. Give **Your agent's other tasks** more examples, or use the model only for this task.
+- **Does the order matter?** An order is kept only if it clearly beats its own examples shuffled. Otherwise training keeps shuffling its examples together.
 
-Each order is trained once, so treat a small gap as a hint and a large one as evidence. Every trial run is a normal training run and leaves a model you can use. Tests use supervised training.
+A difference counts only when it is too large to be luck. When normal training already gets 95% of the task right, the curriculum is marked **Too easy to test**.
+
+One task in five is always kept out of training so that a test has fair questions to ask. A test needs at least 30 of them for the task. Each model is trained once, so treat a small difference as a hint. Every trial run is a normal training run and leaves a model you can use. Tests use supervised training.
 
 A tested curriculum keeps taking new data. If the data moves far enough that its lines are redrawn, it is marked **Needs a retest**. Changing its name or steps drops the test result, because the test was of the steps as they were.
 
@@ -85,6 +90,7 @@ To build one from nothing, click **Make your own** and add up to 20 steps in ord
 
 For each step you can choose:
 
+- **What it holds**: a task group, a set you added, or **Your agent's other tasks**, which is everything the other steps don't use.
 - **Cases**: all of a task group's examples, or only its simple, typical, or hard ones. Splitting needs at least 10 failed tasks in the group.
 - **Examples**: the most a run takes from it. Left on Auto, each set gets an equal share of the run's 1,000 examples, and what a small set doesn't need goes to the larger ones.
 - **Passes**: how many times the run goes over it, from 1 to 5. The default is 2. Passes apply to supervised training and distillation.
