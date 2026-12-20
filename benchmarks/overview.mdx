@@ -62,7 +62,7 @@ A GPU harness can serve the model instead of calling one: leave `MODEL_API_BASE`
 
 ## Run a benchmark
 
-On **Evaluate → Benchmarks**, each benchmark is a card with one column per model at its latest score, best first. Point at a card and click **Run**. A small popup asks three things:
+On **Benchmarks**, each benchmark is a card with one column per model at its latest score, best first. Point at a card and click **Run**. A small popup asks three things:
 
 - **Model.** Models you have already tested on this benchmark are listed first, with their last score. On a benchmark that calls OpenRouter you can pick any listed model or type another model id; on one that calls your own endpoint you can keep its model or type another id that endpoint serves. A GPU benchmark also lists your trained models. A benchmark whose harness never reads `MODEL` shows no choice.
 - **Attempts per task**, from 1 to 10.
