@@ -91,6 +91,9 @@ belvedir train my-agent --method distill --teacher glm-5.3
 belvedir train my-agent --group <environment-id> --method rl
 
 belvedir train cancel <run-id>
+
+# draft a curriculum that builds up to one task group (starts no training)
+belvedir curriculums build my-agent <group-id>
 belvedir autotrain my-agent --traces 500  # or --days 7, or --off
 belvedir analyze my-agent                 # queue an optimization run
 belvedir review approve <analysis-id>     # opens the PR (or reject)

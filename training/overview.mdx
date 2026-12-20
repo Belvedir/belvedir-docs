@@ -36,14 +36,58 @@ belvedir train my-agent --group <training-set-id>
 
 ## Curriculums
 
-A curriculum is a chain of training sets in a fixed order. One run trains on the first set, then the next, and so on, and produces one model. Use it to teach general skills first and your own work last.
+A curriculum teaches one hard task gradually. Instead of seeing every example at once, the model starts with easier work and climbs: one training run goes through the steps in order and produces one model.
 
-To make one, open **Data > Curriculums**, click **New curriculum**, and add up to 20 training sets in order. You can mix sets from your task groups with sets you added. Drag a set to move it.
+Belvedir drafts these for you. When your agent often gets a task wrong, and there are enough examples to build up to it, a curriculum for it appears under **Data > Curriculums**:
 
-For each set you can choose:
+1. **Groundwork**: up to two related tasks your agent already does well.
+2. **Simple cases** of the hard task: the ones most like those it gets right.
+3. **Typical cases**: a step up.
+4. **Hard cases**: the ones most like those it gets wrong.
 
+A task counts as hard when at least 15% of it fails over the last 90 days. Belvedir drafts up to four curriculums, for your most valuable hard tasks, and checks them once a day. If your agent isn't struggling with anything, there are none.
+
+To draft one for any task yourself, click **Build for a task** and pick it. The task needs at least 10 failed cases and 60 good examples. From the CLI:
+
+```bash
+belvedir curriculums build my-agent <group-id>
+```
+
+### New data
+
+A curriculum is a recipe, not a list of examples. Each step is a rule, such as "the cases of this task that are harder than most". Belvedir scores new examples every few minutes, so each one falls into the right step without the curriculum changing.
+
+The lines between simple, typical, and hard are fixed when the curriculum is built. New examples never move old ones to a different step. Belvedir redraws the lines only when a step has thinned out or the task's failure rate has moved a lot.
+
+### Draft or tested
+
+A curriculum Belvedir drafts is marked **Draft**: its order is an estimate that nothing has checked. To check it, open the curriculum and click **Test this curriculum**. The dialog lists what the test will train before anything starts.
+
+A test does three things:
+
+1. A model reads every case of the task and rates how hard it is. It first works out what makes a case hard for your agent, by comparing cases it got wrong with cases it got right. The curriculum's page lists what it found.
+2. A few orders each train a model: the curriculum as it is, the same steps sorted by what the model read, and the steps without the groundwork. One more model trains on the same examples shuffled.
+3. Every model is scored on examples none of them saw. The best order becomes the curriculum, marked **Tested**, only if it beats shuffled training by at least 3%.
+
+If no order beats shuffled training, the curriculum says so. Training on those examples in any order does as well, and you can skip the curriculum.
+
+Each order is trained once, so treat a small gap as a hint and a large one as evidence. Every trial run is a normal training run and leaves a model you can use. Tests use supervised training.
+
+A tested curriculum keeps taking new data. If the data moves far enough that its lines are redrawn, it is marked **Needs a retest**. Changing its name or steps drops the test result, because the test was of the steps as they were.
+
+### Your own
+
+You can change any curriculum. Saving a change to its name or steps makes it your own, and Belvedir stops updating it. One you delete isn't drafted again unless you build it yourself. Nothing trains until you click **Train**, start a test, or turn on **Retraining**.
+
+To build one from nothing, click **Make your own** and add up to 20 steps in order. Drag a step to move it.
+
+For each step you can choose:
+
+- **Cases**: all of a task group's examples, or only its simple, typical, or hard ones. Splitting needs at least 10 failed tasks in the group.
 - **Examples**: the most a run takes from it. Left on Auto, each set gets an equal share of the run's 1,000 examples, and what a small set doesn't need goes to the larger ones.
 - **Passes**: how many times the run goes over it, from 1 to 5. The default is 2. Passes apply to supervised training and distillation.
+
+### Training on one
 
 Click **Train** to pick a base model and a method. Turn on **Compare with shuffled training** to train a second model on the same examples in no particular order; the curriculum's page then shows which one did better.
 
@@ -54,6 +98,8 @@ belvedir train my-agent --group <curriculum-id>
 ```
 
 After supervised training or distillation, the run's page shows how the model did on each set: before training, right after that set, and at the end. A set that got worse again while later sets were trained is marked in red.
+
+A run trains on the examples each step held when it started, even if scores change while it runs.
 
 If the curriculum uses task group sets, turn on **Retraining** to repeat your last finished run once enough new examples arrive, at most once a day.
 
