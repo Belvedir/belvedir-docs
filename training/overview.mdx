@@ -65,11 +65,13 @@ A curriculum Belvedir drafts is marked **Draft**: its order is an estimate that 
 
 A test does three things:
 
-1. A model reads every case of the task and rates how hard it is. It first works out what makes a case hard for your agent, by comparing cases it got wrong with cases it got right. The curriculum's page lists what it found.
-2. A few orders each train a model: the curriculum as it is, the same steps sorted by what the model read, and the steps without the groundwork. One more model trains on the same examples shuffled.
-3. Every model is scored on examples none of them saw. The best order becomes the curriculum, marked **Tested**, only if it beats shuffled training by at least 3%.
+1. A model reads every case of the task and rates how hard it is. It first works out what makes a request hard for your agent, by comparing cases it got wrong with cases it got right. The curriculum's page lists what it found.
+2. A few orders each train a model: the curriculum as it is, the same steps sorted by what the model read, and the steps without the groundwork. For each order, a second model trains on that order's own examples shuffled. A draft with groundwork is six training runs.
+3. Every model is scored on examples it never saw, across every set its order trains on. An order becomes the curriculum, marked **Tested**, only if it beats its own examples shuffled by at least 3%. If more than one does, the one that ends best on the hard task is kept.
 
-If no order beats shuffled training, the curriculum says so. Training on those examples in any order does as well, and you can skip the curriculum.
+Scoring every set matters. A model trained in order can end up good at the last steps and bad again at the first ones. The result lists any set an order ended clearly worse on than its shuffled run, and an order that loses its groundwork this way isn't kept.
+
+If no order beats its own examples shuffled, the curriculum says so. Training on those examples in any order does as well, and you can skip the curriculum.
 
 Each order is trained once, so treat a small gap as a hint and a large one as evidence. Every trial run is a normal training run and leaves a model you can use. Tests use supervised training.
 
@@ -146,6 +148,8 @@ Projects with **Chinese models** turned off are not offered bases from Chinese l
 ## What you get back
 
 Metrics recorded on the run (train and eval loss for supervised training, distillation loss for self-distillation, mean reward for RL) and the LoRA adapter, a zip of standard PEFT files. A run whose model does not pass evaluation on the held-out data is marked _failed_ instead of ready, with the comparison recorded on the run.
+
+The **Model Training** page lists each run with its examples, steps, loss curve, starting loss, final loss, and duration. A run's own page shows the loss before and after training side by side, and the settings it trained with: epochs, batch size, learning rate and its schedule, gradient clipping, and LoRA rank.
 
 Load a ready adapter on its base with `peft`, vLLM's `--lora-modules`, or any runtime that speaks LoRA, or use the test session and the **Deploy** button below, which handle any merge step the base needs.
 
