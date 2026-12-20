@@ -10,11 +10,14 @@ Benchmarks run a **harness** (a git repo you register) inside an isolated sandbo
 
 The **New Harness** page offers one-click presets, every prefilled field editable before you create the harness:
 
-- **Suites** (SWE-bench Verified, Terminal-Bench 2.1, τ³-bench, GAIA, Aider Polyglot) bring their own tasks and grading. They are Harbor-format suites and run one container per task: pick the agent scaffold with `HARBOR_AGENT` (`terminus-2` by default, or any Harbor agent such as `claude-code`) and set how many tasks a run takes with `HARBOR_N_TASKS` (5 by default; Terminal-Bench tasks take several minutes each). A run of a suite is a sample of it, and cards and run pages say so: "5 of 89 tasks". Where they run is on [Run with Harbor](/benchmarks/harbor).
+- **Question sets** (GSM8K, MMLU, MMLU-Pro, HumanEval, MBPP, ARC-Challenge, HellaSwag, TruthfulQA, SimpleQA) ask 50 questions taken evenly from the benchmark's own test set, the same 50 in every project, so scores compare. Each is one model call. Numbers, choices, and code are checked exactly; only SimpleQA uses an LLM judge. With 50 questions, one question is worth two points: treat a small difference between two models as a tie.
+- **Suites** (SWE-bench Verified, Terminal-Bench 2.1, τ³-bench, GAIA, GPQA Diamond, AIME, ARC-AGI-2, Multilingual MMLU, BFCL, USACO, DABstep, MedAgentBench, Aider Polyglot) bring their own tasks and grading. They are Harbor-format suites and run one container per task: pick the agent scaffold with `HARBOR_AGENT` (`terminus-2` by default, or any Harbor agent such as `claude-code`) and set how many tasks a run takes with `HARBOR_N_TASKS` (5 by default; Terminal-Bench tasks take several minutes each). A run of a suite is a sample of it, and cards and run pages say so: "5 of 89 tasks". Where they run is on [Run with Harbor](/benchmarks/harbor).
 - **The two Belvedir Runners** accept a task list you author in the harness's Tasks field and grade the outcomes with an independent LLM judge, so you benchmark the work your agent does in production. **Belvedir Runner** runs the whole set in one sandbox; **Belvedir Runner on Harbor** runs each task in its own container. Both also drive [generated environments](/benchmarks/environments).
-- **Agent scaffolds** (OpenClaw, OpenCode, Pi) take the same task list and run through Harbor.
+- **Agent scaffolds** (Claude Code, Codex, Goose, Aider, Qwen Code, OpenClaw, OpenCode, Pi, Hermes Agent, Prime Agent, Mastra) take the same task list and run through Harbor.
 
-Cards marked **Not yet available** cannot be added from the page or with `belvedir benchmarks add`, and cannot back an environment.
+- **lm-eval and MT-Bench** score a hosted model, or a model you trained: start them from the model's page and the model is served in the run's own GPU sandbox. That holds models up to about 9B. MT-Bench's judge is not the GPT-4 its published scores used, so compare scores here with each other.
+
+A card marked **Not yet available** has stopped working on its side, and cannot be added until it is repaired.
 
 ## The harness contract
 
