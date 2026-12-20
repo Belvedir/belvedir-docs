@@ -36,7 +36,7 @@ The **Library** tab lists ready-made sets for common skills, such as customer su
 
 ## Curriculums
 
-A curriculum teaches one hard task gradually. Instead of seeing every example at once, the model starts with easier work and climbs: one training run goes through the steps in order and produces one model.
+A curriculum picks what a model should train on to get better at one hard task: that task's own examples, sorted from simple to hard, and related tasks that lead up to it. One training run uses all of it and produces one model. The run shuffles the steps together unless a [test](#draft-or-tested) has shown that training them in order works better.
 
 Belvedir drafts these for you. When your agent often gets a task wrong, and there are enough examples to build up to it, a curriculum for it appears under **Data > Curriculums**:
 
@@ -67,11 +67,11 @@ A test does three things:
 
 1. A model reads every case of the task and rates how hard it is. It first works out what makes a request hard for your agent, by comparing cases it got wrong with cases it got right. The curriculum's page lists what it found.
 2. A few orders each train a model: the curriculum as it is, the same steps sorted by what the model read, and the steps without the groundwork. For each order, a second model trains on that order's own examples shuffled. A draft with groundwork is six training runs.
-3. Every model is scored on examples it never saw, across every set its order trains on. An order becomes the curriculum, marked **Tested**, only if it beats its own examples shuffled by at least 3%. If more than one does, the one that ends best on the hard task is kept.
+3. Every model is scored on examples it never saw, across every set its order trains on. An order becomes the curriculum, marked **Tested**, only if it beats its own examples shuffled by at least 10%. If more than one does, the one that ends best on the hard task is kept.
 
 Scoring every set matters. A model trained in order can end up good at the last steps and bad again at the first ones. The result lists any set an order ended clearly worse on than its shuffled run, and an order that loses its groundwork this way isn't kept.
 
-If no order beats its own examples shuffled, the curriculum says so. Training on those examples in any order does as well, and you can skip the curriculum.
+If no order beats its own examples shuffled, the curriculum says so. Training keeps shuffling its examples together.
 
 Each order is trained once, so treat a small gap as a hint and a large one as evidence. Every trial run is a normal training run and leaves a model you can use. Tests use supervised training.
 
@@ -91,7 +91,13 @@ For each step you can choose:
 
 ### Training on one
 
-Click **Train** to pick a base model and a method. Turn on **Compare with shuffled training** to train a second model on the same examples in no particular order; the curriculum's page then shows which one did better.
+Click **Train** to pick a base model, a method, and an order:
+
+- **Shuffled together**: every step's examples are trained on together. This is the default.
+- **Steps in order**: the model finishes each step before it starts the next. This is the default only once a test has shown that the order works better. Without one, a model trained in order can lose what it learned in the first steps.
+- **Both, to compare**: trains two models on the same examples, one each way. The curriculum's page then shows which did better.
+
+The CLI and **Retraining** use the default order.
 
 From the CLI, pass the curriculum's ID:
 
