@@ -12,7 +12,7 @@ Follow [Repository access](/training/optimization-loops#repository-access) to co
 
 ## Define one improvement
 
-Open **Improve → Harness Optimization → Set up a loop**. In **Receive traces**, keep all sources selected to include imports without an API key. Under **Define what to improve**, give the agent a specific target. For example, “When a customer asks to change an address, check whether the order has shipped before promising an update.”
+Open **Harnesses → Optimization → Set up a loop**. In **Receive traces**, keep all sources selected to include imports without an API key. Under **Define what to improve**, give the agent a specific target. For example, “When a customer asks to change an address, check whether the order has shipped before promising an update.”
 
 ## Run the analysis
 
@@ -20,6 +20,6 @@ Under **Choose your approach**, select **Improve the harness**. Choose **Prompt 
 
 ## Check the proposal
 
-Open **Improve → Harness Optimization**. If the analysis proposes a change, compare the file diff with the conversations it cites. For this example, check that the instructions cover both shipped and unshipped orders. Approve the proposal when you're ready to open a pull request.
+Open **Harnesses → Optimization**. If the analysis proposes a change, compare the file diff with the conversations it cites. For this example, check that the instructions cover both shipped and unshipped orders. Approve the proposal when you're ready to open a pull request.
 
 If the fix needs a new tool or a code change, see [Harness evolution](/training/optimization-loops#harness-evolution-and-prompt-evolution).

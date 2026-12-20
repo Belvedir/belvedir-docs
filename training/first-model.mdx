@@ -14,7 +14,7 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
     Training needs at least 200 successful examples, each with an input and an output. Open **Data** in the dashboard: it lists the project's [training sets](/training/overview#training-sets) and how many examples each has. If the count is short, bring in more data.
   </Step>
   <Step title="Set up training">
-    Open **Improve → Model Training → Set up a loop**. The wizard has four steps:
+    Open **Improve → Set up a loop**. The wizard has four steps:
 
     1. **Receive traces**: keep all sources selected to include file uploads and imports without an API key.
     2. **Define what to improve**: describe the goal in your own words.
@@ -35,7 +35,7 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
     That starts supervised training, the default method. `--method`, `--base`, and `--group` pick another method, another base model, or a single task group or training set; see [Training methods](/training/overview#training-methods). Training runs are not billed.
   </Step>
   <Step title="Watch it finish">
-    **Improve → Model Training** lists the project's runs. Open a run for its loss curve, example count, evaluation loss, configuration, and log. The loss curve is drawn while the run trains and updates every few seconds. `belvedir runs my-agent` shows the same list from the shell.
+    **Improve** lists the project's runs. Open a run for its loss curve, example count, evaluation loss, configuration, and log. The loss curve is drawn while the run trains and updates every few seconds. `belvedir runs my-agent` shows the same list from the shell.
   </Step>
   <Step title="Test the model">
     The finished model appears on the **Models** page. For a supported base, check the [test session cost](/training/deployment) and click **Test** to chat with it, or use the same session as an API endpoint from your own code; see [Test a trained model](/training/deployment#test-a-trained-model).
