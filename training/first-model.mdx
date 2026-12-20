@@ -35,7 +35,7 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
     That starts supervised training, the default method. `--method`, `--base`, and `--group` pick another method, another base model, or a single task group or training set; see [Training methods](/training/overview#training-methods). Training runs are not billed.
   </Step>
   <Step title="Watch it finish">
-    **Improve → Model Training** lists the project's runs. Open a run for its loss curve, example count, evaluation loss, configuration, and log. `belvedir runs my-agent` shows the same list from the shell.
+    **Improve → Model Training** lists the project's runs. Open a run for its loss curve, example count, evaluation loss, configuration, and log. The loss curve is drawn while the run trains and updates every few seconds. `belvedir runs my-agent` shows the same list from the shell.
   </Step>
   <Step title="Test the model">
     The finished model appears on the **Models** page. For a supported base, check the [test session cost](/training/deployment) and click **Test** to chat with it, or use the same session as an API endpoint from your own code; see [Test a trained model](/training/deployment#test-a-trained-model).
