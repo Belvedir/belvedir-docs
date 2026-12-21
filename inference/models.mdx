@@ -1,10 +1,12 @@
 ---
-title: "Available models"
-description: "Every model the Belvedir router can serve, with the identifier to use in your calls and routing configs."
+title: "Models and pricing"
+description: "Every model the Belvedir router can serve, the identifier to use in your calls and routing configs, and what each costs per token."
 sidebarTitle: "Models and pricing"
 ---
 
-These are the models Belvedir's [inference endpoints](/api-reference/chat-completions) can execute, with the identifier you pass as `model` (or pick in a router on the **Routers** page). This is the current catalog; the Pricing page (**Inference → Pricing**) is authoritative and carries the per-token rates, so prices are not repeated here.
+These are the models Belvedir's [inference endpoints](/api-reference/chat-completions) can execute, with the identifier you pass as `model` (or pick in a router on the **Routers** page). This page is also the price list: every call is billed to your organization per token at the rates below, and the exact cost of each call comes back as `usage.cost` on the response (see [Chat completions](/api-reference/chat-completions)).
+
+Prices are in US dollars per million tokens. **Cached input** is what a prompt-cache hit costs; a model without a cached rate bills cached tokens at its input price.
 
 ## Identifier spelling
 
@@ -14,92 +16,114 @@ Belvedir uses provider-prefixed identifiers for every provider except OpenAI, wh
 
 Claude models are also servable through the [Anthropic-native Messages passthrough](/api-reference/messages), which keeps prompt caching, thinking, beta headers, and native streaming intact.
 
-| Model | Identifier |
-| --- | --- |
-| Claude Fable 5.1 | `anthropic/claude-fable-5-1` |
-| Claude Fable 5 | `anthropic/claude-fable-5` |
-| Claude Opus 5.5 | `anthropic/claude-opus-5-5` |
-| Claude Opus 5 | `anthropic/claude-opus-5` |
-| Claude Opus 4.8 | `anthropic/claude-opus-4-8` |
-| Claude Opus 4.7 | `anthropic/claude-opus-4-7` |
-| Claude Opus 4.6 | `anthropic/claude-opus-4-6` |
-| Claude Sonnet 5 | `anthropic/claude-sonnet-5` |
-| Claude Sonnet 4.6 | `anthropic/claude-sonnet-4-6` |
-| Claude Haiku 4.5 | `anthropic/claude-haiku-4-5` |
-| Claude Opus 4.5 | `anthropic/claude-opus-4-5` |
-| Claude Sonnet 4.5 | `anthropic/claude-sonnet-4-5` |
+| Model | Identifier | Input | Cached input | Output |
+| --- | --- | ---: | ---: | ---: |
+| Claude Fable 5.1 | `anthropic/claude-fable-5-1` | $9.00 | $0.225 | $45.00 |
+| Claude Fable 5 | `anthropic/claude-fable-5` | $9.00 | $0.90 | $45.00 |
+| Claude Opus 5.5 | `anthropic/claude-opus-5-5` | $3.60 | $0.18 | $18.00 |
+| Claude Opus 5 | `anthropic/claude-opus-5` | $4.50 | $0.45 | $22.50 |
+| Claude Opus 4.8 | `anthropic/claude-opus-4-8` | $4.50 | $0.45 | $22.50 |
+| Claude Opus 4.7 | `anthropic/claude-opus-4-7` | $4.50 | $0.45 | $22.50 |
+| Claude Opus 4.6 | `anthropic/claude-opus-4-6` | $4.50 | $0.45 | $22.50 |
+| Claude Opus 4.5 | `anthropic/claude-opus-4-5` | $4.50 | $0.45 | $22.50 |
+| Claude Sonnet 5 | `anthropic/claude-sonnet-5` | $1.80 | $0.18 | $9.00 |
+| Claude Sonnet 4.6 | `anthropic/claude-sonnet-4-6` | $2.70 | $0.27 | $13.50 |
+| Claude Sonnet 4.5 | `anthropic/claude-sonnet-4-5` | $2.70 | $0.27 | $13.50 |
+| Claude Haiku 4.5 | `anthropic/claude-haiku-4-5` | $0.90 | $0.09 | $4.50 |
 
-Dated snapshot ids (`claude-opus-4-5-20251101`, ...) resolve to the same rates. Claude Fable 5.1 and Claude Opus 5.5 do not accept forced tool choice and never run with thinking off; how Belvedir handles both is on [Capabilities and limits](/inference/capabilities#what-belvedir-cannot-do).
+Dated snapshot ids (`claude-opus-4-5-20251101`, ...) resolve to the same rates. On the [Messages endpoint](/api-reference/messages), prompt-cache writes cost 1.25 times the input price (5-minute cache) or 2 times (1-hour cache), and fast mode costs $7.20 input / $36.00 output on Claude Opus 5.5 and $9.00 / $45.00 on Claude Opus 5 and Opus 4.8. Web search on that endpoint costs $9.00 per 1,000 searches on top of tokens, and a call pinned to US-only inference (`inference_geo: "us"`) costs 1.1 times these prices. Claude Fable 5.1 and Claude Opus 5.5 do not accept forced tool choice and never run with thinking off; how Belvedir handles both is on [Capabilities and limits](/inference/capabilities#what-belvedir-cannot-do).
 
 ## OpenAI
 
 Bare ids are the norm; the `openai/` prefix is also accepted. Any current OpenAI chat id (`gpt-*`, `chatgpt-*`, o-series) routes here; the priced line-up, newest first:
 
-| Model | Identifier |
-| --- | --- |
-| GPT-6 Astra | `gpt-6-astra` |
-| GPT-5.6 Sol | `gpt-5.6-sol` |
-| GPT-5.6 Terra | `gpt-5.6-terra` |
-| GPT-5.6 Luna | `gpt-5.6-luna` |
-| GPT-5.5 | `gpt-5.5` |
-| GPT-5.4 | `gpt-5.4` |
-| GPT-5.4 mini | `gpt-5.4-mini` |
-| GPT-5.4 nano | `gpt-5.4-nano` |
-| GPT-5.2 | `gpt-5.2` |
-| GPT-5.1 | `gpt-5.1` |
-| GPT-5 | `gpt-5` |
-| GPT-5 mini | `gpt-5-mini` |
-| GPT-5 nano | `gpt-5-nano` |
-| o4 mini | `o4-mini` |
-| o3 | `o3` |
-| o3 mini | `o3-mini` |
-| o1 | `o1` |
-| GPT-4.1 | `gpt-4.1` |
-| GPT-4.1 mini | `gpt-4.1-mini` |
-| GPT-4.1 nano | `gpt-4.1-nano` |
-| GPT-4o | `gpt-4o` |
-| GPT-4o mini | `gpt-4o-mini` |
-| GPT-4 Turbo | `gpt-4-turbo` |
-| GPT-4 | `gpt-4` |
-| GPT-3.5 Turbo | `gpt-3.5-turbo` |
+| Model | Identifier | Input | Cached input | Output |
+| --- | --- | ---: | ---: | ---: |
+| GPT-6 Astra | `gpt-6-astra` | $9.00 | $0.90 | $45.00 |
+| GPT-5.6 Sol | `gpt-5.6-sol` | $4.50 | $0.45 | $27.00 |
+| GPT-5.6 Terra | `gpt-5.6-terra` | $1.80 | $0.18 | $10.80 |
+| GPT-5.6 Luna | `gpt-5.6-luna` | $0.18 | $0.018 | $1.08 |
+| GPT-5.5 | `gpt-5.5` | $4.50 | $0.45 | $27.00 |
+| GPT-5.4 | `gpt-5.4` | $2.25 | $0.225 | $13.50 |
+| GPT-5.4 mini | `gpt-5.4-mini` | $0.675 | $0.0675 | $4.05 |
+| GPT-5.4 nano | `gpt-5.4-nano` | $0.18 | $0.018 | $1.125 |
+| GPT-5.2 | `gpt-5.2` | $1.575 | $0.1575 | $12.60 |
+| GPT-5.1 | `gpt-5.1` | $1.125 | $0.1125 | $9.00 |
+| GPT-5 | `gpt-5` | $1.125 | $0.1125 | $9.00 |
+| GPT-5 mini | `gpt-5-mini` | $0.225 | $0.0225 | $1.80 |
+| GPT-5 nano | `gpt-5-nano` | $0.045 | $0.0045 | $0.36 |
+| o4 mini | `o4-mini` | $0.99 | $0.2475 | $3.96 |
+| o3 | `o3` | $1.80 | $0.45 | $7.20 |
+| o3 mini | `o3-mini` | $0.99 | $0.495 | $3.96 |
+| o1 | `o1` | $13.50 | $6.75 | $54.00 |
+| GPT-4.1 | `gpt-4.1` | $1.80 | $0.45 | $7.20 |
+| GPT-4.1 mini | `gpt-4.1-mini` | $0.36 | $0.09 | $1.44 |
+| GPT-4.1 nano | `gpt-4.1-nano` | $0.09 | $0.0225 | $0.36 |
+| GPT-4o | `gpt-4o` | $2.25 | $1.125 | $9.00 |
+| GPT-4o mini | `gpt-4o-mini` | $0.135 | $0.0675 | $0.54 |
+| GPT-4 Turbo | `gpt-4-turbo` | $9.00 | n/a | $27.00 |
+| GPT-4 | `gpt-4` | $27.00 | n/a | $54.00 |
+| GPT-3.5 Turbo | `gpt-3.5-turbo` | $0.45 | n/a | $1.35 |
 
-Dated snapshot ids and the `-chat-latest` variants resolve to the same rates. OpenAI's pro and codex models are not available; they return a clear error naming the base chat model (or a chat-latest variant) to use instead.
+Dated snapshot ids and the `-chat-latest` variants resolve to the same rates. Prices are for prompts up to 272K tokens. OpenAI's pro and codex models are not available; they return a clear error naming the base chat model (or a chat-latest variant) to use instead.
 
 ## xAI
 
-Any model xAI serves works; the current line-up:
+Any model xAI serves works; the current line-up, priced for prompts under 200K tokens:
 
-| Model | Identifier |
-| --- | --- |
-| Grok 4.7 | `x-ai/grok-4.7` |
-| Grok 4.6 | `x-ai/grok-4.6` |
-| Grok 4.5 | `x-ai/grok-4.5` |
-| Grok 4.3 | `x-ai/grok-4.3` |
-| Grok Build 0.1 | `x-ai/grok-build-0.1` |
+| Model | Identifier | Input | Cached input | Output |
+| --- | --- | ---: | ---: | ---: |
+| Grok 4.7 | `x-ai/grok-4.7` | $2.00 | $0.50 | $6.00 |
+| Grok 4.6 | `x-ai/grok-4.6` | $2.00 | $0.50 | $6.00 |
+| Grok 4.5 | `x-ai/grok-4.5` | $2.00 | $0.30 | $6.00 |
+| Grok 4.3 | `x-ai/grok-4.3` | $1.25 | $0.20 | $2.50 |
+| Grok Build 0.1 | `x-ai/grok-build-0.1` | $1.00 | $0.20 | $2.00 |
 
 ## Open models
 
-Hosted open models run on providers that meet Belvedir's data-retention requirements. The **Batch tier** column says whether the id is accepted by [batches](/api-reference/batches).
+Hosted open models run on providers that meet Belvedir's data-retention requirements. Most are billed at the serving provider's rate for each call, so their prices move with the market: the figures marked "about" were current on December 20, 2026, and `usage.cost` on each response is the exact charge. The **Batch tier** column says whether the id is accepted by [batches](/api-reference/batches).
 
-| Model | Identifier | Batch tier |
-| --- | --- | --- |
-| GLM 5.2 | `zai-org/GLM-5.2-FP8` | Yes |
-| Kimi K2.6 | `moonshotai/Kimi-K2.6` | Yes |
-| Gemma 4 31B | `google/gemma-4-31B-it` | Yes |
-| DeepSeek V4 Flash | `deepseek/deepseek-v4-flash-0731` | No |
-| gpt-oss 120B | `openai/gpt-oss-120b` | No |
-| Gemma 4 31B NVFP4 | `nvidia/Gemma-4-31B-IT-NVFP4` | No |
-| Qwen 3.5 9B | `Qwen/Qwen3.5-9B` | No |
-| Qwen3 235B A22B | `Qwen/Qwen3-235B-A22B` | No |
-| Llama 3.3 70B Instruct | `meta-llama/Llama-3.3-70B-Instruct` | No |
-| Llama 3.2 3B Instruct | `meta-llama/Llama-3.2-3B-Instruct` | No |
+| Model | Identifier | Input | Cached input | Output | Batch tier |
+| --- | --- | ---: | ---: | ---: | --- |
+| GLM 5.2 | `zai-org/GLM-5.2-FP8` | about $0.56 | about $0.13 | about $2.18 | Yes |
+| Kimi K2.6 | `moonshotai/Kimi-K2.6` | about $0.59 | about $0.14 | about $3.07 | Yes |
+| Gemma 4 31B | `google/gemma-4-31B-it` | about $0.18 | n/a | about $0.36 | Yes |
+| DeepSeek V4 Flash | `deepseek/deepseek-v4-flash-0731` | about $0.054 | about $0.014 | about $0.16 | No |
+| gpt-oss 120B | `openai/gpt-oss-120b` | about $0.033 | about $0.017 | about $0.15 | No |
+| Gemma 4 31B NVFP4 | `nvidia/Gemma-4-31B-IT-NVFP4` | $0.126 | $0.063 | $0.36 | No |
+| Qwen 3.5 9B | `Qwen/Qwen3.5-9B` | about $0.077 | about $0.069 | about $0.11 | No |
+| Qwen3 235B A22B | `Qwen/Qwen3-235B-A22B` | varies | varies | varies | No |
+| Llama 3.3 70B Instruct | `meta-llama/Llama-3.3-70B-Instruct` | about $0.53 | about $0.27 | about $0.71 | No |
+| Llama 3.2 3B Instruct | `meta-llama/Llama-3.2-3B-Instruct` | about $0.045 | n/a | about $0.30 | No |
 
-Beyond this list, other open-model ids in the `org/model` spelling may work on chat completions. They have no batch tier.
+Beyond this list, other open-model ids in the `org/model` spelling may work on chat completions, billed the same way. They have no batch tier.
 
 With **Chinese models** off under **Project Permissions**, Chinese-lab identifiers are refused across the whole catalog, ids outside these tables included; see [Data handling](/data-handling).
+
+## Embeddings
+
+[Embeddings](/api-reference/embeddings) bill input tokens only.
+
+| Model | Identifier | Input |
+| --- | --- | ---: |
+| Text Embedding 3 Small | `text-embedding-3-small` | $0.018 |
+| Text Embedding 3 Large | `text-embedding-3-large` | $0.117 |
+| Ada 002 | `text-embedding-ada-002` | $0.09 |
+
+## Batch prices
+
+[Batches](/api-reference/batches) are for latency-tolerant work: results come back within 24 hours, usually in minutes. Every Claude and OpenAI model above runs in a batch at half its listed price (input, cached input and output). Three open models have a batch price of their own:
+
+| Model | Identifier | Input | Cached input | Output |
+| --- | --- | ---: | ---: | ---: |
+| GLM 5.2 | `zai-org/GLM-5.2-FP8` | $0.36 | $0.072 | $1.62 |
+| Kimi K2.6 | `moonshotai/Kimi-K2.6` | $0.315 | $0.09 | $1.80 |
+| Gemma 4 31B | `google/gemma-4-31B-it` | $0.054 | $0.018 | $0.27 |
+
+xAI models and the other open models have no batch price and are refused in a batch.
 
 ## Your own models
 
 - **Local models** (Ollama-style `name:tag` ids such as `qwen3:4b`, `llama3.1:8b`, `gpt-oss:20b`): the [decision endpoint](/api-reference/route) can route to them, but your app executes the call; the inference endpoints return a clear `400` for them.
 - **Trained models** (your project's models, by name): same rule; the decision endpoint routes to them and your app serves them.
-- **Bring your own provider**: register a model id with your own base URL and key under **Cloud Inference** in the dashboard, and the inference endpoint executes that id on your endpoint instead, metered but never billed. This lifts the `400` for local and trained ids too. See [Cloud Inference](/inference/hosted).
+- **Bring your own provider**: register a model id with your own base URL and key under **Cloud Inference** in the dashboard, and the inference endpoint executes that id on your endpoint instead, metered but never billed. Models you serve yourself, locally or on your own endpoint, carry no inference charge. This lifts the `400` for local and trained ids too. See [Cloud Inference](/inference/hosted).

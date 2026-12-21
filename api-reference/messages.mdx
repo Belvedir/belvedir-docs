@@ -20,9 +20,9 @@ The SDK's `authToken` option (or the `ANTHROPIC_AUTH_TOKEN` env var) works as th
 
 ## What passes through intact
 
-- **Prompt caching**: `cache_control` breakpoints (per-block and top-level) reach Anthropic unmodified. Cache reads and writes bill at the rates on the Pricing page.
+- **Prompt caching**: `cache_control` breakpoints (per-block and top-level) reach Anthropic unmodified. Cache reads and writes bill at the rates on [Models and pricing](/inference/models).
 - **Thinking**: adaptive thinking, `display` settings, thinking blocks in responses and streams; Belvedir never injects or strips a thinking config on this surface.
-- **`anthropic-beta` headers**: forwarded verbatim, except `oauth-*` betas, which are dropped. Fast-mode calls bill at the fast-mode rate on the Pricing page.
+- **`anthropic-beta` headers**: forwarded verbatim, except `oauth-*` betas, which are dropped. Fast-mode calls bill at the fast-mode rate on [Models and pricing](/inference/models).
 - **Streaming**: Anthropic's native event shape (`message_start`, `content_block_delta`, `message_delta`), byte for byte. A frontend that parses Anthropic SSE keeps working unchanged.
 - **The Claude Agent SDK**: it honors the same env vars for all its traffic, subagents included. Set `ANTHROPIC_BASE_URL=https://platform.belvedir.ai/api` and `ANTHROPIC_API_KEY=<bv_live_ key>` (or `ANTHROPIC_AUTH_TOKEN`) and its inference goes through Belvedir.
 
@@ -37,13 +37,13 @@ Any other id returns `400` pointing at the OpenAI-compatible endpoint. A Chinese
 
 ## Server tools
 
-**Web search and web fetch work here; other Anthropic server tools do not.** `web_search_<date>` and `web_fetch_<date>` tools pass through and are metered from the response's `usage.server_tool_use`: each web search is billed per search on top of tokens, at the rate on the Pricing page; web fetch has no per-call fee. A request carrying code execution, computer use, the text editor / bash / memory / tool-search tools, the MCP connector (`mcp_servers`) or containers returns `400` before anything runs. Custom tools (a name plus `input_schema`, with no `type` or `type: "custom"`) work everywhere.
+**Web search and web fetch work here; other Anthropic server tools do not.** `web_search_<date>` and `web_fetch_<date>` tools pass through and are metered from the response's `usage.server_tool_use`: each web search is billed per search on top of tokens, at the rate on [Models and pricing](/inference/models#anthropic); web fetch has no per-call fee. A request carrying code execution, computer use, the text editor / bash / memory / tool-search tools, the MCP connector (`mcp_servers`) or containers returns `400` before anything runs. Custom tools (a name plus `input_schema`, with no `type` or `type: "custom"`) work everywhere.
 
 Forced tool choice is not translated on this surface: Claude Fable 5.1 and Claude Opus 5.5 reject it, so send `{"type": "auto"}` yourself (see [Capabilities and limits](/inference/capabilities#what-belvedir-cannot-do)).
 
 ## Cost and metering
 
-Every token is metered at the rates on the Pricing page (**Inference → Pricing**), cache writes and fast mode included, attributed to the calling API key. On non-streamed calls, what the call cost rides the `x-belvedir-cost` response header; the body is never rewritten. Streamed calls carry no cost header: read spend off the usage page. An aborted stream is still billed for what was streamed.
+Every token is metered at the rates on [Models and pricing](/inference/models), cache writes and fast mode included, attributed to the calling API key. On non-streamed calls, what the call cost rides the `x-belvedir-cost` response header; the body is never rewritten. Streamed calls carry no cost header: read spend off the usage page. An aborted stream is still billed for what was streamed.
 
 ## Errors and limits
 
