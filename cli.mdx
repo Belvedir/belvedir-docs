@@ -90,6 +90,10 @@ belvedir train my-agent --method distill --teacher glm-5.3
 # train on an RL environment
 belvedir train my-agent --group <environment-id> --method rl
 
+# see a run's estimate; starts nothing (CLI 0.4.7 or later)
+belvedir train my-agent --price
+
+# stop a run; you pay for the part that ran
 belvedir train cancel <run-id>
 
 # draft a curriculum that builds up to one task group (starts no training)

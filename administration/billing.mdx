@@ -8,7 +8,7 @@ Open **Organization Settings → Billing** for the organization that owns the pr
 ## What counts toward usage?
 
 - **Inference.** Check **Inference → Pricing** for per-token rates. [Cloud Inference](/inference/hosted) explains how calls to your own endpoints appear in usage.
-- **Training.** There is no charge for a training run. [Testing a trained model](/training/deployment) is a separate session with its own cost.
+- **Training.** Each run is charged after it ends, for what it used. You see an estimate before it starts, and a run starts only if your balance, or your card, can cover it. Failed runs are free; see [training prices](/training/overview#pricing-and-limits). [Testing a trained model](/training/deployment) is a separate session with its own cost.
 - **Benchmarks.** There is no charge for the run itself. When Belvedir covers the model a benchmark tests, that model usage is billed at cost when the run finishes, up to the run's budget; see [benchmark pricing](/benchmarks/overview#pricing). If you supply a model key or your own compute account, check [model usage](/benchmarks/overview#which-model-runs) and [Harbor compute](/benchmarks/harbor) with your providers.
 
 ## Why do daily totals differ?

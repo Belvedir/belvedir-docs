@@ -175,4 +175,13 @@ Load a ready adapter on its base with `peft`, vLLM's `--lora-modules`, or any ru
 
 ## Pricing and limits
 
-Training runs are free. See [Billing and usage](/administration/billing) for testing and inference costs. Runs are capped at 2 hours.
+A run is charged after it ends, for what it actually used. Before it starts you see an estimate, which aims above the final charge, so most runs cost less than their estimate. Both depend on how much text the run trains on, the base model, and the method. A supervised run on 1,000 short examples on the default model is estimated at about $0.66 and usually charged about $0.50; larger base models and the methods that write their own answers cost more.
+
+- A run starts only if your balance can cover its estimate, after the runs you've already started. With a card on file, the card covers the rest, up to a limit that grows with what you've paid before.
+- Most runs are charged within minutes of ending; some take up to two hours.
+- A run that fails is free.
+- If you cancel a run, you pay for the part that ran.
+- [Testing a curriculum](#curriculums) trains several models. The dialog shows the estimate for the whole test first.
+- Auto-training checks and charges each run it starts the same way. Its settings show about what your trigger costs a month.
+
+See [Billing and usage](/administration/billing) for testing and inference costs. Runs are capped at 2 hours.
