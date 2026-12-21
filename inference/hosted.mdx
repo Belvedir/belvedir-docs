@@ -8,11 +8,13 @@ The **Cloud Inference** page registers model ids that Belvedir executes on an en
 
 ## Register an endpoint
 
-Enter the model id, the endpoint's base URL, and its API key. The base URL must be `https`, publicly resolvable, and not a Belvedir host; a `3xx` answer is not followed (`502`, `gateway_redirect`), so register the final host.
+The page lists the endpoints already registered. Click **New deployment** and enter the model id, the endpoint's base URL, and its API key. The base URL must be `https`, publicly resolvable, and not a Belvedir host; a `3xx` answer is not followed (`502`, `gateway_redirect`), so register the final host.
 
 If the endpoint knows the model under a different id (a Together deploy's generated name, or a provider model you want to serve under a name of your own), fill in **Model id it runs as**: requests go out with that id, while routers, the Playground and the usage graphs keep the name you registered. Leave it blank when the ids match.
 
 Leave the base URL blank instead, and **Model id it runs as** names a hosted model Belvedir serves: your name then runs on Belvedir's account as that model, billed at its rate like any hosted call, with no key of yours stored.
+
+**Remove**, in a row's **⋯** menu, stops the router from sending that name to the endpoint; the deployment itself keeps running on your provider.
 
 ## Where registered models appear
 
