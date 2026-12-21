@@ -18,6 +18,7 @@ Claude models are also servable through the [Anthropic-native Messages passthrou
 
 | Model | Identifier | Input | Cached input | Output |
 | --- | --- | ---: | ---: | ---: |
+| Claude Fable 5.2 | `anthropic/claude-fable-5-2` | $7.20 | $0.18 | $36.00 |
 | Claude Fable 5.1 | `anthropic/claude-fable-5-1` | $9.00 | $0.225 | $45.00 |
 | Claude Fable 5 | `anthropic/claude-fable-5` | $9.00 | $0.90 | $45.00 |
 | Claude Opus 5.5 | `anthropic/claude-opus-5-5` | $3.60 | $0.18 | $18.00 |
@@ -26,12 +27,13 @@ Claude models are also servable through the [Anthropic-native Messages passthrou
 | Claude Opus 4.7 | `anthropic/claude-opus-4-7` | $4.50 | $0.45 | $22.50 |
 | Claude Opus 4.6 | `anthropic/claude-opus-4-6` | $4.50 | $0.45 | $22.50 |
 | Claude Opus 4.5 | `anthropic/claude-opus-4-5` | $4.50 | $0.45 | $22.50 |
+| Claude Sonnet 5.5 | `anthropic/claude-sonnet-5-5` | $1.80 | $0.09 | $9.00 |
 | Claude Sonnet 5 | `anthropic/claude-sonnet-5` | $1.80 | $0.18 | $9.00 |
 | Claude Sonnet 4.6 | `anthropic/claude-sonnet-4-6` | $2.70 | $0.27 | $13.50 |
-| Claude Sonnet 4.5 | `anthropic/claude-sonnet-4-5` | $2.70 | $0.27 | $13.50 |
+| Claude Haiku 5.5 | `anthropic/claude-haiku-5-5` | $0.09 | $0.009 | $0.45 |
 | Claude Haiku 4.5 | `anthropic/claude-haiku-4-5` | $0.90 | $0.09 | $4.50 |
 
-Dated snapshot ids (`claude-opus-4-5-20251101`, ...) resolve to the same rates. On the [Messages endpoint](/api-reference/messages), prompt-cache writes cost 1.25 times the input price (5-minute cache) or 2 times (1-hour cache), and fast mode costs $7.20 input / $36.00 output on Claude Opus 5.5 and $9.00 / $45.00 on Claude Opus 5 and Opus 4.8. Web search on that endpoint costs $9.00 per 1,000 searches on top of tokens, and a call pinned to US-only inference (`inference_geo: "us"`) costs 1.1 times these prices. Claude Fable 5.1 and Claude Opus 5.5 do not accept forced tool choice and never run with thinking off; how Belvedir handles both is on [Capabilities and limits](/inference/capabilities#what-belvedir-cannot-do).
+Dated snapshot ids (`claude-opus-4-5-20251101`, ...) resolve to the same rates. On the [Messages endpoint](/api-reference/messages), prompt-cache writes cost 1.25 times the input price (5-minute cache) or 2 times (1-hour cache), and fast mode costs $14.40 input / $72.00 output on Claude Fable 5.2, $7.20 / $36.00 on Claude Opus 5.5, and $9.00 / $45.00 on Claude Opus 5 and Opus 4.8. Web search on that endpoint costs $9.00 per 1,000 searches on top of tokens, and a call pinned to US-only inference (`inference_geo: "us"`) costs 1.1 times these prices. Claude Fable 5.2, Claude Fable 5.1, Claude Sonnet 5.5, and Claude Opus 5.5 do not accept forced tool choice, and the Fable models and Opus 5.5 never run with thinking off; how Belvedir handles both is on [Capabilities and limits](/inference/capabilities#what-belvedir-cannot-do). Claude Sonnet 4.5 is retired and no longer available.
 
 ## OpenAI
 
@@ -39,7 +41,14 @@ Bare ids are the norm; the `openai/` prefix is also accepted. Any current OpenAI
 
 | Model | Identifier | Input | Cached input | Output |
 | --- | --- | ---: | ---: | ---: |
+| GPT-6.3 Astra | `gpt-6.3-astra` | $7.20 | $0.36 | $36.00 |
+| GPT-6.2 Astra | `gpt-6.2-astra` | $7.20 | $0.36 | $36.00 |
 | GPT-6 Astra | `gpt-6-astra` | $9.00 | $0.90 | $45.00 |
+| GPT-6.2 Sol | `gpt-6.2-sol` | $1.80 | $0.09 | $9.00 |
+| GPT-6.1 Sol | `gpt-6.1-sol` | $1.80 | $0.09 | $9.00 |
+| GPT-6 Sol | `gpt-6-sol` | $1.80 | $0.18 | $9.00 |
+| GPT-6.1 Terra | `gpt-6.1-terra` | $0.90 | $0.045 | $4.50 |
+| GPT-6 Luna | `gpt-6-luna` | $0.09 | $0.009 | $0.45 |
 | GPT-5.6 Sol | `gpt-5.6-sol` | $4.50 | $0.45 | $27.00 |
 | GPT-5.6 Terra | `gpt-5.6-terra` | $1.80 | $0.18 | $10.80 |
 | GPT-5.6 Luna | `gpt-5.6-luna` | $0.18 | $0.018 | $1.08 |
@@ -65,11 +74,11 @@ Bare ids are the norm; the `openai/` prefix is also accepted. Any current OpenAI
 | GPT-4 | `gpt-4` | $27.00 | n/a | $54.00 |
 | GPT-3.5 Turbo | `gpt-3.5-turbo` | $0.45 | n/a | $1.35 |
 
-Dated snapshot ids and the `-chat-latest` variants resolve to the same rates. Prices are for prompts up to 272K tokens. OpenAI's pro and codex models are not available; they return a clear error naming the base chat model (or a chat-latest variant) to use instead.
+Dated snapshot ids and the `-chat-latest` variants resolve to the same rates. OpenAI's pro and codex models are not available; they return a clear error naming the base chat model (or a chat-latest variant) to use instead.
 
 ## xAI
 
-Any model xAI serves works; the current line-up, priced for prompts under 200K tokens:
+Any model xAI serves works; the current line-up:
 
 | Model | Identifier | Input | Cached input | Output |
 | --- | --- | ---: | ---: | ---: |
@@ -77,7 +86,6 @@ Any model xAI serves works; the current line-up, priced for prompts under 200K t
 | Grok 4.6 | `x-ai/grok-4.6` | $2.00 | $0.50 | $6.00 |
 | Grok 4.5 | `x-ai/grok-4.5` | $2.00 | $0.30 | $6.00 |
 | Grok 4.3 | `x-ai/grok-4.3` | $1.25 | $0.20 | $2.50 |
-| Grok Build 0.1 | `x-ai/grok-build-0.1` | $1.00 | $0.20 | $2.00 |
 
 ## Open models
 
@@ -99,6 +107,29 @@ Hosted open models run on providers that meet Belvedir's data-retention requirem
 Beyond this list, other open-model ids in the `org/model` spelling may work on chat completions, billed the same way. They have no batch tier.
 
 With **Chinese models** off under **Project Permissions**, Chinese-lab identifiers are refused across the whole catalog, ids outside these tables included; see [Data handling](/data-handling).
+
+## Long prompts
+
+Some models cost more when a prompt is long. Past the threshold below, counted over every prompt token including cached ones, the whole call (input, cached input and output) is billed at these prices instead:
+
+| Model | Long above | Input | Cached input | Output |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6.3 Astra, GPT-6.2 Astra | 272K tokens | $14.40 | $0.72 | $54.00 |
+| GPT-6 Astra | 272K tokens | $18.00 | $1.80 | $67.50 |
+| GPT-6.2 Sol, GPT-6.1 Sol | 272K tokens | $3.60 | $0.18 | $13.50 |
+| GPT-6 Sol | 272K tokens | $3.60 | $0.36 | $13.50 |
+| GPT-6.1 Terra | 272K tokens | $1.80 | $0.09 | $6.75 |
+| GPT-6 Luna | 272K tokens | $0.18 | $0.018 | $0.675 |
+| GPT-5.6 Sol, GPT-5.5 | 272K tokens | $9.00 | $0.90 | $40.50 |
+| GPT-5.6 Terra | 272K tokens | $3.60 | $0.36 | $16.20 |
+| GPT-5.6 Luna | 272K tokens | $0.36 | $0.036 | $1.62 |
+| GPT-5.4 | 272K tokens | $4.50 | $0.45 | $20.25 |
+| Grok 4.7, Grok 4.6 | 200K tokens | $4.00 | $1.00 | $12.00 |
+| Grok 4.5 | 200K tokens | $4.00 | $0.60 | $12.00 |
+| Grok 4.3 | 200K tokens | $2.50 | $0.40 | $5.00 |
+| Claude Haiku 5.5 | 100K tokens | $0.45 | $0.045 | $2.25 |
+
+Every other model bills its whole context window at the prices above. In a batch, long prompts on Claude and OpenAI models also cost half these prices.
 
 ## Embeddings
 
