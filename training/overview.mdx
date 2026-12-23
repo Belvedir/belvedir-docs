@@ -6,7 +6,7 @@ sidebarTitle: "LoRA training"
 
 Train an open model on your own data: a dataset you upload, imported conversation history, or your agent's live traffic ([Importing data](/importing-data) covers the first two). New here? Follow [Train your first model](/training/first-model). Belvedir trains a LoRA adapter on the project's successful tasks or on a training set you add. The finished adapter appears on the **Models** page and is yours to download.
 
-Training compute is your choice in the setup wizard: the **managed fleet** (the default; training data is sent there for the run) or **Private (our GPUs)**, which keeps training data on Belvedir's own hardware. [Data handling](/data-handling) covers the per-project gates on what training may read.
+Training compute is your choice in the setup wizard: the **managed fleet** (the default; training data is sent there for the run) or **Private (our GPUs)**, which trains on a GPU that Belvedir rents for that one run and never uses the fleet. [Data handling](/data-handling) covers the per-project gates on what training may read.
 
 Where the base model can train on more than one fleet, a managed-fleet run that fails is retried once automatically as a new run; the failed run stays in the list with a note saying so.
 
@@ -146,10 +146,10 @@ Pick one per run when you launch it from the CLI (`belvedir train <project> --me
 
 The base model picker in the setup wizard lists what your training compute can train.
 
-- **Managed fleet**: Qwen 3.5 9B (the default), plus Qwen 3.5 4B, Qwen 3 8B, Qwen 3.5 9B Base, Qwen 3.8 27B, Qwen 3.6 35B, Qwen 3.5 35B Base, Qwen 3.5 122B, Qwen 3.5 397B, DeepSeek V4.1 Flash, Kimi K2.6, GLM 5.3 Flash, Nemotron 3.5 Lightning 30B, Nemotron 3 Super 120B, Nemotron 3.5 Super VL 120B, Nemotron 3 Ultra 550B, GPT-OSS 20B, and GPT-OSS 120B.
-- **Private GPUs**: Qwen 2.5 7B Instruct and Llama 3.1 8B Instruct. Llama is gated on HuggingFace, so a run on it asks for an HF token; the token is used only for that run and never stored.
+- **Managed fleet**: Qwen 3.5 9B (the default), plus Qwen 3.5 4B, Qwen 3.8 27B, Qwen 3.6 35B, Qwen 3.5 122B, Qwen 3.5 397B, DeepSeek V4.1 Flash, Kimi K2.6, GLM 5.3 Flash, Nemotron 3.5 Lightning 30B, Nemotron 3 Super 120B, Nemotron 3.5 Super VL 120B, and GPT-OSS 120B.
+- **Private GPUs**: Qwen 3.5 9B, Qwen 3.5 4B, Qwen 2.5 7B Instruct, and Llama 3.1 8B Instruct. A Private project can't train any other base. Llama is gated on HuggingFace, so a run on it asks for an HF token; the token is used only for that run and never stored.
 
-Models trained on Qwen 3.5 9B, Qwen 2.5 7B Instruct, and Llama 3.1 8B Instruct run in the playground and in benchmarks. The other bases are train-and-download: the adapter is yours to download and host, and it does not run in the playground or in benchmarks.
+Models trained on Qwen 3.5 9B, Qwen 2.5 7B Instruct, and Llama 3.1 8B Instruct run in the playground and in benchmarks. The other bases are train-and-download: the adapter is yours to download and host, and it does not run in the playground or in benchmarks. The same goes for a Qwen 3.5 9B model trained on private GPUs.
 
 Projects with **Chinese models** turned off are not offered bases from Chinese labs.
 
