@@ -10,6 +10,7 @@ Open **Organization Settings → Billing** for the organization that owns the pr
 - **Inference.** Per-token rates are on [Models and pricing](/inference/models). [Cloud Inference](/inference/hosted) explains how calls to your own endpoints appear in usage.
 - **Training.** Each run is charged after it ends, for what it used. You see an estimate before it starts, and a run starts only if your balance, or your card, can cover it. Failed runs are free; see [training prices](/training/overview#pricing-and-limits). [Testing a trained model](/training/deployment) is a separate session with its own cost.
 - **Benchmarks.** There is no charge for the run itself. When Belvedir covers the model a benchmark tests, that model usage is billed at cost when the run finishes, up to the run's budget; see [benchmark pricing](/benchmarks/overview#pricing). If you supply a model key or your own compute account, check [model usage](/benchmarks/overview#which-model-runs) and [Harbor compute](/benchmarks/harbor) with your providers.
+- **Belvedir agent.** You pay for the AI usage behind each answer, and for sandbox time while the agent runs code, at 1.1 times what they cost us. The price is shown under the answer. Training and benchmark runs the agent starts for you are priced as usual, and it starts them only after you press **Confirm**.
 
 ## Why do daily totals differ?
 
