@@ -38,7 +38,8 @@ belvedir projects
 | `belvedir harness my-agent` | Harness maps and their status |
 | `belvedir repos my-agent` | The project's connected repos |
 | `belvedir review my-agent` | Proposals awaiting review |
-| `belvedir setup my-agent` | Target, loops, design, autonomy |
+| `belvedir setup my-agent` | Target, signals, repository, data sources |
+| `belvedir improvement my-agent` | The Model training and Harness optimization switches |
 | `belvedir routing my-agent` | The project's routing setup |
 | `belvedir members my-org` | Roster and pending invites |
 | `belvedir access my-agent` | Per-member project access |
@@ -70,14 +71,18 @@ belvedir outcome my-agent <session-id> fail
 
 ### Training
 
-`belvedir train` needs CLI 0.4.7 or later; older versions are asked to update. An unknown option, or a `--group` that isn't an id, stops the command before anything starts.
+`belvedir train` needs CLI 0.4.7 or later; older versions are asked to update. An option it doesn't know, or a `--group` that isn't an id, stops the command before anything starts.
 
-The flags are explained on [Optimization loops](/training/optimization-loops) (`--design`, `--autonomy`, signals) and [LoRA training](/training/overview) (methods, bases, auto-training).
+The flags are explained on [Harness optimization](/optimization/harness-optimization) (target, signals, repository), [Automatic improvement](/training/automatic-improvement) (budgets and schedules), and [LoRA training](/training/overview) (methods, bases).
 
 ```bash
-# configure the project's loops
-belvedir setup my-agent --target "Fewer failed orders" --loops harness,lora \
-  --codebase https://github.com/you/agent --autonomy harness=review --design loop2 --keys all
+# what to improve, the repository harness optimization changes, and the data sources
+belvedir setup my-agent --target "Fewer failed orders" \
+  --codebase https://github.com/you/agent --keys all
+
+# automatic improvement: a monthly budget or a schedule, per switch (CLI 0.5.0 or later)
+belvedir improvement my-agent training --budget 200   # or --days 7, --on, --off
+belvedir improvement my-agent harness --days 7
 
 # launch a LoRA training run (sft | opsd | distill | rl)
 belvedir train my-agent --method sft
@@ -92,7 +97,7 @@ belvedir train my-agent --method distill --teacher glm-5.3
 # train on an RL environment
 belvedir train my-agent --group <environment-id> --method rl
 
-# see a run's estimate; starts nothing (CLI 0.4.7 or later)
+# see a run's estimate; starts nothing
 belvedir train my-agent --price
 
 # stop a run; you pay for the part that ran
@@ -100,7 +105,6 @@ belvedir train cancel <run-id>
 
 # draft a curriculum that builds up to one task group (starts no training)
 belvedir curriculums build my-agent <group-id>
-belvedir autotrain my-agent --traces 500  # or --days 7, or --off
 belvedir analyze my-agent                 # queue an optimization run
 belvedir review approve <analysis-id>     # opens the PR (or reject)
 belvedir harness map my-agent you/agent   # map a connected repo's harness

@@ -1,0 +1,49 @@
+---
+title: "Automatic improvement"
+description: "Turn on automatic model training and harness optimization for a project, each limited by a monthly budget or a schedule."
+---
+
+Your project keeps collecting new data, so Belvedir can keep improving from it. Two switches control what happens automatically, each with its own limit. Open **Project Settings → Improvement**:
+
+- **Model training** retrains the project's model on its newest tasks. See [LoRA training](/training/overview).
+- **Harness optimization** improves your agent's code and prompts and opens a pull request for you to approve. See [Harness optimization](/optimization/harness-optimization).
+
+Both are off by default. Turning a switch on also allows that work for the project.
+
+Above the switches, **Goal** holds one sentence about what your agent should get better at, for example "Answer support tickets correctly, citing our help docs." Harness optimization works toward it.
+
+## Choose a limit
+
+When a switch is on, give it a limit: a **Budget** or a **Schedule**.
+
+- **Budget** sets dollars per month. Belvedir runs whenever 50 new traces have arrived, at most once a day, until this calendar month's spend reaches the budget. Budgets reset on the first of each month (UTC).
+- **Schedule** sets the days between runs, from 1 to 365. Belvedir runs on that schedule whenever new traces have arrived since the last run.
+
+Under the limit, **This month** shows what the switch has spent so far this month.
+
+## What each run does
+
+**Model training.** The first automatic run trains the default base model on every task group with supervised training. Later runs repeat the configuration of your last completed run on the project's task groups (base model and [method](/training/overview#training-methods)) with fresh data. Runs on an uploaded training set or an RL environment aren't repeated, and neither are runs on a gated base model, because Belvedir doesn't store the access token. With a budget, the next run's price is checked first, and a run that would take the month past the budget waits. Every training run in the project that month counts toward the budget, manual runs included.
+
+**Train on.** While Model training is on, its card also asks where runs train: the **Managed fleet** (the default; cheapest per run and more base models, with training data sent to a partner fleet for the run) or **Private GPUs** (each run gets a GPU that Belvedir rents for it, and the data is deleted with the machine; fewer base models, see [base models](/training/overview#base-models)). The choice applies to every training run in the project, automatic or manual.
+
+**Harness optimization.** Each run studies the newest conversations and proposes changes to your repository. Proposals wait under **Improve → Harness Optimization** until you approve them; approving one opens the pull request. Nothing runs until the project has a repository; see [Repository access](/optimization/harness-optimization#repository-access).
+
+## Billing
+
+Both are charged to your organization's balance. Training runs are priced as on [LoRA training](/training/overview#pricing-and-limits). Harness optimization is billed for the model usage of each run; harness maps and simulations are free. See [Billing and usage](/administration/billing).
+
+## From the CLI
+
+Replace `my-agent` with your project name. The `improvement` command needs CLI 0.5.0 or later.
+
+```bash
+belvedir improvement my-agent                        # show both switches
+belvedir improvement my-agent training --budget 200  # $200 a month
+belvedir improvement my-agent harness --days 7       # every 7 days
+belvedir improvement my-agent harness --off
+```
+
+## Check or stop runs
+
+**Improve → Model Training** and **Improve → Harness Optimization** list every run; **Settings** on either page opens the switches. To stop future automatic runs, turn the switch off. A run that has already started finishes, and you can still start runs yourself.

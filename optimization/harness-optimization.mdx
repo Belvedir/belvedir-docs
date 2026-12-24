@@ -1,0 +1,30 @@
+---
+title: "Harness optimization"
+description: "Belvedir learns from your project's data, proposes changes to your agent's code and prompts, and opens a GitHub pull request after your review."
+---
+
+**Harness optimization** proposes changes to what your agent runs and reads: system prompts, skills, instructions, memory files, tools, and code. It starts from your repository as it is today, and each example is one real conversation from your project's data: what your agent did, plus its outcome.
+
+Your agent is not run against live users. Proposals are scored against recorded conversations, and every proposed change cites the examples that motivated it.
+
+## Turn it on
+
+Open **Project Settings → Improvement** and turn on **Harness optimization**, with a monthly budget or a schedule; see [Automatic improvement](/training/automatic-improvement). To queue one run by hand, use `belvedir analyze <project>` from the [CLI](/cli).
+
+## Review before anything ships
+
+Proposals wait as per-file diffs under **Improve → Harness Optimization**. Approving one opens the GitHub pull request; rejecting it discards the proposal.
+
+## Failure signals
+
+What counts as a failing trace is a per-project choice of **optimization signals**: **Errors** (traces with failed LLM or tool calls), **Latency** (slow traces), and **User frustration** (users repeating themselves or correcting the agent). Describe what to improve with `belvedir setup <project> --target "..."`; Belvedir suggests signals from that text, and runs focus on traces matching them.
+
+## Repository access
+
+To read your repo and open pull requests, harness optimization needs GitHub access. An organization owner or admin connects the **Belvedir GitHub App** under **Organization Settings → Integrations**, choosing which repositories the app may touch on GitHub's own grant screen. Then, in **Project Settings → Repository Access**, pick the repos this project may use from the organization's connected accounts. The first repository you add is the one harness optimization improves; `belvedir setup <project> --codebase <url>` changes it.
+
+Adding a repo is verified against the organization's connection, and from then on it works for everyone on the project: teammates run optimizations and approve pull requests without holding repo credentials (access is scoped to each run; nothing is stored). Revoke at any time by uninstalling the app or narrowing its repo selection on GitHub.
+
+## Billing
+
+Each run's model usage is charged to your organization's balance. A budget on the **Harness optimization** switch caps what automatic runs spend each month. Harness maps and simulations are free.

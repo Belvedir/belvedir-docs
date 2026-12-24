@@ -61,7 +61,7 @@
             "pages": [
               "training/first-model",
               "training/overview",
-              "training/auto-training",
+              "training/automatic-improvement",
               "training/deployment"
             ]
           },
@@ -69,7 +69,7 @@
             "group": "Agent optimization",
             "pages": [
               "optimization/quickstart",
-              "training/optimization-loops"
+              "optimization/harness-optimization"
             ]
           },
           {
@@ -194,6 +194,14 @@
     {
       "source": "/sdk/installation",
       "destination": "/quickstart"
+    },
+    {
+      "source": "/training/auto-training",
+      "destination": "/training/automatic-improvement"
+    },
+    {
+      "source": "/training/optimization-loops",
+      "destination": "/optimization/harness-optimization"
     }
   ]
 }

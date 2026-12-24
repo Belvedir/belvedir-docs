@@ -8,18 +8,22 @@ Start with a repository that contains your agent's instructions and a project wi
 
 ## Connect the repository
 
-Follow [Repository access](/training/optimization-loops#repository-access) to connect GitHub and select the repository for this project. If the repository is missing, check both the organization's GitHub grant and the project's **Harness access** permission.
+Follow [Repository access](/optimization/harness-optimization#repository-access) to connect GitHub and select the repository for this project. If the repository is missing, check the organization's GitHub grant.
 
 ## Define one improvement
 
-Open **Improve → Harness Optimization → Set up a loop**. In **Receive traces**, keep all sources selected to include imports without an API key. Under **Define what to improve**, give the agent a specific target. For example, “When a customer asks to change an address, check whether the order has shipped before promising an update.”
+Give the project a specific target from the [CLI](/cli). Replace `my-agent` with your project name. For example:
+
+```bash
+belvedir setup my-agent --target "When a customer asks to change an address, check whether the order has shipped before promising an update."
+```
 
 ## Run the analysis
 
-Under **Choose your approach**, select **Improve the harness**. Choose **Prompt evolution** for this example and keep **Review first**. Leave model training off. In **Launch**, click **Run analysis**.
+Open **Project Settings → Improvement** and turn on **Harness optimization** with a small monthly budget, or queue one run now with `belvedir analyze my-agent`.
 
 ## Check the proposal
 
 Open **Improve → Harness Optimization**. If the analysis proposes a change, compare the file diff with the conversations it cites. For this example, check that the instructions cover both shipped and unshipped orders. Approve the proposal when you're ready to open a pull request.
 
-If the fix needs a new tool or a code change, see [Harness evolution](/training/optimization-loops#harness-evolution-and-prompt-evolution).
+Runs can change code and tools as well as prompts; see [Harness optimization](/optimization/harness-optimization).

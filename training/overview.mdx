@@ -6,7 +6,7 @@ sidebarTitle: "LoRA training"
 
 Train an open model on your own data: a dataset you upload, imported conversation history, or your agent's live traffic ([Importing data](/importing-data) covers the first two). New here? Follow [Train your first model](/training/first-model). Belvedir trains a LoRA adapter on the project's successful tasks or on a training set you add. The finished adapter appears on the **Models** page and is yours to download.
 
-Training compute is your choice in the setup wizard: the **managed fleet** (the default; training data is sent there for the run) or **Private (our GPUs)**, which trains on a GPU that Belvedir rents for that one run and never uses the fleet. [Data handling](/data-handling) covers the per-project gates on what training may read.
+Training runs on the **managed fleet** by default (training data is sent there for the run); a project on **Private (our GPUs)** trains on a GPU that Belvedir rents for that one run, and never uses the fleet. [Data handling](/data-handling) covers the per-project gates on what training may read.
 
 Where the base model can train on more than one fleet, a managed-fleet run that fails is retried once automatically as a new run; the failed run stays in the list with a note saying so.
 
@@ -131,11 +131,11 @@ belvedir train my-agent --group <environment-id> --method rl
 - **What can be trained on.** Tasks checked against an expected answer or a list of criteria. Tasks checked by code or by files are used for testing only, and a method that learns from expected answers skips tasks without one.
 - **One reply per task.** During training the model writes one reply to each task and has no tools.
 
-An environment needs at least 50 tasks that can be trained on. Auto-training doesn't repeat runs on an environment.
+An environment needs at least 50 tasks that can be trained on. [Automatic training](/training/automatic-improvement) doesn't repeat runs on an environment.
 
 ## Training methods
 
-Pick one per run when you launch it from the CLI (`belvedir train <project> --method sft|opsd|distill|rl`); [auto-training](#auto-training) repeats the method of your last completed run:
+Pick one per run when you launch it from the CLI (`belvedir train <project> --method sft|opsd|distill|rl`); [automatic training](/training/automatic-improvement) repeats the method of your last completed run:
 
 - **Supervised training** (`sft`): the default and the cheapest; trains on your successful outputs directly.
 - **On-policy self-distillation** (`opsd`): the model generates its own answers and is trained toward the known-good output.
@@ -144,7 +144,7 @@ Pick one per run when you launch it from the CLI (`belvedir train <project> --me
 
 ## Base models
 
-The base model picker in the setup wizard lists what your training compute can train.
+Pick a base with `belvedir train <project> --base <id>`. What you can train depends on the training compute:
 
 - **Managed fleet**: Qwen 3.5 9B (the default), plus Qwen 3.5 4B, Qwen 3.8 27B, Qwen 3.6 35B, Qwen 3.5 122B, Qwen 3.5 397B, DeepSeek V4.1 Flash, Kimi K2.6, GLM 5.3 Flash, Nemotron 3.5 Lightning 30B, Nemotron 3 Super 120B, Nemotron 3.5 Super VL 120B, and GPT-OSS 120B.
 - **Private GPUs**: Qwen 3.5 9B, Qwen 3.5 4B, Qwen 2.5 7B Instruct, and Llama 3.1 8B Instruct. A Private project can't train any other base. Llama is gated on HuggingFace, so a run on it asks for an HF token; the token is used only for that run and never stored.
@@ -153,9 +153,9 @@ Models trained on Qwen 3.5 9B, Qwen 2.5 7B Instruct, and Llama 3.1 8B Instruct r
 
 Projects with **Chinese models** turned off are not offered bases from Chinese labs.
 
-## Auto-training
+## Automatic training
 
-[Configure auto-training](/training/auto-training) to repeat a completed run on a schedule or as new data arrives.
+Turn on **Model training** under **Project Settings → Improvement** to retrain as new data arrives, within a monthly budget or on a schedule; see [Automatic improvement](/training/automatic-improvement).
 
 ## What you get back
 
@@ -182,6 +182,6 @@ A run is charged after it ends, for what it actually used. Before it starts you 
 - A run that fails is free.
 - If you cancel a run, you pay for the part that ran.
 - [Testing a curriculum](#curriculums) trains several models. The dialog shows the estimate for the whole test first.
-- Auto-training checks and charges each run it starts the same way. Its settings show about what your trigger costs a month.
+- Automatic training checks and charges each run it starts the same way, and with a budget it starts no run that would take the month past it.
 
 See [Billing and usage](/administration/billing) for testing and inference costs. Runs are capped at 2 hours.

@@ -13,16 +13,6 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
   <Step title="Check you have enough examples">
     Training needs at least 200 successful examples, each with an input and an output. Open **Data** in the dashboard: it lists the project's [training sets](/training/overview#training-sets) and how many examples each has. If the count is short, bring in more data.
   </Step>
-  <Step title="Set up training">
-    Open **Improve → Model Training → Set up a loop**. The wizard has four steps:
-
-    1. **Receive traces**: keep all sources selected to include file uploads and imports without an API key.
-    2. **Define what to improve**: describe the goal in your own words.
-    3. **Choose your approach**: select **Train a model**, then pick the training compute (the **managed fleet** or **Private (our GPUs)**) and a base model.
-    4. **Launch**: shows whether the project has enough examples yet.
-
-    The choices are explained on [LoRA training](/training/overview).
-  </Step>
   <Step title="Start the run">
     Launch the run from the [CLI](/cli). Replace `my-agent` with your project name or ID.
 
@@ -48,5 +38,5 @@ You'll need a project, conversation examples, and Node.js for the CLI. If you al
 ## Next steps
 
 - [Environments](/benchmarks/environments) score the model on held-out tasks from your own data.
-- [Auto-training](/training/auto-training) repeats your last completed run as new data arrives.
-- [Optimization loops](/training/optimization-loops) improve your agent's prompts and code from the same data.
+- [Automatic improvement](/training/automatic-improvement) retrains the model as new data arrives, within a monthly budget or on a schedule.
+- [Harness optimization](/optimization/harness-optimization) improves your agent's prompts and code from the same data.
